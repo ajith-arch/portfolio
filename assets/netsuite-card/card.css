@@ -1,0 +1,110 @@
+/* NetSuite PDP Studio card. Same rhythm as the Adobe showcase card,
+   in warm, natural tones: paper card, ink type, muted sage for "done".
+   Static: headline left, the studio peeks in from the right.
+   Live (hover on desktop, in view on touch): studio glides in and
+   publishes the week's drop, one real product at a time. */
+
+.project-hero--ns {
+    padding: 0;
+    overflow: hidden;
+    background: #EFEDE8;
+    border-color: rgba(22, 24, 29, 0.06);
+    transform: none !important;
+    contain: paint;
+}
+.project-hero--ns:hover { border-color: rgba(22, 24, 29, 0.08); box-shadow: 0 24px 60px -28px rgba(40, 34, 24, 0.35); }
+
+.nsc {
+    position: relative; display: block; width: 100%; height: 480px;
+    color: #16181D; text-decoration: none;
+    --nsc-ease: cubic-bezier(.2, .75, .15, 1);
+    --nsc-dur: .9s;
+}
+.nsc-text {
+    position: absolute; z-index: 2; left: 56px; top: 50%;
+    width: calc(50% - 96px);
+    display: flex; flex-direction: column; gap: 14px;
+    transform-origin: 0 50%; transform: translateY(-50%);
+    transition: transform var(--nsc-dur) var(--nsc-ease);
+    will-change: transform;
+}
+.nsc-kicker { font-size: 17px; font-weight: 500; color: #6E6A62; }
+.nsc-title {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 500; line-height: 1.32; letter-spacing: -0.02em; color: #16181D;
+}
+.nsc-chip {
+    display: inline-flex; align-items: center; gap: .32em;
+    padding: .06em .5em .1em .42em; margin: 0 .06em;
+    border-radius: 999px; background: #DCE3D9; color: #3F5F4A;
+    font-weight: 600; white-space: nowrap;
+}
+.nsc-chip svg { width: .78em; height: .78em; flex: none; }
+.nsc-meta { font-size: 14.5px; color: #85807A; margin-top: 4px; }
+.nsc-cta { font-size: 15.5px; font-weight: 600; color: #16181D; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+.nsc-cta span { transition: transform .25s ease; }
+.nsc:hover .nsc-cta span, .nsc:focus-visible .nsc-cta span { transform: translateX(4px); }
+
+.nsc-stage {
+    position: absolute; z-index: 1; top: 48px; bottom: 0; left: 38%; right: 0;
+    border-top-left-radius: 18px; overflow: hidden; background: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(22, 24, 29, 0.07), -24px 0 60px -28px rgba(40, 34, 24, 0.35);
+    transform: translate3d(19.4%, 0, 0);
+    transition: transform var(--nsc-dur) var(--nsc-ease);
+    will-change: transform;
+}
+.nsc-stage img {
+    position: absolute; left: 0; top: 0;
+    width: 1132px; height: 498px; max-width: none;
+    opacity: 0; transition: opacity .5s ease;
+    user-select: none; -webkit-user-drag: none;
+}
+.nsc-stage img.is-on { opacity: 1; }
+
+.nsc-step {
+    position: absolute; z-index: 3; right: 16px; bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 14px 7px 8px; border-radius: 12px;
+    background: rgba(22, 24, 29, 0.88); color: #FFFFFF;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+}
+.nsc-step b {
+    min-width: 40px; height: 22px; padding: 0 7px; border-radius: 7px;
+    background: #5D7A66; font-size: 12px; font-weight: 700;
+    display: grid; place-items: center; font-variant-numeric: tabular-nums;
+}
+.nsc-step span { font-size: 13px; font-weight: 600; white-space: nowrap; transition: opacity .2s ease; }
+.nsc-step span.is-swap { opacity: 0; }
+.nsc.is-live .nsc-step { opacity: 1; transform: none; }
+
+.nsc.is-live .nsc-text { transform: translateY(-50%) scale(.68); }
+.nsc.is-live .nsc-stage { transform: translate3d(0, 0, 0); }
+
+@media (max-width: 1100px) {
+    .nsc { height: 430px; }
+    .nsc-text { left: 40px; width: calc(50% - 64px); }
+    .nsc-title { font-size: 32px; }
+}
+@media (max-width: 768px) {
+    .nsc { height: auto; display: flex; flex-direction: column; }
+    .nsc-text, .nsc.is-live .nsc-text {
+        position: relative; left: auto; top: auto; transform: none; width: auto;
+        padding: 28px 24px 24px;
+    }
+    .nsc-title { font-size: 26px; }
+    .nsc-kicker { font-size: 14px; }
+    .nsc-meta { font-size: 13px; }
+    .nsc-stage, .nsc.is-live .nsc-stage {
+        position: relative; left: auto; top: auto;
+        margin-left: 24px; height: 240px;
+        border-top-left-radius: 14px; transform: none;
+    }
+    .nsc-stage img { width: 546px; height: 240px; }
+    .nsc-step { right: 10px; bottom: 10px; padding: 5px 10px 5px 6px; }
+    .nsc-step span { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nsc, .nsc * { transition: none !important; }
+}

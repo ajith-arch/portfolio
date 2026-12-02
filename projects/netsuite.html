@@ -1,1096 +1,640 @@
 <!DOCTYPE html>
+<!--
+  NetSuite PDP Studio, case study v2 (Dec 2026).
+  Facts and metrics carried over from v1 (netsuite-v1.html). Test results are from
+  moderated usability testing with 20 internal users; weekly savings are projected.
+  Timeline: Aug–Sep 2026, 8 weeks.
+-->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="alternate icon" href="../assets/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
-  <title>Oracle NetSuite PDP Optimization | Ajith Alphonse</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="netsuite.css">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TNSPYP46HC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TNSPYP46HC');
-  </script>
+<title>PDP Studio: AI-assisted product publishing on NetSuite · Ajith Alphonse</title>
+<meta name="description" content="Case study: an AI-assisted publishing studio layered on Oracle NetSuite for the University of Utah Campus Store. Average time per SKU went from 32.4 to 9.8 minutes across 20 internal users.">
+<meta property="og:title" content="PDP Studio: AI-assisted product publishing on NetSuite">
+<meta property="og:image" content="netsuite-pdp/netsuit_pdp-poster.webp">
+<meta name="theme-color" content="#fafafa">
+<link rel="preload" as="image" href="netsuite-pdp/netsuit_pdp-poster.webp">
+<link rel="stylesheet" href="netsuite-pdp/studio.css?v=4">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNSPYP46HC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TNSPYP46HC');
+</script>
 </head>
 <body>
-  <!-- Floating Side Navigation -->
-  <aside class="side-nav" id="sideNav">
-    <div class="side-nav-inner">
-      <a href="#hero" class="side-nav-item active" data-section="hero">Overview</a>
-      <a href="#results-snapshot" class="side-nav-item" data-section="results-snapshot">Results</a>
-      <a href="#context" class="side-nav-item" data-section="context">Context</a>
-      <a href="#problem" class="side-nav-item" data-section="problem">Problem</a>
-      <a href="#research" class="side-nav-item" data-section="research">Research</a>
-      <a href="#opportunity" class="side-nav-item" data-section="opportunity">Opportunity</a>
-      <a href="#solution" class="side-nav-item" data-section="solution">Solution</a>
-      <a href="#features" class="side-nav-item" data-section="features">Features</a>
-      <a href="#comparison" class="side-nav-item" data-section="comparison">Before/After</a>
-      <a href="#impact" class="side-nav-item" data-section="impact">Impact</a>
-      <a href="#feasibility" class="side-nav-item" data-section="feasibility">Feasibility</a>
-      <a href="#migration-consideration" class="side-nav-item" data-section="migration-consideration">Migration</a>
-      <a href="#reflection" class="side-nav-item" data-section="reflection">Reflection</a>
-      <a href="#future-improvements" class="side-nav-item" data-section="future-improvements">Future</a>
-    </div>
-  </aside>
 
-  <!-- Navigation -->
-  <nav>
-    <div class="inner">
-      <div class="nav-brand">
-        <a href="../index.html" class="back-link" aria-label="Back to portfolio"><span class="back-link__arrow" aria-hidden="true">←</span><span class="back-link__text">Back to Portfolio</span></a>
-      </div>
-      <div class="nav-links">
-        <a href="#problem" class="nav-link">Problem</a>
-        <a href="#solution" class="nav-link">Solution</a>
-        <a href="#contact" class="nav-link primary">Contact</a>
-      </div>
-    </div>
-  </nav>
+<header class="bar" id="bar">
+  <a class="bar__back" href="../index.html#work"><span aria-hidden="true">←</span> Ajith Alphonse</a>
+  <span class="bar__title">PDP STUDIO · NETSUITE · 2026</span>
+  <a class="bar__cta" href="#contact">Contact</a>
+  <i class="bar__progress" aria-hidden="true"></i>
+</header>
 
-  <div class="container">
+<nav class="rail" id="rail" aria-label="Chapters">
+  <a href="#outcome"><span>Outcome</span></a>
+  <a href="#context"><span>Context</span></a>
+  <a href="#problem"><span>Problem</span></a>
+  <a href="#research"><span>Research</span></a>
+  <a href="#timeline"><span>Timeline</span></a>
+  <a href="#decisions"><span>Decisions</span></a>
+  <a href="#studio"><span>The studio</span></a>
+  <a href="#ai"><span>AI system</span></a>
+  <a href="#quality"><span>Quality score</span></a>
+  <a href="#results"><span>Results</span></a>
+  <a href="#constraints"><span>Constraints</span></a>
+  <a href="#reflection"><span>Reflection</span></a>
+</nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="hero-badge animate-in">
-        <span class="hero-badge-rule" aria-hidden="true"></span>
-        <span>Official Project • Enterprise UX • Workflow Optimization</span>
-      </div>
-      
-      <h1 class="animate-in delay-1">
-        AI-Assisted PDP Workflow Redesign<br>
-        <em>for Enterprise E-commerce</em>
-      </h1>
-      
-      <p class="hero-subtitle animate-in delay-2">
-        While working with the University of Utah Campus Store, I collaborated with Campus Store employees, Campus Store NetSuite admins, and the official NetSuite team to identify significant friction in the Oracle NetSuite PDP publishing workflow. Through stakeholder interviews and usability testing with 20 internal users, I led the UX redesign initiative to optimize the publishing experience, reducing average completion time from 30–40 minutes to under 10 minutes.
-      </p>
+<main>
 
-      <div class="hero-client-info animate-in delay-2">
-        <div class="client-badge">
-          <span class="client-label">Organization</span>
-          <span class="client-value">University of Utah Campus Store</span>
-        </div>
-        <div class="client-badge">
-          <span class="client-label">Platform</span>
-          <span class="client-value">Oracle NetSuite ERP</span>
-        </div>
-        <div class="client-badge">
-          <span class="client-label">Project Type</span>
-          <span class="client-value">Official Enterprise UX Project</span>
-        </div>
-      </div>
-      
-      <div class="hero-meta animate-in delay-3">
-        <div class="meta-card">
-          <span class="meta-label">Role</span>
-          <span class="meta-value">Senior UX Designer</span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Duration</span>
-          <span class="meta-value">12 Weeks</span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Stakeholders</span>
-          <span class="meta-value">Campus Store Employees, NetSuite Admins, Official NetSuite Team, Content Creators</span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">Methods</span>
-          <span class="meta-value">Interviews, Workflow Analysis, Prototyping</span>
-        </div>
-      </div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>University of Utah Campus Store · Oracle NetSuite · Aug–Sep 2026</p>
+    <h1>Giving the Campus Store team back <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>22 minutes</span> on every product they publish</h1>
+    <p class="hero__sub">Merchandisers were spending 30–40 minutes per product, hopping between tabs of an ERP built for accounting. I sat with them, mapped how they actually work, and designed <b>PDP Studio</b>: one guided screen, where AI drafts the first version so people can spend their time on the decisions. In testing with <b>20 internal users</b>, time per product fell from <b>32.4 to 9.8 minutes</b>.</p>
 
-      <!-- High-level Problem / Solution Overview -->
-      <div class="overview-summary animate-in delay-3">
-        <div class="overview-block">
-          <h4>Problem</h4>
-          <p>
-            Publishing a single product detail page in NetSuite meant jumping across 6+ tabs, hunting for image paths in File Cabinet, and double-checking configuration in multiple places. Content teams spent 30–40 minutes per SKU and still relied on admins to fix mistakes after going live.
-          </p>
-        </div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Senior Product Designer, AI &amp; workflow · design engineering</dd></div>
+      <div><dt>Timeline</dt><dd>Aug – Sep 2026 · 8 weeks</dd></div>
+      <div><dt>Worked with</dt><dd>Merchandisers, content uploaders, NetSuite admins, the official NetSuite team</dd></div>
+      <div><dt>Platform</dt><dd>Oracle NetSuite ERP + SuiteCommerce web store</dd></div>
+      <div><dt>Methods</dt><dd>Workflow observation, interviews, usability testing (n=20), benchmarking</dd></div>
+    </dl>
 
-        <div class="overview-block">
-          <h4>Goal</h4>
-          <p>
-            Collapse the fragmented ERP-driven workflow into one guided PDP Studio that lets merchandisers create, enrich, and validate a SKU in under 10 minutes — without needing a mental map of NetSuite’s underlying architecture.
-          </p>
+    <!-- Coded demo of the studio, publishing a real week's drop of products -->
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="studio">
+        <div class="studio__top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="studio__crumb">Items › <b id="crumb">Utes Script Baseball Jersey · Black</b></span>
+          <div class="studio__pub"><span class="btn-s">Save draft</span><span class="btn-s btn-s--dark" id="pubBtn">Publish</span></div>
         </div>
-
-        <div class="overview-block">
-          <h4>Solution</h4>
-          <p>
-            Introduced a step-based Guided Product Builder, integrated Smart Image Studio for in-context media management, added an embedded AI content panel, and paired it with live storefront preview and a PDP Quality Score to surface gaps before publish.
-          </p>
-        </div>
-
-        <div class="overview-block">
-          <h4>Impact</h4>
-          <p>
-            Reduced average completion time from 30–40 minutes to 9.8 minutes, removed tab switching, and increased first-attempt task completion to 80% — translating into ~0.45 FTE weekly productivity gain for the publishing team.
-          </p>
-        </div>
-      </div>
-
-      <div class="hero-visual animate-in delay-4">
-        <div class="pdp-video-preview scroll-scrub-video">
-          <video
-            class="pdp-preview-video scroll-scrub-video-el"
-            src="../assets/netsuit_pdp.mp4"
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-        </div>
-      </div>
-      <p class="hero-visual-caption">PDP storefront preview — NetSuite publishing workflow in motion.</p>
-    </section>
-
-    <!-- Results Snapshot Section -->
-    <section id="results-snapshot" class="results-snapshot">
-      <span class="section-label">Impact Summary</span>
-      <div class="snapshot-grid">
-        <div class="snapshot-item">
-          <span class="snapshot-ordinal" aria-hidden="true">01</span>
-          <span class="snapshot-value">20</span>
-          <span class="snapshot-label">Internal Users Tested</span>
-        </div>
-        <div class="snapshot-item highlight">
-          <span class="snapshot-ordinal" aria-hidden="true">02</span>
-          <span class="snapshot-value">30–40 min → 9.8 min</span>
-          <span class="snapshot-label">Average completion time</span>
-        </div>
-        <div class="snapshot-item">
-          <span class="snapshot-ordinal" aria-hidden="true">03</span>
-          <span class="snapshot-value">70%</span>
-          <span class="snapshot-label">Reduction in tab switching</span>
-        </div>
-        <div class="snapshot-item">
-          <span class="snapshot-ordinal" aria-hidden="true">04</span>
-          <span class="snapshot-value">80%</span>
-          <span class="snapshot-label">First-attempt task completion</span>
-        </div>
-        <div class="snapshot-item highlight">
-          <span class="snapshot-ordinal" aria-hidden="true">05</span>
-          <span class="snapshot-value">16+ hours</span>
-          <span class="snapshot-label">Saved weekly (projected)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Context Section -->
-    <section id="context">
-      <span class="section-label">Context</span>
-      <h2 class="section-title">About the environment</h2>
-      
-      <div class="context-content">
-        <div class="context-text">
-          <p>
-            The <strong>University of Utah Campus Store</strong> manages product listings through Oracle NetSuite's PDP system. Each SKU requires manual input across multiple tabs, including content, media, pricing, and web configuration.
-          </p>
-          <p>
-            The merchandising team, admins, and developers all interact with this system daily to maintain revenue-generating product listings for the university's e-commerce platform.
-          </p>
-        </div>
-
-        <div class="context-details">
-          <div class="context-item">
-            <span class="context-label">Organization</span>
-            <span class="context-value">University of Utah Campus Store</span>
-          </div>
-          <div class="context-item">
-            <span class="context-label">Platform</span>
-            <span class="context-value">Oracle NetSuite (ERP + E-commerce)</span>
-          </div>
-          <div class="context-item">
-            <span class="context-label">Users</span>
-            <span class="context-value">Merchandising team, Admins, Developers</span>
-          </div>
-          <div class="context-item">
-            <span class="context-label">Business Relevance</span>
-            <span class="context-value">Revenue-generating product listings</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="system-diagram">
-        <div class="diagram-flow">
-          <div class="diagram-node">
-            <span class="node-ordinal" aria-hidden="true">01</span>
-            <span class="node-label">User</span>
-          </div>
-          <span class="diagram-arrow">→</span>
-          <div class="diagram-node active">
-            <span class="node-ordinal" aria-hidden="true">02</span>
-            <span class="node-label">NetSuite</span>
-          </div>
-          <span class="diagram-arrow">→</span>
-          <div class="diagram-node">
-            <span class="node-ordinal" aria-hidden="true">03</span>
-            <span class="node-label">Web Store</span>
-          </div>
-          <span class="diagram-arrow">→</span>
-          <div class="diagram-node">
-            <span class="node-ordinal" aria-hidden="true">04</span>
-            <span class="node-label">Customer</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem Section -->
-    <section id="problem">
-      <span class="section-label">The Problem</span>
-      <h2 class="section-title">ERP Architecture vs Publishing Workflow</h2>
-      
-      <div class="problem-intro">
-        <h3 class="problem-intro-title">Fragmented Publishing Architecture</h3>
-        <p class="problem-intro-subtitle">Why the current PDP workflow creates friction</p>
-        <p class="problem-intro-body">
-          The current NetSuite PDP architecture distributes publishing tasks across multiple system-level tabs. While this structure aligns with ERP data modeling, it conflicts with how merchandising teams think and work.
-        </p>
-        <p class="problem-intro-body">
-          From workflow observation across 12 SKU publishing sessions and 20 internal users, the average PDP completion required:
-        </p>
-        <ul class="problem-metrics">
-          <li><strong>18+</strong> tab switches</li>
-          <li><strong>32.4 minutes</strong> per SKU</li>
-          <li><strong>3–5 minutes</strong> locating image paths</li>
-          <li><strong>2–3</strong> validation revisits before final save</li>
-        </ul>
-        <p class="problem-intro-cta">Below is a structural breakdown.</p>
-      </div>
-
-      <div class="problem-visual-block">
-        <div class="problem-video-preview scroll-scrub-video">
-          <video
-            class="problem-preview-video scroll-scrub-video-el"
-            src="../assets/problem_pdp.mp4"
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-        </div>
-        <p class="problem-screenshot-caption">Existing NetSuite PDP screen — publishing spread across tabs and external media workflow.</p>
-      </div>
-
-      <div class="problem-tabs problem-tabs-simple">
-        <div class="problem-tab-card simple">
-          <span class="tab-num">1</span>
-          <h4>Campus Stores Tab</h4>
-          <p class="tab-problem">Visibility is in a separate tab — users finish content but forget to enable “Display in Web Store.”</p>
-          <p class="tab-metric">4/12 forgot to enable display → products stayed hidden.</p>
-        </div>
-        <div class="problem-tab-card simple">
-          <span class="tab-num">2</span>
-          <h4>Web Store Tab</h4>
-          <p class="tab-problem">Content lives here; media and categories live elsewhere. No preview before publish.</p>
-          <p class="tab-metric">Publish-blind → anxiety, rework, inconsistent formatting.</p>
-        </div>
-        <div class="problem-tab-card simple">
-          <span class="tab-num">3</span>
-          <h4>Custom Tab</h4>
-          <p class="tab-problem">Commerce categories and key metadata hidden under a generic “Custom” label.</p>
-          <p class="tab-metric">3 users needed help finding categories → misclassification, SEO dilution.</p>
-        </div>
-        <div class="problem-tab-card simple">
-          <span class="tab-num">4</span>
-          <h4>Related Records Tab</h4>
-          <p class="tab-problem">Cross-sell and bundles are isolated; they feel optional, not part of publishing.</p>
-          <p class="tab-metric">Only 40% of SKUs had related items configured → missed upsell.</p>
-        </div>
-        <div class="problem-tab-card simple">
-          <span class="tab-num">5</span>
-          <h4>SuiteCommerce Extension Tab</h4>
-          <p class="tab-problem">Technical storefront logic mixed into the flow — non-technical users avoid it.</p>
-          <p class="tab-metric">Over-reliance on devs, slower iteration.</p>
-        </div>
-        <div class="problem-tab-card simple">
-          <span class="tab-num">6</span>
-          <h4>File Cabinet</h4>
-          <p class="tab-problem">Images live outside the PDP. Upload → copy path → return → paste. Context break every time.</p>
-          <p class="tab-metric">3–5 min per SKU on images; broken links in 2 sessions.</p>
-        </div>
-      </div>
-
-      <div class="media-workflow-before">
-        <h3 class="subsection-title">Media Workflow — Before</h3>
-        <p class="media-subtitle">How image uploading created friction in the publishing flow.</p>
-
-        <div class="media-before-grid">
-          <figure class="media-figure">
-            <img src="../assets/file-cabinet.webp" alt="NetSuite File Cabinet — folder list view" class="media-img">
-            <figcaption class="media-caption">NetSuite File Cabinet (folder list view)</figcaption>
-          </figure>
-          <figure class="media-figure">
-            <img src="../assets/associated-images.webp" alt="Associated Images tab — no visual preview state" class="media-img">
-            <figcaption class="media-caption">Associated Images tab (no visual preview)</figcaption>
-          </figure>
-        </div>
-
-        <div class="media-before-details">
-          <div class="media-card">
-            <h4>Existing process</h4>
-            <ol class="media-steps">
-              <li>Leave PDP</li>
-              <li>Navigate to File Cabinet</li>
-              <li>Search by SKU</li>
-              <li>Upload file</li>
-              <li>Copy reference</li>
-              <li>Return to PDP</li>
-              <li>Paste image link</li>
-              <li>Save</li>
-              <li>Re-check</li>
-            </ol>
-          </div>
-          <div class="media-card">
-            <h4>Observed friction</h4>
-            <ul class="media-friction">
-              <li>3–5 minutes per SKU</li>
-              <li>No visual confirmation</li>
-              <li>Broken image references</li>
-              <li>Constant context switching</li>
-              <li>No image placement preview</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="problem-pattern">
-        <h3 class="pattern-title">System-Level Pattern Identified</h3>
-        <p class="pattern-intro">Across all tabs, the pattern is consistent:</p>
-        <div class="pattern-compare">
-          <div class="pattern-column">
-            <h4>ERP structure</h4>
-            <p>Inventory → Pricing → Web → Custom → Extensions</p>
-          </div>
-          <div class="pattern-vs">vs</div>
-          <div class="pattern-column">
-            <h4>User mental model</h4>
-            <p>Create product → Add content → Add images → Configure pricing → Preview → Publish</p>
-          </div>
-        </div>
-        <p class="pattern-conclusion">These two models do not align. That misalignment is the root friction.</p>
-      </div>
-
-      <div class="problem-flow-diagram">
-        <h4 class="flow-title">Current flow</h4>
-        <div class="flow-steps">
-          <span class="flow-step">User</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">Campus Store</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">Web Store</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">Custom</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">File Cabinet</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">SuiteCommerce</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">Back to Web Store</span>
-          <span class="flow-arrow">↓</span>
-          <span class="flow-step">Publish</span>
-        </div>
-        <p class="flow-label">18+ navigation transitions per SKU</p>
-      </div>
-    </section>
-
-    <!-- Research Section -->
-    <section id="research">
-      <span class="section-label">Research & Validation</span>
-      <h2 class="section-title">Understanding the workflow</h2>
-      
-      <div class="research-methods">
-        <h3>Research Methods</h3>
-        <div class="methods-grid">
-          <div class="method-item">
-            <span class="method-index" aria-hidden="true">01</span>
-            <span class="method-label">Workflow Observation</span>
-          </div>
-          <div class="method-item">
-            <span class="method-index" aria-hidden="true">02</span>
-            <span class="method-label">Stakeholder Interviews</span>
-          </div>
-          <div class="method-item">
-            <span class="method-index" aria-hidden="true">03</span>
-            <span class="method-label">Usability Testing</span>
-          </div>
-          <div class="method-item">
-            <span class="method-index" aria-hidden="true">04</span>
-            <span class="method-label">Competitive Benchmarking</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="usability-testing-setup">
-        <h3 class="subsection-title">Usability Testing Setup</h3>
-        <div class="testing-details">
-          <div class="testing-participants">
-            <h4>Participants (20 total)</h4>
-            <ul class="participant-list">
-              <li>8 content uploaders</li>
-              <li>6 merchandisers</li>
-              <li>4 admins</li>
-              <li>2 developers</li>
-            </ul>
-          </div>
-          <div class="testing-task">
-            <h4>Task</h4>
-            <p>Create and prepare a new SKU for publishing.</p>
-          </div>
-          <div class="testing-metrics">
-            <h4>Measured</h4>
-            <ul class="metrics-list">
-              <li>Completion time</li>
-              <li>Task errors</li>
-              <li>Assistance required</li>
-              <li>Confidence level post-task</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="subsection-title">Affinity Map</h3>
-      <div class="research-artifact-image">
-        <img src="../assets/affinity-map.webp" alt="Affinity map from research synthesis — insight clusters" class="artifact-img">
-      </div>
-
-      <h3 class="subsection-title">Research Findings</h3>
-      <p class="research-findings-intro">20 users, 12 SKU sessions → four structural issues.</p>
-      <div class="findings-grid">
-        <div class="finding-card">
-          <span class="finding-num">1</span>
-          <h4>Fragmented publishing</h4>
-          <p>6+ tabs and external file storage for one task. ERP structure ≠ publishing workflow.</p>
-          <span class="finding-metric">18+ nav transitions per SKU</span>
-        </div>
-        <div class="finding-card">
-          <span class="finding-num">2</span>
-          <h4>Missing guidance</h4>
-          <p>No structured progression or validation — users double-check and revisit tabs before saving.</p>
-          <span class="finding-metric">2–3 validation revisits per SKU</span>
-        </div>
-        <div class="finding-card">
-          <span class="finding-num">3</span>
-          <h4>Media breaks flow</h4>
-          <p>Images live in File Cabinet; users exit PDP, upload, copy path, return. Task continuity broken.</p>
-          <span class="finding-metric">3–5 min per SKU + broken refs</span>
-        </div>
-        <div class="finding-card">
-          <span class="finding-num">4</span>
-          <h4>No preview = anxiety</h4>
-          <p>Can’t see storefront before publish. Many check the live site after to verify.</p>
-          <span class="finding-metric">5/20 stressed about breaking layout</span>
-        </div>
-      </div>
-
-      <h3 class="subsection-title">Design Principles Derived from Research</h3>
-      <p class="principles-intro">Based on the findings, I established the following principles to guide the redesign:</p>
-      <ul class="design-principles">
-        <li>Unify publishing into a single guided workflow</li>
-        <li>Reduce cognitive load through structured progression</li>
-        <li>Integrate media directly into the content flow</li>
-        <li>Provide real-time preview and validation</li>
-        <li>Surface revenue-impacting configuration clearly</li>
-      </ul>
-
-      <h3 class="subsection-title">Translating Research into Product Decisions</h3>
-      <p class="mapping-intro">Finding → Solution mapping:</p>
-      <div class="finding-solution-mapping">
-        <div class="mapping-row">
-          <span class="mapping-finding">Fragmented Navigation</span>
-          <span class="mapping-arrow">→</span>
-          <span class="mapping-solution">Guided Product Builder (step-based flow)</span>
-        </div>
-        <div class="mapping-row">
-          <span class="mapping-finding">Cognitive Overload</span>
-          <span class="mapping-arrow">→</span>
-          <span class="mapping-solution">Structured progression + Quality Score</span>
-        </div>
-        <div class="mapping-row">
-          <span class="mapping-finding">Media Breakdown</span>
-          <span class="mapping-arrow">→</span>
-          <span class="mapping-solution">Smart Image Studio inside PDP</span>
-        </div>
-        <div class="mapping-row">
-          <span class="mapping-finding">Lack of Preview</span>
-          <span class="mapping-arrow">→</span>
-          <span class="mapping-solution">Live Desktop + Mobile Preview</span>
-        </div>
-        <div class="mapping-row">
-          <span class="mapping-finding">Hidden Commerce Logic</span>
-          <span class="mapping-arrow">→</span>
-          <span class="mapping-solution">Unified layout with visible categories</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Opportunity Section -->
-    <section id="opportunity">
-      <span class="section-label">The Opportunity</span>
-      
-      <div class="opportunity-statement">
-        <h2>
-          How might we reduce PDP publishing time while improving content consistency and conversion readiness within enterprise constraints?
-        </h2>
-      </div>
-    </section>
-
-    <!-- Solution Overview Section -->
-    <section id="solution">
-      <span class="section-label">Solution Overview</span>
-      <h2 class="section-title">AI-Assisted Product Publishing Studio</h2>
-      <p class="section-desc">
-        A redesigned workflow that transforms the tab-heavy interface into an intelligent, guided publishing experience.
-      </p>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <span class="pillar-index" aria-hidden="true">01</span>
-          <h3>Guided Workflow</h3>
-          <p>Step-based flow replacing fragmented tab navigation</p>
-        </div>
-        <div class="pillar-card">
-          <span class="pillar-index" aria-hidden="true">02</span>
-          <h3>AI Content Generator</h3>
-          <p>Intelligent content assistance for descriptions and SEO</p>
-        </div>
-        <div class="pillar-card">
-          <span class="pillar-index" aria-hidden="true">03</span>
-          <h3>Smart Image Studio</h3>
-          <p>Visual-first media management with enhancement tools</p>
-        </div>
-        <div class="pillar-card">
-          <span class="pillar-index" aria-hidden="true">04</span>
-          <h3>PDP Quality Score</h3>
-          <p>Dynamic validation ensuring listing completeness</p>
-        </div>
-      </div>
-
-      <div class="solution-visual">
-        <video src="../assets/pdp_1.mp4"
-               class="solution-architecture-video"
-               autoplay
-               muted
-               loop
-               playsinline
-               controls></video>
-      </div>
-
-      <div class="media-workflow-after">
-        <h3 class="subsection-title">Smart Image Studio — Integrated Media Flow</h3>
-        <p class="media-subtitle">
-          Instead of treating media as file storage, the system treats media as part of publishing.
-        </p>
-
-        <div class="media-key-changes">
-          <h4>Key changes</h4>
-          <ul class="media-friction">
-            <li>Drag-and-drop upload directly inside PDP</li>
-            <li>Auto-save to File Cabinet in the background</li>
-            <li>Visual grid preview</li>
-            <li>Reorder via drag interaction</li>
-            <li>Primary image selection</li>
-            <li>Desktop & mobile preview simulation</li>
-          </ul>
-          <p class="media-senior-line">
-            Images are uploaded contextually and stored programmatically — without interrupting the publishing workflow.
-          </p>
-        </div>
-
-        <div class="media-compare">
-          <h4 class="media-compare-title">From File Management → To Visual Storytelling</h4>
-          <div class="media-compare-grid">
-            <div class="media-compare-before">
-              <img src="../assets/file-cabinet.webp" alt="Before: File Cabinet workflow" class="media-img small">
-              <img src="../assets/associated-images.webp" alt="Before: Associated Images tab" class="media-img small">
+        <ol class="steps" id="steps">
+          <li><b>1</b>Create</li><li><b>2</b>Media</li><li><b>3</b>Content</li><li><b>4</b>Pricing</li><li><b>5</b>Preview</li><li><b>6</b>Publish</li>
+        </ol>
+        <div class="studio__body">
+          <div class="studio__main">
+            <div class="prod">
+              <div class="fld"><label>Primary image</label><div class="prod__img" id="prodImg"><span>Primary</span><img id="prodPic" src="netsuite-pdp/products/baseball-jersey.webp" alt=""></div></div>
+              <div class="prod__info">
+                <div class="fld"><label>Title</label><div class="in" id="prodTitle">Utes Script Baseball Jersey · Black</div></div>
+                <div class="ai-box">
+                  <div class="ai-box__bar"><span class="ai-tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8z"/></svg>Draft</span>Description · reviewed by you</div>
+                  <div class="ai-box__text" id="heroDraft"><span class="caret"></span></div>
+                  <div class="ai-box__foot"><span class="pri">Accept</span><span>Edit</span><span>Regenerate</span></div>
+                </div>
+              </div>
             </div>
-            <p class="media-caption">Existing NetSuite File Cabinet & Associated Images workflow — file-based assets, manual linking, and no visual preview.</p>
-            <div class="media-compare-after">
-              <img src="../assets/netsuite-after-file.avif" alt="After: Smart Image Studio grid" class="media-img">
+            <div class="fld"><label>This week's drop · <span id="dropCount">0 of 5 published</span></label>
+              <div class="drop" id="drop">
+                <i><img src="netsuite-pdp/products/baseball-jersey.webp" alt=""></i>
+                <i><img src="netsuite-pdp/products/hockey-jersey.webp" alt=""></i>
+                <i><img src="netsuite-pdp/products/hoodie.webp" alt=""></i>
+                <i><img src="netsuite-pdp/products/raglan-tee.webp" alt=""></i>
+                <i><img src="netsuite-pdp/products/mock-neck-tee.webp" alt=""></i>
+              </div>
             </div>
-            <p class="media-caption">Redesigned PDP Studio media flow — Smart Image Studio grid with in-context upload, preview, and visual storytelling.</p>
+          </div>
+          <div class="studio__side">
+            <div class="score">
+              <div class="ring"><svg viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="28"/><circle class="v" id="ringV" cx="32" cy="32" r="28"/></svg><b id="ringN">0</b></div>
+              <div><h4>PDP quality score</h4><p id="ringL">Add media and content</p></div>
+            </div>
+            <ul class="checks" id="checks">
+              <li><i></i>Title and category</li>
+              <li><i></i>Primary image</li>
+              <li><i></i>Description reviewed</li>
+              <li><i></i>Price and tax code</li>
+              <li><i></i>Display in web store</li>
+            </ul>
+            <div class="preview-mini"><img id="prevPic" src="netsuite-pdp/products/baseball-jersey.webp" alt=""><div><b id="prevName">Utes Script Baseball Jersey</b><span>Live storefront preview</span><br><span class="live">IN SYNC</span></div></div>
           </div>
         </div>
-    </section>
-
-    <!-- Feature Deep Dive Section -->
-    <section id="features">
-      <span class="section-label">Feature Deep Dive</span>
-      <h2 class="section-title">Design solutions in detail</h2>
-      <p class="section-desc">
-        Each feature directly responds to a specific structural problem uncovered in research.
-      </p>
-
-      <div class="features-grid">
-      <!-- Feature 1: Guided Product Builder -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">01</span>
-          <h3>Guided Product Builder</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: fragmented navigation & cognitive overload.</p>
-          <p><strong>Problem:</strong> 6+ tabs and 18+ transitions required to publish a single SKU.</p>
-          <p><strong>Design decision:</strong> Step-based PDP Studio aligned to user flow: <em>Create → Media → Content → Pricing → Preview → Publish</em>.</p>
-          <p><strong>Why this matters:</strong> Makes publishing linear, predictable, and removes hidden configuration steps.</p>
-          <p class="feature-metric"><strong>Measured outcome:</strong> 70% fewer tab switches, 80% first-attempt completion.</p>
-        </div>
       </div>
-
-      <!-- Feature 2: AI Content Generator -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">02</span>
-          <h3>AI Content Generator</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: manual writing & content inconsistency.</p>
-          <p><strong>Problem:</strong> Descriptions were manually written with no structure or guidance.</p>
-          <p><strong>Design decision:</strong> Embedded a contextual AI panel directly inside the description area.</p>
-          <p><strong>Why this matters:</strong> Speeds up writing while keeping editors fully in control of tone and accuracy.</p>
-          <p class="feature-metric"><strong>Measured outcome:</strong> Noticeably lower content-writing time across usability sessions.</p>
-        </div>
-      </div>
-
-      <!-- Feature 3: Smart Image Studio -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">03</span>
-          <h3>Smart Image Studio</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: media workflow breakdown.</p>
-          <p><strong>Problem:</strong> Image upload lived in File Cabinet, forcing users to leave the PDP mid-flow.</p>
-          <p><strong>Design decision:</strong> Drag-and-drop image manager integrated directly into PDP Studio.</p>
-          <p><strong>Why this matters:</strong> Keeps users in one place, reduces context switching, and centralizes media quality.</p>
-          <p class="feature-metric"><strong>Measured outcome:</strong> 3–5 minutes saved per SKU on image handling.</p>
-        </div>
-      </div>
-
-      <!-- Feature 4: Template + Live Preview -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">04</span>
-          <h3>Template + Live Preview</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: publishing anxiety.</p>
-          <p><strong>Problem:</strong> Users published blind, then checked the live site to see if layout broke.</p>
-          <p><strong>Design decision:</strong> Split-view PDP + storefront preview that updates in real time.</p>
-          <p><strong>Why this matters:</strong> Turns publishing into a validated step instead of a risky push to production.</p>
-        </div>
-      </div>
-
-      <!-- Feature 5: PDP Quality Score -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">05</span>
-          <h3>PDP Quality Score</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: lack of validation.</p>
-          <p><strong>Problem:</strong> No enforcement of completeness or quality before publishing.</p>
-          <p><strong>Design decision:</strong> Real-time score plus checklist tied to must-have content and media.</p>
-          <p><strong>Why this matters:</strong> Moves validation from “remember everything” to a clear, system-guided finish line.</p>
-          <p class="feature-metric"><strong>Measured outcome:</strong> 80% first-attempt task completion.</p>
-        </div>
-      </div>
-
-      <!-- Feature 6: File Cabinet Optimization -->
-      <div class="feature-block simple">
-        <div class="feature-header">
-          <span class="feature-number">06</span>
-          <h3>File Cabinet Optimization</h3>
-        </div>
-        <div class="feature-content">
-          <p class="feature-addresses">Addresses: asset discoverability & governance.</p>
-          <p><strong>Problem:</strong> Media lived as unstructured folders, leading to duplicate uploads, hard-to-find assets, and broken references across SKUs.</p>
-          <p><strong>Design decision:</strong> Auto-save uploaded assets into structured, SKU-linked storage with consistent naming, metadata, and “select existing” search inside PDP Studio.</p>
-          <p><strong>Why this matters:</strong> Improves reuse, reduces errors, and keeps media management aligned with publishing—not file hunting.</p>
-          <p class="feature-metric"><strong>Measured outcome:</strong> Fewer duplicate uploads and faster asset retrieval during usability sessions.</p>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <!-- Before vs After Section -->
-    <section id="comparison">
-      <span class="section-label">Before vs After</span>
-      <h2 class="section-title">The transformation</h2>
-      
-      <div class="comparison-split">
-        <div class="comparison-side before">
-          <h3>Before</h3>
-          <div class="comparison-visual">
-            <video src="../assets/old-system-interface.mp4" class="comparison-video" autoplay muted loop playsinline controls></video>
-          </div>
-          <ul class="comparison-list">
-            <li><strong>Avg completion:</strong> 32.4 min</li>
-            <li><strong>Tab switches:</strong> 18+</li>
-            <li><strong>Preview:</strong> None</li>
-            <li><strong>Admin correction rate:</strong> 65%</li>
-            <li><strong>Quality validation:</strong> None</li>
-          </ul>
-        </div>
-
-        <div class="comparison-divider">
-          <span class="divider-icon">→</span>
-        </div>
-
-        <div class="comparison-side after">
-          <h3>After</h3>
-          <div class="comparison-visual">
-            <img src="../assets/redesigned-system.webp" alt="Redesigned NetSuite PDP Studio interface" class="comparison-image">
-          </div>
-          <ul class="comparison-list">
-            <li><strong>Avg completion:</strong> 9.8 min</li>
-            <li><strong>Tab switches:</strong> Zero</li>
-            <li><strong>Preview:</strong> Live preview included</li>
-            <li><strong>Assistance required:</strong> 20% (80% completed independently)</li>
-            <li><strong>Quality validation:</strong> Real-time scoring</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Business Impact Section -->
-    <section id="impact">
-      <span class="section-label">Business Impact</span>
-      <h2 class="section-title">Quantified productivity gains</h2>
-      
-      <div class="impact-calculation">
-        <div class="calc-step">
-          <span class="calc-label">Average time saved per SKU</span>
-          <span class="calc-value">~22 minutes</span>
-        </div>
-        <div class="calc-operator">×</div>
-        <div class="calc-step">
-          <span class="calc-label">Team publishes per week</span>
-          <span class="calc-value">50 SKUs</span>
-        </div>
-        <div class="calc-operator">=</div>
-        <div class="calc-result">
-          <span class="result-value">1,100 minutes</span>
-          <span class="result-label">Saved weekly</span>
-        </div>
-      </div>
-
-      <div class="impact-equivalency">
-        <div class="equivalency-card">
-          <span class="equivalency-value">18.3 hours</span>
-          <span class="equivalency-label">Weekly time savings</span>
-        </div>
-        <div class="equivalency-card highlight">
-          <span class="equivalency-value">0.45 FTE</span>
-          <span class="equivalency-label">Productivity gain equivalent</span>
-        </div>
-      </div>
-
-      <div class="impact-grid">
-        <div class="impact-card">
-          <span class="impact-value">70%</span>
-          <span class="impact-label">Reduction in tab switching</span>
-        </div>
-        <div class="impact-card">
-          <span class="impact-value">80%</span>
-          <span class="impact-label">First-attempt completion rate</span>
-        </div>
-        <div class="impact-card">
-          <span class="impact-value">65% → 20%</span>
-          <span class="impact-label">Admin correction rate reduction</span>
-        </div>
-      </div>
-
-      <p class="impact-note">
-        * Calculations based on usability testing results with 20 internal users and workflow analysis.
-      </p>
-    </section>
-
-    <!-- Feasibility Section -->
-    <section id="feasibility">
-      <span class="section-label">Feasibility & Constraints</span>
-      <h2 class="section-title">Working within enterprise reality</h2>
-      <p class="section-desc">
-        Designing for enterprise means respecting existing architecture while delivering meaningful improvements.
-      </p>
-
-      <div class="feasibility-grid">
-        <div class="feasibility-item">
-          <span class="feas-index" aria-hidden="true">01</span>
-          <h4>Overlay Integration Model</h4>
-          <p>Solution operates as a layer on top of existing NetSuite, not a replacement.</p>
-        </div>
-        <div class="feasibility-item">
-          <span class="feas-index" aria-hidden="true">02</span>
-          <h4>API-Based AI Integration</h4>
-          <p>AI features connect via API, keeping core ERP data separate and secure.</p>
-        </div>
-        <div class="feasibility-item">
-          <span class="feas-index" aria-hidden="true">03</span>
-          <h4>Role-Based Permissions</h4>
-          <p>Existing permission structures maintained for compliance and security.</p>
-        </div>
-        <div class="feasibility-item">
-          <span class="feas-index" aria-hidden="true">04</span>
-          <h4>Non-Disruptive Architecture</h4>
-          <p>No changes to core ERP data architecture or existing workflows.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Migration Consideration Section -->
-    <section id="migration-consideration">
-      <span class="section-label">Strategic Decision</span>
-      <h2 class="section-title">Why we didn't migrate to Shopify</h2>
-      <p class="section-desc">
-        Instead of replacing the system, we optimized the publishing layer within existing constraints.
-      </p>
-
-      <div class="migration-grid">
-        <div class="migration-item">
-          <span class="migration-index" aria-hidden="true">01</span>
-          <h4>Migration Cost</h4>
-          <p>Full platform migration would require significant investment in data migration, retraining, and potential downtime.</p>
-        </div>
-        <div class="migration-item">
-          <span class="migration-index" aria-hidden="true">02</span>
-          <h4>ERP Dependency</h4>
-          <p>NetSuite serves as the core ERP system managing inventory, accounting, and financial operations—not just e-commerce.</p>
-        </div>
-        <div class="migration-item">
-          <span class="migration-index" aria-hidden="true">03</span>
-          <h4>Accounting Integration</h4>
-          <p>Deep integration with university accounting systems would require extensive reconfiguration and testing.</p>
-        </div>
-        <div class="migration-item">
-          <span class="migration-index" aria-hidden="true">04</span>
-          <h4>Custom Workflows</h4>
-          <p>Existing custom workflows and business rules built over years would need to be rebuilt or abandoned.</p>
-        </div>
-      </div>
-
-      <div class="migration-conclusion">
-        <p>
-          <strong>The strategic approach:</strong> Rather than replacing the system, we optimized the publishing layer—delivering immediate productivity gains while preserving existing infrastructure and workflows.
-        </p>
-      </div>
-    </section>
-
-    <!-- Reflection Section -->
-    <section id="reflection">
-      <span class="section-label">Reflection</span>
-      <h2 class="section-title">Key learnings</h2>
-      
-      <div class="reflection-content">
-        <blockquote>
-          This project reinforced that in enterprise systems, value comes not from visual modernization but from reducing operational inefficiencies. Designing within ERP constraints required balancing technical feasibility, stakeholder alignment, and measurable productivity impact.
-        </blockquote>
-      </div>
-
-      <div class="learnings-grid">
-        <div class="learning-card">
-          <span class="learning-num">01</span>
-          <h4>Operational Efficiency Over Aesthetics</h4>
-          <p>In enterprise contexts, reducing cognitive friction and workflow inefficiencies delivers greater business value than visual refresh alone.</p>
-        </div>
-        <div class="learning-card">
-          <span class="learning-num">02</span>
-          <h4>Constraint-Driven Innovation</h4>
-          <p>Working within existing system boundaries requires creative solutions that respect technical architecture while delivering meaningful improvements.</p>
-        </div>
-        <div class="learning-card">
-          <span class="learning-num">03</span>
-          <h4>AI as Augmentation Tool</h4>
-          <p>AI should enhance human decision-making and reduce manual effort, not replace user agency. Maintaining user control is essential for trust and adoption.</p>
-        </div>
-        <div class="learning-card">
-          <span class="learning-num">04</span>
-          <h4>Quantified Impact Matters</h4>
-          <p>Translating design improvements into measurable productivity gains (FTE equivalency, time savings) creates stronger stakeholder buy-in and demonstrates clear ROI.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Future Improvements Section -->
-    <section id="future-improvements">
-      <span class="section-label">Future Iterations</span>
-      <h2 class="section-title">What I'd improve next</h2>
-      <p class="section-desc">
-        Senior designers always show iteration mindset. Here's the roadmap for continued optimization.
-      </p>
-
-      <div class="improvements-grid">
-        <div class="improvement-item">
-          <span class="improvement-index" aria-hidden="true">01</span>
-          <h4>Full Visual Media Grid</h4>
-          <p>Enhanced image management with drag-and-drop reordering, batch operations, and visual preview of image sequences.</p>
-        </div>
-        <div class="improvement-item">
-          <span class="improvement-index" aria-hidden="true">02</span>
-          <h4>Automated Alt-Text Generation</h4>
-          <p>AI-powered accessibility improvements with automatic alt-text generation for images based on content analysis.</p>
-        </div>
-        <div class="improvement-item">
-          <span class="improvement-index" aria-hidden="true">03</span>
-          <h4>Integrated SEO Scoring</h4>
-          <p>Real-time SEO optimization suggestions with scoring system that guides users toward search-friendly content.</p>
-        </div>
-        <div class="improvement-item">
-          <span class="improvement-index" aria-hidden="true">04</span>
-          <h4>Template-Based PDP Variations</h4>
-          <p>Pre-configured templates for different product categories (apparel, electronics, books) with category-specific field requirements.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-      <div class="footer-content">
-        <div class="footer-text">
-          <h4>Interested in this project?</h4>
-          <p>I’d love to walk through the enterprise constraints, workflow decisions, and the measurable impact behind the redesign.</p>
-        </div>
-        <div class="footer-cta">
-          <a href="../index.html" class="footer-btn footer-btn-back" aria-label="Back to portfolio"><span class="footer-btn-back__arrow" aria-hidden="true">←</span><span class="footer-btn-back__text">Back to Portfolio</span></a>
-          <a href="mailto:ajithalphonse300@gmail.com" class="footer-btn primary">Get in touch</a>
-        </div>
-      </div>
-    </footer>
-
+      <p class="stage__note">Interactive demo of the studio, built for this page with real Campus Store products.</p>
+    </div>
   </div>
+</section>
 
-  <script>
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+<!-- ============ OUTCOME ============ -->
+<section class="s" id="outcome">
+  <div class="wrap">
+    <p class="kick reveal"><b>00</b> Outcome</p>
+    <h2 class="h reveal">One guided screen replaced a six-tab hunt. <em>Here is what changed.</em></h2>
+    <div class="outcome reveal" id="outcomeGrid">
+      <div class="big">
+        <div>
+          <span class="was">32.4 min</span>
+          <div class="num" style="margin-top:10px"><span data-count="9.8" data-dec="1">9.8</span><small>min / SKU</small></div>
+          <p>Average time to publish one product page, measured in usability testing.</p>
+        </div>
+        <div class="bar-viz" aria-hidden="true">
+          <div>Before<span style="--w:1"></span>32.4</div>
+          <div>After<span style="--w:.302"></span>9.8</div>
+        </div>
+      </div>
+      <div><div class="num"><span data-count="70">70</span><small>%</small></div><p>Fewer tab switches per SKU (from 18+).</p></div>
+      <div><div class="num"><span data-count="80">80</span><small>%</small></div><p>Completed the task on the first attempt, unassisted.</p></div>
+      <div><div class="num">65→20<small>%</small></div><p>Admin correction rate after publishing.</p></div>
+      <div><div class="num"><span data-count="18.3" data-dec="1">18.3</span><small>h / wk</small></div><p>Projected team time saved (~22 min × 50 SKUs).</p></div>
+      <div><div class="num"><span data-count="0.45" data-dec="2">0.45</span><small>FTE</small></div><p>Productivity gain equivalent for the publishing team.</p></div>
+      <div><div class="num"><span data-count="20">20</span><small>users</small></div><p>Uploaders, merchandisers, admins and developers tested.</p></div>
+    </div>
+    <p class="foot-note reveal">Measured in moderated usability testing with 20 internal users. Weekly savings and FTE are projections from those results.</p>
+  </div>
+</section>
 
-    // Side navigation active state
-    const sections = document.querySelectorAll('section[id]');
-    const navItems = document.querySelectorAll('.side-nav-item');
+<!-- ============ CONTEXT ============ -->
+<section class="s" id="context">
+  <div class="wrap two">
+    <div>
+      <p class="kick reveal"><b>01</b> Context</p>
+      <h2 class="h reveal">Revenue lives on product pages. <em>The tool that makes them was built for accounting.</em></h2>
+      <p class="lead reveal">The Campus Store sells through a web store driven by Oracle NetSuite. Every SKU needs content, media, pricing and web settings, and NetSuite spreads those across tabs that mirror its data model, not the job of publishing.</p>
+      <div class="chain reveal" aria-label="How a product reaches a customer"><span>Merchandiser</span><i>→</i><span>NetSuite item record</span><i>→</i><span>SuiteCommerce web store</span><i>→</i><span>Student / customer</span></div>
+    </div>
+    <div class="reveal">
+      <dl class="facts">
+        <div><dt>Organization</dt><dd>University of Utah Campus Store</dd></div>
+        <div><dt>Users</dt><dd>Content uploaders, merchandisers, NetSuite admins, developers</dd></div>
+        <div><dt>Business stake</dt><dd>Revenue-generating product listings, published every week</dd></div>
+        <div><dt>Brief</dt><dd>Self-initiated. I saw the friction, brought data, and turned it into an official project with the store and the NetSuite team.</dd></div>
+        <div><dt>What I owned</dt><dd>Research and synthesis · workflow architecture · AI interaction, guardrails and prompt contract · high-fidelity prototype · usability testing and impact model · integration plan with admins</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -60% 0px',
-      threshold: 0
-    };
+<!-- ============ PROBLEM ============ -->
+<section class="s" id="problem">
+  <div class="wrap">
+    <p class="kick reveal"><b>02</b> Problem</p>
+    <h2 class="h reveal">The ERP's structure and the merchandiser's mental model <em>pointed in different directions.</em></h2>
+    <p class="lead reveal">Across 12 observed publishing sessions, one SKU took <b>32.4 minutes</b>, <b>18+ tab switches</b>, <b>3–5 minutes</b> just finding image paths, and <b>2–3 validation revisits</b> before the final save.</p>
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('data-section') === id) {
-              item.classList.add('active');
-            }
-          });
-        }
-      });
-    }, observerOptions);
+    <div class="maze reveal" id="maze" data-mode="before">
+      <div class="maze__head">
+        <div class="toggle" role="group" aria-label="Show workflow">
+          <button type="button" aria-pressed="true" data-mode="before">Before · NetSuite tabs</button>
+          <button type="button" aria-pressed="false" data-mode="after">After · PDP Studio</button>
+        </div>
+        <p class="maze__stat" id="mazeStat"><b>18+</b>transitions per SKU</p>
+      </div>
+      <svg viewBox="0 0 1100 420" role="img" aria-labelledby="mazeT">
+        <title id="mazeT">Before: the route bounces between six NetSuite tabs and keeps returning to Web Store. After: six steps in one straight line.</title>
+        <g class="layer layer--before">
+          <path class="route route--before" id="routeB" d="M90 110 Q180 250 270 310 Q360 220 450 110 Q360 230 270 310 Q540 380 810 310 Q540 360 270 310 Q450 180 630 110 Q810 60 990 110 Q630 330 270 310 Q160 230 90 110"/>
+          <g class="node"><rect x="15" y="82" width="150" height="56" rx="12"/><text x="90" y="108" text-anchor="middle">Campus Stores</text><text class="sub" x="90" y="126" text-anchor="middle">visibility</text></g>
+          <g class="node"><rect x="195" y="282" width="150" height="56" rx="12"/><text x="270" y="308" text-anchor="middle">Web Store</text><text class="sub" x="270" y="326" text-anchor="middle">content · hub</text></g>
+          <g class="node"><rect x="375" y="82" width="150" height="56" rx="12"/><text x="450" y="108" text-anchor="middle">Custom</text><text class="sub" x="450" y="126" text-anchor="middle">categories</text></g>
+          <g class="node"><rect x="555" y="82" width="150" height="56" rx="12"/><text x="630" y="108" text-anchor="middle">Related Records</text><text class="sub" x="630" y="126" text-anchor="middle">cross-sell</text></g>
+          <g class="node"><rect x="735" y="282" width="150" height="56" rx="12"/><text x="810" y="308" text-anchor="middle">File Cabinet</text><text class="sub" x="810" y="326" text-anchor="middle">images, outside PDP</text></g>
+          <g class="node"><rect x="915" y="82" width="150" height="56" rx="12"/><text x="990" y="108" text-anchor="middle">SuiteCommerce</text><text class="sub" x="990" y="126" text-anchor="middle">extensions</text></g>
+        </g>
+        <g class="layer layer--after">
+          <path class="route route--after" id="routeA" d="M90 210 L990 210"/>
+          <g class="node"><rect x="20" y="182" width="140" height="56" rx="12"/><text x="90" y="208" text-anchor="middle">Create</text><text class="sub" x="90" y="226" text-anchor="middle">title · category</text></g>
+          <g class="node"><rect x="200" y="182" width="140" height="56" rx="12"/><text x="270" y="208" text-anchor="middle">Media</text><text class="sub" x="270" y="226" text-anchor="middle">in place</text></g>
+          <g class="node"><rect x="380" y="182" width="140" height="56" rx="12"/><text x="450" y="208" text-anchor="middle">Content</text><text class="sub" x="450" y="226" text-anchor="middle">AI draft + edit</text></g>
+          <g class="node"><rect x="560" y="182" width="140" height="56" rx="12"/><text x="630" y="208" text-anchor="middle">Pricing</text><text class="sub" x="630" y="226" text-anchor="middle">+ related items</text></g>
+          <g class="node"><rect x="740" y="182" width="140" height="56" rx="12"/><text x="810" y="208" text-anchor="middle">Preview</text><text class="sub" x="810" y="226" text-anchor="middle">desktop · mobile</text></g>
+          <g class="node"><rect x="920" y="182" width="140" height="56" rx="12" style="stroke:#16a34a"/><text x="990" y="208" text-anchor="middle">Publish</text><text class="sub" x="990" y="226" text-anchor="middle">score-gated</text></g>
+        </g>
+      </svg>
+      <p class="maze__note" id="mazeNote">Every trip ends back at Web Store. Users finish content, then remember visibility, categories, images and cross-sell live somewhere else.</p>
+    </div>
 
-    sections.forEach(section => observer.observe(section));
+    <div class="tabs6">
+      <div class="tc reveal"><span class="tc__n">TAB 1</span><h4>Campus Stores</h4><p>"Display in Web Store" sits on its own tab, away from the content.</p><p class="ev">4 of 12 sessions forgot it. Products stayed hidden.</p></div>
+      <div class="tc reveal"><span class="tc__n">TAB 2</span><h4>Web Store</h4><p>Content lives here; media and categories live elsewhere. No preview before publishing.</p><p class="ev">Publish-blind: anxiety, rework, inconsistent formatting.</p></div>
+      <div class="tc reveal"><span class="tc__n">TAB 3</span><h4>Custom</h4><p>Commerce categories and key metadata hide under a generic "Custom" label.</p><p class="ev">3 users needed help finding categories. Misclassified items dilute SEO.</p></div>
+      <div class="tc reveal"><span class="tc__n">TAB 4</span><h4>Related Records</h4><p>Cross-sell and bundles feel optional because they sit outside the publishing path.</p><p class="ev">Only 40% of SKUs had related items. Missed upsell.</p></div>
+      <div class="tc reveal"><span class="tc__n">TAB 5</span><h4>SuiteCommerce Extension</h4><p>Technical storefront logic mixed into the flow, so non-technical users avoid it.</p><p class="ev">Over-reliance on developers, slower iteration.</p></div>
+      <div class="tc reveal"><span class="tc__n">OUTSIDE</span><h4>File Cabinet</h4><p>Images live outside the product record: upload, copy the path, come back, paste.</p><p class="ev">3–5 min per SKU on images. Broken links in 2 sessions.</p></div>
+    </div>
 
-    // Animate on scroll
-    const animateObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
+    <div class="two mt-l">
+      <div class="reveal">
+        <div class="frame"><video src="netsuite-pdp/problem_pdp.mp4" poster="netsuite-pdp/problem_pdp-poster.webp" muted loop playsinline preload="none" data-lazy></video></div>
+        <p class="cap"><b>The existing item record.</b> Publishing is spread across numbered tabs.</p>
+      </div>
+      <div class="reveal">
+        <h3 class="t3">The image loop, before</h3>
+        <ol class="loop">
+          <li>Leave the product page</li><li>Open File Cabinet</li><li>Search by SKU</li><li>Upload</li><li>Copy the reference</li><li class="back">Return to the product</li><li class="back">Paste the link</li><li>Save</li><li class="back">Re-check it worked</li>
+        </ol>
+        <p class="lead" style="font-size:16px">Nine steps, no visual confirmation, and a context break every time. Media was treated as file storage, not as part of the story the page tells.</p>
+      </div>
+    </div>
 
-    document.querySelectorAll('.insight-card, .pillar-card, .feature-block, .learning-card, .feasibility-item, .impact-card, .problem-tab-card').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-      animateObserver.observe(el);
-    });
+    <div class="two mt-m">
+      <figure class="reveal"><div class="frame"><img src="netsuite-pdp/file-cabinet.webp" alt="NetSuite File Cabinet folder list view" loading="lazy" width="2000" height="1076"></div><figcaption class="cap"><b>File Cabinet.</b> A folder list, far from the product.</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="netsuite-pdp/associated-images.webp" alt="Associated Images tab with file names and no image preview" loading="lazy" width="2000" height="1039"></div><figcaption class="cap"><b>Associated Images tab.</b> File names, no preview.</figcaption></figure>
+    </div>
 
-    // Scroll-scrub videos based on section progress (NetSuite PDP + problem PDP)
-    const initScrollScrubVideo = (container) => {
-      const video = container.querySelector('.scroll-scrub-video-el');
-      if (!video) return;
+    <div class="models">
+      <div class="model reveal"><h4>How the ERP is organised</h4><p>Inventory → Pricing → Web → Custom → Extensions</p></div>
+      <span class="vs reveal">VS</span>
+      <div class="model model--user reveal"><h4>How merchandisers think</h4><p>Create product → Add images → Write content → Set price → Preview → Publish</p></div>
+    </div>
+    <p class="lead reveal">That misalignment was the root problem. Not the visual design of any single tab.</p>
+  </div>
+</section>
 
-      video.pause();
-      video.currentTime = 0;
+<!-- ============ RESEARCH ============ -->
+<section class="s" id="research">
+  <div class="wrap">
+    <p class="kick reveal"><b>03</b> Research</p>
+    <h2 class="h reveal">20 people, 12 sessions, <em>four structural issues.</em></h2>
+    <div class="two mt-m">
+      <div class="reveal">
+        <h3 class="t3">Participants</h3>
+        <div class="people" aria-hidden="true"><div style="--n:8">8 uploaders</div><div style="--n:6">6 merchandisers</div><div style="--n:4">4 admins</div><div style="--n:2">2</div></div>
+        <p class="legend"><span><b>8</b> content uploaders</span><span><b>6</b> merchandisers</span><span><b>4</b> NetSuite admins</span><span><b>2</b> developers</span></p>
+        <div class="methods">
+          <div><span>01</span>Workflow observation</div><div><span>02</span>Stakeholder interviews</div><div><span>03</span>Usability testing</div><div><span>04</span>Competitive benchmarking</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="t3">Test task</h3>
+        <p class="lead" style="margin-top:10px;font-size:17px">"Create and prepare a new SKU for publishing." Same task before and after, so the numbers compare like for like.</p>
+        <h3 class="t3 mt-m">What I measured</h3>
+        <div class="measures"><span>Completion time</span><span>Task errors</span><span>Assistance needed</span><span>Post-task confidence</span></div>
+      </div>
+    </div>
 
-      video.addEventListener('loadedmetadata', () => {
-        const duration = video.duration || 0;
-        if (!duration) return;
+    <div class="finds">
+      <div class="find reveal"><span class="stat">18+</span><span class="stat-l">transitions per SKU</span><h4>Fragmented publishing</h4><p>6+ tabs and external file storage for one task. ERP structure ≠ publishing workflow.</p></div>
+      <div class="find reveal"><span class="stat">2–3</span><span class="stat-l">validation revisits per SKU</span><h4>Missing guidance</h4><p>No progression or validation, so people double-check every tab before saving.</p></div>
+      <div class="find reveal"><span class="stat">3–5 min</span><span class="stat-l">per SKU on images</span><h4>Media breaks flow</h4><p>Leaving the product to upload and copy paths broke task continuity and caused broken references.</p></div>
+      <div class="find reveal"><span class="stat">5 / 20</span><span class="stat-l">worried about breaking layout</span><h4>No preview, so anxiety</h4><p>Users couldn't see the storefront before publishing and checked the live site afterwards.</p></div>
+    </div>
 
-        const scrubTarget = container;
-        let ticking = false;
+    <figure class="mt-l reveal">
+      <div class="frame"><img src="netsuite-pdp/affinity-map.webp" alt="Affinity map clustering research notes into insight groups" loading="lazy" width="2000" height="1040"></div>
+      <figcaption class="cap"><b>Synthesis.</b> Notes from interviews and sessions clustered into the four issues above.</figcaption>
+    </figure>
+  </div>
+</section>
 
-        const updateFromScroll = () => {
-          ticking = false;
-          const rect = scrubTarget.getBoundingClientRect();
-          const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+<!-- ============ TIMELINE ============ -->
+<section class="s" id="timeline">
+  <div class="wrap">
+    <p class="kick reveal"><b>04</b> Timeline</p>
+    <h2 class="h reveal">Eight weeks, from first observation <em>to a tested studio and a handoff plan.</em></h2>
+    <div class="gantt reveal" id="gantt">
+      <div class="gantt__head"><span>Aug – Sep 2026</span><span class="mo">Aug · W1</span><span>W2</span><span>W3</span><span>W4</span><span class="mo">Sep · W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+      <div class="gantt__row"><div class="gantt__label"><b>Discover</b><span>12 observed sessions, interviews, tab audit</span></div><div class="gantt__bar" style="grid-column:2/4">Observe + interview</div></div>
+      <div class="gantt__row"><div class="gantt__label"><b>Synthesize</b><span>Affinity map, 4 findings, principles</span></div><div class="gantt__bar b2" style="grid-column:4/5">Synthesis</div></div>
+      <div class="gantt__row"><div class="gantt__label"><b>Design + AI</b><span>Studio flow, AI contract, guardrails, feasibility check</span></div><div class="gantt__bar b3" style="grid-column:4/7">Studio + AI design</div></div>
+      <div class="gantt__row"><div class="gantt__label"><b>Test + iterate</b><span>20 users: time, errors, assists, confidence</span></div><div class="gantt__bar b4" style="grid-column:7/9">Usability testing</div></div>
+      <div class="gantt__row"><div class="gantt__label"><b>Handoff</b><span>Impact model, integration plan, roadmap</span></div><div class="gantt__bar b5" style="grid-column:9/10">Handoff</div></div>
+    </div>
+  </div>
+</section>
 
-          const start = viewportHeight * 0.1;
-          const end = viewportHeight * 0.9;
-          const center = rect.top + rect.height / 2;
-          const rawProgress = (center - start) / (end - start);
-          const clamped = Math.max(0, Math.min(1, rawProgress));
+<!-- ============ DECISIONS ============ -->
+<section class="s" id="decisions">
+  <div class="wrap">
+    <p class="kick reveal"><b>05</b> Decisions</p>
+    <h2 class="h reveal">Reorganise around the job, <em>not the database.</em></h2>
+    <div class="hmw reveal"><span>How might we</span>reduce publishing time and improve content consistency, without replacing the ERP the store's finances depend on?</div>
+    <div class="dmap reveal">
+      <div><span class="f hd">Finding</span><span class="arrow hd"></span><span class="d hd">Decision</span><span class="p hd">Principle</span></div>
+      <div><span class="f">Fragmented navigation</span><span class="arrow">→</span><span class="d">Guided, step-based builder</span><span class="p">One workflow in the order people think.</span></div>
+      <div><span class="f">Cognitive overload</span><span class="arrow">→</span><span class="d">Progression + quality score</span><span class="p">The system remembers, so people don't have to.</span></div>
+      <div><span class="f">Media breaks flow</span><span class="arrow">→</span><span class="d">Smart Image Studio, in place</span><span class="p">Media is content, not file storage.</span></div>
+      <div><span class="f">Blank-page writing</span><span class="arrow">→</span><span class="d">Grounded AI drafts, human-approved</span><span class="p">AI drafts; the editor decides.</span></div>
+      <div><span class="f">No preview</span><span class="arrow">→</span><span class="d">Live desktop + mobile preview</span><span class="p">See it before customers do.</span></div>
+      <div><span class="f">Hidden commerce logic</span><span class="arrow">→</span><span class="d">Categories + cross-sell in the flow</span><span class="p">Surface what affects revenue.</span></div>
+    </div>
+  </div>
+</section>
 
-          video.currentTime = clamped * duration;
-        };
+<!-- ============ THE STUDIO ============ -->
+<section class="s" id="studio">
+  <div class="wrap">
+    <p class="kick reveal"><b>06</b> The studio</p>
+    <h2 class="h reveal">Four pieces, <em>each answering one finding.</em></h2>
 
-        const onScroll = () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateFromScroll);
-          }
-        };
+    <div class="feat">
+      <div class="reveal">
+        <span class="feat__n">01 · GUIDED PRODUCT BUILDER</span>
+        <h3>Six steps instead of six tabs</h3>
+        <dl class="pdm">
+          <div><dt>Problem</dt><dd>18+ transitions to publish one SKU, with required settings hidden on other tabs.</dd></div>
+          <div><dt>Decision</dt><dd>One screen that walks Create → Media → Content → Pricing → Preview → Publish. Visibility, categories and cross-sell are part of the path, not detours.</dd></div>
+          <div><dt>Trade-off</dt><dd>A fixed order can slow experts down, so every step stays clickable in any order. Only Publish is gated.</dd></div>
+        </dl>
+        <span class="res">✓ 70% fewer tab switches · 80% first-attempt completion</span>
+      </div>
+      <div class="feat__media reveal"><div class="frame"><video src="netsuite-pdp/netsuit_pdp.mp4" poster="netsuite-pdp/netsuit_pdp-poster.webp" muted loop playsinline preload="none" data-lazy></video></div><p class="cap"><b>PDP Studio</b> inside the NetSuite item record.</p></div>
+    </div>
 
-        updateFromScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
+    <div class="feat">
+      <div class="reveal">
+        <span class="feat__n">02 · AI CONTENT GENERATOR</span>
+        <h3>A first draft, grounded in the item record</h3>
+        <dl class="pdm">
+          <div><dt>Problem</dt><dd>Descriptions were written from scratch with no structure, so tone and quality varied by person.</dd></div>
+          <div><dt>Decision</dt><dd>An AI panel inside the description field. Editors add features and keywords, pick a tone, and get an editable draft. Nothing is published without their approval.</dd></div>
+          <div><dt>Trade-off</dt><dd>Grounding limits creativity: the model can only use facts on the record. I chose accuracy over flair for a store selling to students and parents.</dd></div>
+        </dl>
+        <span class="res">✓ Noticeably less writing time across sessions</span>
+      </div>
+      <div class="feat__media reveal"><div class="frame"><video src="netsuite-pdp/pdp_1.mp4" poster="netsuite-pdp/pdp_1-poster.webp" muted loop playsinline preload="none" data-lazy></video></div><p class="cap"><b>Generate product description:</b> features and keywords in, tone selected, draft out.</p></div>
+    </div>
 
-        // Wheel-based scrubbing while hovered (prevents page scroll over the video)
-        let hovering = false;
+    <div class="feat">
+      <div class="reveal">
+        <span class="feat__n">03 · SMART IMAGE STUDIO</span>
+        <h3>Drag, drop, done. Storage happens in the background</h3>
+        <dl class="pdm">
+          <div><dt>Problem</dt><dd>A nine-step loop through File Cabinet, with no visual confirmation and broken links.</dd></div>
+          <div><dt>Decision</dt><dd>Upload into a visual grid, reorder by dragging, set the primary image. Files auto-save to a SKU-linked folder with consistent names, and "Select existing" searches past uploads.</dd></div>
+          <div><dt>Why</dt><dd>Keeps people on one screen and ends duplicate uploads and hunting for files.</dd></div>
+        </dl>
+        <span class="res">✓ 3–5 minutes saved per SKU on images</span>
+      </div>
+      <div class="feat__media reveal"><div class="frame"><img src="netsuite-pdp/after-studio.webp" alt="Smart Image Studio: a grid of product photos with a primary image and an add tile" loading="lazy" width="1280" height="720"></div><p class="cap"><b>After:</b> media as part of the page, not a file path.</p></div>
+    </div>
 
-        const onWheel = (event) => {
-          if (!hovering) return;
-          event.preventDefault();
+    <div class="feat">
+      <div class="reveal">
+        <span class="feat__n">04 · LIVE PREVIEW</span>
+        <h3>See the storefront before the customer does</h3>
+        <dl class="pdm">
+          <div><dt>Problem</dt><dd>People published blind, then checked the live site to see if the layout broke.</dd></div>
+          <div><dt>Decision</dt><dd>A split view: the product form beside a desktop and mobile storefront preview that updates as you type.</dd></div>
+          <div><dt>Why</dt><dd>Publishing becomes a checked step instead of a risky push to production.</dd></div>
+        </dl>
+        <span class="res">✓ Preview available on every SKU (was none)</span>
+      </div>
+      <div class="feat__media reveal"><div class="frame"><img src="netsuite-pdp/redesigned-system.webp" alt="Redesigned PDP Studio with form fields and storefront preview" loading="lazy" width="1024" height="721"></div><p class="cap"><b>Redesigned studio</b> with preview and publishing controls.</p></div>
+    </div>
+  </div>
+</section>
 
-          const delta = event.deltaY || event.wheelDelta || 0;
-          const direction = delta > 0 ? 1 : -1;
+<!-- ============ AI SYSTEM ============ -->
+<section class="s s--dark" id="ai">
+  <div class="wrap">
+    <p class="kick reveal"><b>07</b> AI system</p>
+    <h2 class="h reveal">I designed the AI as a careful junior writer: <em>fast, grounded, and never the one who presses publish.</em></h2>
+    <p class="lead reveal">The hard part wasn't generating text. It was deciding what the model is allowed to know, what it must refuse to guess, and how an editor can trust a draft in seconds.</p>
 
-          const scrubAmount = (Math.abs(delta) / 800) * duration * direction;
-          const nextTime = Math.max(0, Math.min(duration, video.currentTime + scrubAmount));
-          video.currentTime = nextTime;
-        };
+    <div class="ai-role">
+      <div class="yes reveal"><h4><i>✓</i>What the AI does</h4><ul>
+        <li>Drafts a description from item-record attributes and the editor's keywords</li>
+        <li>Suggests an SEO title and meta description</li>
+        <li>Matches a chosen tone: Expert, Friendly or Short</li>
+        <li>Flags facts it needs but doesn't have</li>
+      </ul></div>
+      <div class="no reveal"><h4><i>✕</i>What it never does</h4><ul>
+        <li>Invent specs, materials or capacities that aren't on the record</li>
+        <li>Mention price, stock, shipping or discounts</li>
+        <li>Publish, or change any field without the editor accepting it</li>
+        <li>See customer, order or financial data</li>
+      </ul></div>
+    </div>
 
-        scrubTarget.addEventListener('mouseenter', () => {
-          hovering = true;
-        });
+    <!-- Live, in-browser demo of the panel's behaviour -->
+    <div class="demo reveal" id="demo">
+      <div class="demo__in">
+        <div>
+          <p class="demo__label">Item record</p>
+          <div class="sku"><b>National Parks Powder Tumbler · Bryce Canyon 20oz</b><span>Drinkware › Tumblers</span></div>
+        </div>
+        <div>
+          <p class="demo__label">Attributes on the record (toggle them)</p>
+          <div class="attrs" id="attrs">
+            <button type="button" class="attr" aria-pressed="true" data-k="cap">20 oz capacity</button>
+            <button type="button" class="attr" aria-pressed="true" data-k="steel">Stainless steel</button>
+            <button type="button" class="attr" aria-pressed="true" data-k="vac">Double-wall vacuum</button>
+            <button type="button" class="attr" aria-pressed="true" data-k="copper">Copper-coated</button>
+            <button type="button" class="attr" aria-pressed="true" data-k="lid">Spill-resistant lid</button>
+            <button type="button" class="attr" aria-pressed="false" data-k="design">Bryce Canyon artwork</button>
+          </div>
+        </div>
+        <div>
+          <p class="demo__label">Tone</p>
+          <div class="tones" id="tones"><button type="button" aria-pressed="true" data-t="expert">Expert</button><button type="button" aria-pressed="false" data-t="friendly">Friendly</button><button type="button" aria-pressed="false" data-t="short">Short</button></div>
+        </div>
+        <button type="button" class="gen" id="gen"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8z"/></svg>Generate draft</button>
+      </div>
+      <div class="demo__out">
+        <div class="draft" id="draft" aria-live="polite"><span class="draft__empty">Press "Generate draft". Hover any highlighted phrase to see which attribute it came from, then switch an attribute off and generate again.</span></div>
+        <div class="checks-out" id="checksOut">
+          <div><b>Grounding</b><span id="cG">–</span></div>
+          <div><b>Missing facts</b><span id="cM">–</span></div>
+          <div><b>Publish</b><span id="cP">–</span></div>
+        </div>
+        <p class="demo__note">A simulation of the panel's rules, running in your browser. In the studio, the same contract is sent to the model through a server-side script.</p>
+      </div>
+    </div>
 
-        scrubTarget.addEventListener('mouseleave', () => {
-          hovering = false;
-        });
+    <div class="contract">
+      <div class="code reveal">
+        <div class="code__bar"><span>pdp.describe · prompt contract</span><span>sketch</span></div>
+<pre><span class="c">// what the studio sends, and what it expects back</span>
+<span class="k">task</span>:  <span class="s">"Write a campus store product description"</span>
+<span class="k">inputs</span>:
+  sku_name:   <span class="s">item.displayname</span>
+  category:   <span class="s">item.commercecategory</span>
+  attributes: <span class="s">item fields only</span>   <span class="c">// the only facts allowed</span>
+  keywords:   <span class="s">editor "features and keywords"</span>
+  tone:       <span class="s">expert | friendly | short</span>
+<span class="k">rules</span>:
+  - use only facts in attributes or keywords
+  - missing fact <span class="w">→ insert [confirm: field]</span>, never guess
+  - no price, stock, shipping or discount claims
+  - 1 short paragraph + 3–5 bullets
+<span class="k">returns</span> (JSON):
+  description, bullets[], seo_title, meta_description,
+  sources[ { sentence, attribute } ]   <span class="c">// powers the highlights</span></pre>
+      </div>
+      <div class="rules">
+        <div class="reveal"><i>01</i><p><b>Grounded by contract</b><span>The model only sees fields from the item record and the editor's keywords. If it isn't on the record, it isn't in the copy.</span></p></div>
+        <div class="reveal"><i>02</i><p><b>Flag, don't guess</b><span>A missing fact becomes a visible [confirm] chip. The quality score won't hit 100 until it's resolved.</span></p></div>
+        <div class="reveal"><i>03</i><p><b>Every sentence traceable</b><span>The response maps each sentence to its source attribute, so editors verify by hovering, not by re-reading the whole record.</span></p></div>
+        <div class="reveal"><i>04</i><p><b>Humans own publishing</b><span>Drafts land as suggestions: Accept, Edit or Regenerate per section. Accepted AI text is marked "AI-drafted, edited by" in the record history.</span></p></div>
+      </div>
+    </div>
 
-        scrubTarget.addEventListener('wheel', onWheel, { passive: false });
-      });
-    };
+    <div class="arch reveal">
+      <svg viewBox="0 0 1100 430" role="img" aria-labelledby="archT">
+        <title id="archT">Architecture: the merchandiser uses PDP Studio, a Suitelet inside NetSuite. The studio reads and writes the item record and File Cabinet through SuiteScript, and calls an AI RESTlet that sends only product fields to an external language model API.</title>
+        <rect class="zone" x="290" y="14" width="620" height="400" rx="16"/>
+        <text class="tz" x="310" y="40">ORACLE NETSUITE · CORE DATA MODEL UNCHANGED</text>
+        <path class="wire" id="w1" d="M230 210 L320 210"/>
+        <path class="wire wire--ai" id="w2" d="M580 210 C630 210 630 80 680 80"/>
+        <path class="wire wire--ai" id="w3" d="M880 80 L940 80"/>
+        <path class="wire" id="w4" d="M580 210 L680 210"/>
+        <path class="wire" id="w5" d="M580 210 C630 210 630 340 680 340"/>
+        <rect class="box" x="30" y="170" width="200" height="80" rx="12"/><text class="tl" x="50" y="204">Merchandiser</text><text class="ts" x="50" y="226">existing NetSuite roles</text>
+        <rect class="box box--ui" x="320" y="150" width="260" height="120" rx="14"/><text class="tl" x="342" y="190">PDP Studio</text><text class="ts" x="342" y="214">Suitelet UI layer</text><text class="ts" x="342" y="236">steps · preview · score</text>
+        <rect class="box box--ai" x="680" y="40" width="200" height="80" rx="12"/><text class="tl" x="700" y="74">AI RESTlet</text><text class="ts" x="700" y="96">contract · redact · log</text>
+        <rect class="box box--ai" x="940" y="40" width="145" height="80" rx="12"/><text class="tl" x="958" y="74">LLM API</text><text class="ts" x="958" y="96">external</text>
+        <rect class="box box--ns" x="680" y="170" width="200" height="80" rx="12"/><text class="tl" x="700" y="204">Item record</text><text class="ts" x="700" y="226">N/record · fields</text>
+        <rect class="box box--ns" x="680" y="300" width="200" height="80" rx="12"/><text class="tl" x="700" y="334">File Cabinet</text><text class="ts" x="700" y="356">N/file · /pdp/{sku}/</text>
+        <text class="ts" x="940" y="146">product fields only</text>
+        <circle class="pulse" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+        <circle class="pulse" r="4"><animateMotion dur="1.3s" begin="1.3s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+        <circle class="pulse pulse--g" r="4"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+        <circle class="pulse pulse--g" r="4"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+        <circle class="pulse pulse--g" r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+      </svg>
+      <div class="arch-notes">
+        <div><b>Overlay, not a rebuild</b>The studio is a layer on NetSuite. Records, accounting and inventory stay exactly where they are.</div>
+        <div><b>Keys stay server-side</b>The browser never talks to the model. A RESTlet holds the key, applies the contract and logs each call.</div>
+        <div><b>Least data out</b>Only product fields leave NetSuite. No customer, order or financial data.</div>
+        <div><b>Same permissions</b>Existing role-based access decides who can edit, generate and publish.</div>
+      </div>
+    </div>
 
-    document.querySelectorAll('.scroll-scrub-video').forEach(initScrollScrubVideo);
-  </script>
+    <p class="kick mt-l reveal" style="margin-top:72px">How I planned to measure the AI after launch</p>
+    <div class="evals reveal">
+      <div><span class="tag">Quality</span><b>Grounding rate</b><span>Share of sentences with a valid source attribute. Checked automatically from sources[].</span></div>
+      <div><span class="tag">Trust</span><b>Edit distance</b><span>How much editors change a draft. Rising edits mean the model or the tone presets are drifting.</span></div>
+      <div><span class="tag">Data</span><b>Flag rate</b><span>How often [confirm] appears. It shows admins which fields are empty upstream.</span></div>
+      <div><span class="tag">North star</span><b>Time to publish</b><span>Minutes per SKU. 9.8 in testing; the number to protect in production.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUALITY SCORE ============ -->
+<section class="s" id="quality">
+  <div class="wrap">
+    <p class="kick reveal"><b>08</b> Quality score</p>
+    <h2 class="h reveal">A clear finish line <em>instead of "did I remember everything?"</em></h2>
+    <p class="lead reveal">The score updates in real time. Gates block publishing because they break the page or hide the product. Boosters raise quality without blocking anyone.</p>
+    <div class="qs">
+      <div class="gate reveal"><h4>Publish gates <span>Must pass</span></h4><ul>
+        <li>Title, category and commerce category set <em>misclassification</em></li>
+        <li>Primary image present and loads <em>broken refs</em></li>
+        <li>Price and tax code set <em>checkout</em></li>
+        <li>"Display in Web Store" on <em>4/12 forgot</em></li>
+        <li>No open [confirm] flags from AI drafts <em>accuracy</em></li>
+      </ul></div>
+      <div class="boost reveal"><h4>Quality boosters <span>Raise score</span></h4><ul>
+        <li>3+ product views in the gallery <em>conversion</em></li>
+        <li>Description reviewed and accepted <em>consistency</em></li>
+        <li>SEO title and meta description <em>search</em></li>
+        <li>Related items configured <em>40% had them</em></li>
+        <li>Preview checked on mobile <em>layout</em></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="s" id="results">
+  <div class="wrap">
+    <p class="kick reveal"><b>09</b> Results</p>
+    <h2 class="h reveal">Same task, same people, <em>a third of the time.</em></h2>
+
+    <div class="compare reveal" id="compare" style="--x:50%">
+      <img src="netsuite-pdp/file-cabinet.webp" alt="Before: NetSuite File Cabinet" loading="lazy">
+      <img class="after" src="netsuite-pdp/after-studio.webp" alt="After: Smart Image Studio grid" loading="lazy">
+      <span class="lbl l">Before</span><span class="lbl r">After</span>
+      <div class="handle"><b>⇆</b></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+    </div>
+
+    <div class="ba reveal">
+      <table>
+        <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Average completion per SKU</td><td>32.4 min</td><td>9.8 min</td></tr>
+          <tr><td>Tab switches per SKU</td><td>18+</td><td>70% fewer</td></tr>
+          <tr><td>First-attempt completion</td><td>–</td><td>80% (20% needed help)</td></tr>
+          <tr><td>Admin corrections after publishing</td><td>65%</td><td>20%</td></tr>
+          <tr><td>Storefront preview</td><td>None</td><td>Live, desktop + mobile</td></tr>
+          <tr><td>Quality validation</td><td>None</td><td>Real-time score + gates</td></tr>
+          <tr><td>Time on images</td><td>3–5 min</td><td>In place, auto-saved</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc__l">
+        <h3 class="t3">The business case</h3>
+        <div class="eq"><span>~22 min<small>saved per SKU</small></span><i>×</i><span id="cN">50</span><i>SKUs/wk =</i><span id="cMin">1,100 min</span></div>
+        <div class="slider">
+          <label for="skus">Team publishes per week <b id="cNl">50 SKUs</b></label>
+          <input type="range" id="skus" min="10" max="150" step="5" value="50">
+        </div>
+        <p class="foot-note">50 SKUs/week is the team's real volume. Drag to see how the saving scales in peak season.</p>
+      </div>
+      <div class="calc__r">
+        <div><span class="k">Saved weekly</span><div class="v"><span id="cH">18.3</span><small>hours</small></div></div>
+        <div><span class="k">Productivity gain</span><div class="v"><span id="cF">0.45</span><small>FTE</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSTRAINTS ============ -->
+<section class="s" id="constraints">
+  <div class="wrap">
+    <p class="kick reveal"><b>10</b> Constraints</p>
+    <h2 class="h reveal">Why we didn't just move to Shopify.</h2>
+    <p class="lead reveal">It was the obvious question. NetSuite isn't only the web store: it runs inventory, accounting and university financial integrations. Replacing it to fix publishing would have been the most expensive fix for the smallest part of the problem.</p>
+    <div class="grid4">
+      <div class="reveal"><span>01</span><h4>Migration cost</h4><p>Data migration, retraining and downtime for a store that sells every day.</p></div>
+      <div class="reveal"><span>02</span><h4>ERP dependency</h4><p>Inventory, accounting and finance run on NetSuite, not just e-commerce.</p></div>
+      <div class="reveal"><span>03</span><h4>Accounting integration</h4><p>University accounting links would need extensive reconfiguration and testing.</p></div>
+      <div class="reveal"><span>04</span><h4>Years of custom rules</h4><p>Existing workflows and business rules would have to be rebuilt or dropped.</p></div>
+    </div>
+    <p class="callout reveal"><b>The call:</b> optimise the publishing layer and leave the ERP alone. Overlay UI, API-based AI, existing permissions, no change to the core data model. Faster to ship, easier to approve, nothing to migrate.</p>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="s" id="reflection">
+  <div class="wrap">
+    <p class="kick reveal"><b>11</b> Reflection</p>
+    <h2 class="h reveal">What I'd tell the next designer <em>walking into an ERP.</em></h2>
+    <div class="learn">
+      <div class="reveal"><span>01</span><h4>Workflow beats visuals</h4><p>Nothing here is a visual refresh. The win came from reordering the job to match how people think.</p></div>
+      <div class="reveal"><span>02</span><h4>Constraints are the brief</h4><p>"Don't touch the ERP" pushed us to an overlay that was cheaper, faster to approve and easier to trust.</p></div>
+      <div class="reveal"><span>03</span><h4>Design the AI's limits first</h4><p>The contract, the [confirm] flags and the source highlights mattered more to trust than the quality of the prose.</p></div>
+      <div class="reveal"><span>04</span><h4>Translate into hours</h4><p>"18.3 hours a week" and "0.45 FTE" moved stakeholders in a way that "better UX" never would.</p></div>
+    </div>
+
+    <h3 class="t3 mt-l reveal">What's next</h3>
+    <div class="next">
+      <div class="reveal"><b>AI alt text</b><p>Generate alt text from the image and record, reviewed like descriptions.</p><span class="why">Accessibility + search</span></div>
+      <div class="reveal"><b>SEO scoring</b><p>Live suggestions inside the quality score, not a separate tool.</p><span class="why">Discoverability</span></div>
+      <div class="reveal"><b>Category templates</b><p>Apparel, drinkware and books each get their own required fields.</p><span class="why">Fewer gates missed</span></div>
+      <div class="reveal"><b>Bulk publishing</b><p>Batch media and drafts for seasonal drops of many SKUs at once.</p><span class="why">Peak-season scale</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cta" id="contact">
+  <div class="wrap">
+    <h2>Want the full walkthrough?</h2>
+    <p>I'm happy to go deeper on the AI contract, the test sessions, or how we got an ERP team to say yes.</p>
+    <div class="cta__btns">
+      <a class="btn btn--w" href="mailto:ajithalphonse300@gmail.com">ajithalphonse300@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/ajith-alphonse/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="../index.html#work">← All work</a>
+    </div>
+    <div class="cta__foot"><span>© 2026 Ajith Alphonse</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="netsuite-pdp/studio.js?v=3" defer></script>
 </body>
 </html>
-
