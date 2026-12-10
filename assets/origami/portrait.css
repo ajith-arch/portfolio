@@ -1,0 +1,170 @@
+/* Home hero: identity block on the left, two-layer portrait on the right.
+   The portrait is two stacked images: black-and-white underneath, colour on top.
+   A liquid shape drifts across the colour layer and melts it away to reveal the
+   black-and-white one (see portrait.js). */
+
+:root {
+  --og-ink: #1a1a1a;
+  --og-muted: #87827d;
+  --og-line: rgba(43, 42, 43, .17);
+}
+
+/* ---------- Layout ---------- */
+body.og-home .hero-foreground-scroll { justify-content: flex-end; }
+body.og-home .header { top: 22px; }
+
+body.og-home .hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  /* stand the bust exactly on the bottom line of the frame (34px inset) */
+  padding: 0 clamp(60px, 9vw, 190px) 35px;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: none;
+}
+body.og-home .hero-layout { width: auto; align-items: flex-end; line-height: 0; }
+
+/* ---------- Frame grid with live viewport coordinates ---------- */
+.coordinate-grid {
+  position: absolute; inset: 34px 36px 34px; z-index: 1;
+  border: 1px solid var(--og-line); pointer-events: none;
+  background: linear-gradient(to right, transparent calc(50% - .5px), rgba(43, 42, 43, .065) 50%, transparent calc(50% + .5px));
+}
+.coordinate-grid::after { content: ""; position: absolute; top: 50%; height: 1px; width: 100%; background: rgba(43, 42, 43, .055); }
+.corner {
+  position: absolute; display: flex; gap: 12px; align-items: center;
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .03em; white-space: nowrap; color: var(--og-muted);
+}
+.corner.top-left { top: -26px; left: -1px; }
+.corner.top-right { top: -26px; right: -1px; }
+.corner.bottom-left { bottom: -27px; left: -1px; }
+.corner.bottom-right { bottom: -27px; right: -1px; }
+.cross { position: relative; display: block; width: 15px; height: 15px; }
+.cross::before, .cross::after { content: ""; position: absolute; background: #85817d; }
+.cross::before { width: 1px; height: 15px; top: 0; left: 7px; }
+.cross::after { width: 15px; height: 1px; top: 7px; left: 0; }
+
+/* ---------- Identity ---------- */
+body.og-home .hero-identity {
+  top: clamp(118px, 16vh, 168px);
+  left: clamp(60px, 7.2vw, 130px);
+  max-width: min(600px, 44vw);
+  padding: 0;
+  pointer-events: auto;
+}
+body.og-home .hero-identity-name {
+  font-size: clamp(44px, 4.4vw, 68px);
+  letter-spacing: -.03em; line-height: 1.04; margin: 0 0 18px;
+}
+.hero-role {
+  margin: 0 0 14px;
+  font: 600 clamp(17px, 1.35vw, 21px)/1.3 var(--font-body);
+  color: var(--og-ink); letter-spacing: -.005em;
+}
+.hero-role-dot { color: #b4afa8; margin: 0 .25em; }
+.hero-zero {
+  margin: 0 0 26px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font: 500 clamp(14px, 1.1vw, 17px)/1.3 var(--font-body); color: #55524e;
+}
+.hero-zero-chip {
+  display: inline-block; padding: 5px 10px 6px; border-radius: 6px;
+  background: var(--og-ink); color: #fff;
+  font: 700 clamp(13px, 1vw, 15px)/1 var(--font-body); letter-spacing: .02em;
+}
+.hero-quote {
+  margin: 0 0 30px; max-width: 30em;
+  font: 500 clamp(21px, 1.9vw, 28px)/1.3 var(--font-display);
+  letter-spacing: -.018em; color: var(--og-ink);
+  text-wrap: balance;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 600 14px/1 var(--font-body); letter-spacing: .02em; color: var(--og-ink);
+  text-decoration: none; padding: 13px 18px 13px 20px;
+  border: 1.5px solid var(--og-ink); border-radius: 999px;
+  background: rgba(255, 255, 255, .6);
+  transition: background .2s ease, color .2s ease;
+}
+.hero-cta:hover { background: var(--og-ink); color: #fff; }
+.hero-cta-arrow { display: inline-block; animation: hero-nudge 1.8s ease-in-out infinite; }
+@keyframes hero-nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+
+/* ---------- Logos ---------- */
+.hero-logos {
+  position: absolute; z-index: 3;
+  left: clamp(60px, 7.2vw, 130px); bottom: 66px;
+  display: flex; flex-direction: column; gap: 12px;
+  max-width: min(640px, 44vw);
+}
+.hero-logos-label {
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--og-muted);
+}
+.hero-logos-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+.hero-logo {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: 700 clamp(16px, 1.3vw, 20px)/1 var(--font-display); letter-spacing: -.02em;
+  color: #4a4744; opacity: .78; transition: opacity .2s ease;
+}
+.hero-logo:hover { opacity: 1; }
+.hero-logo img { width: 18px; height: 18px; object-fit: contain; display: block; }
+.hero-logo--amazon span { text-transform: lowercase; font-weight: 800; letter-spacing: -.04em; }
+.hero-logo--flipkart span { font-style: italic; font-weight: 800; }
+.hero-logo--practo span { font-weight: 800; letter-spacing: -.03em; }
+.hero-logo--netsuite span { font-weight: 700; letter-spacing: -.01em; }
+.hero-logo--utah span { font: 600 clamp(13px, 1vw, 15px)/1 var(--font-body); letter-spacing: 0; }
+
+/* ---------- Portrait: two layers + liquid ---------- */
+.portrait-wrap {
+  position: relative; margin: 0; flex: none; line-height: 0;
+  /* sized from the screen height so the whole bust sits inside the frame, under the nav */
+  --og-w: clamp(300px, min(calc((100svh - 300px) * .8987), calc(100vw - 800px)), 640px);
+  width: var(--og-w); aspect-ratio: 1189 / 1323;
+  user-select: none; -webkit-user-select: none;
+  transform: translate3d(0, 0, 0);
+  z-index: 2;
+}
+.portrait-wrap > img, .portrait-wrap > canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+}
+.layer-bw { z-index: 1; }
+/* colour layer: shown as an image until the canvas takes over (and when motion is reduced) */
+.layer-color { z-index: 2; }
+.liquid-canvas { z-index: 3; opacity: 0; transition: opacity .2s ease; }
+.portrait-wrap.is-liquid .liquid-canvas { opacity: 1; }
+.portrait-wrap.is-liquid .layer-color { visibility: hidden; }
+.portrait-wrap { pointer-events: auto; }
+.portrait-wrap > * { pointer-events: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  body.og-home .hero-identity { max-width: 48vw; }
+  .hero-logos { max-width: 48vw; }
+}
+@media (max-width: 768px) {
+  body.og-home .hero { height: auto; min-height: 100svh; }
+  body.og-home .hero-foreground-scroll { justify-content: flex-start; }
+  body.og-home .hero-identity {
+    position: relative; top: auto; left: auto; max-width: none; width: 100%;
+    padding: 96px 24px 8px; text-align: left;
+  }
+  body.og-home .hero-identity-name { font-size: 40px; }
+  .hero-logos { position: relative; left: auto; bottom: auto; max-width: none; padding: 18px 24px 0; }
+  body.og-home .hero-inner { min-height: 0; padding: 12px 18px 0; align-items: center; }
+  .portrait-wrap { --og-w: min(calc(100vw - 80px), 380px); }
+  .coordinate-grid { inset: 42px 22px 22px; }
+  .corner { font-size: 10px; }
+}
+@media (max-height: 700px) and (min-width: 769px) {
+  .hero-quote { margin-bottom: 20px; }
+  .hero-zero { margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-arrow { animation: none; }
+  .liquid-canvas { transition: none; }
+}
