@@ -357,7 +357,7 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
     <a class="back" href="../../index.html#work">← Back to projects</a>
     <a class="home" href="../../index.html">Home</a>
     <div class="where" id="where"><b>APEX</b> · Fulfillment Intelligence</div>
-    <span class="pct" id="pct">12 min read</span>
+    <span class="pct" id="pct">0% read</span>
     <span class="clock"><span>Incident clock</span><b id="clk">14:07</b><span id="clkl">shift underway</span></span>
   </div>
 </header>
@@ -801,7 +801,7 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
   function onScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight, p = max > 0 ? window.scrollY / max : 0;
     bar.style.width = (p * 100) + '%';
-    pct.textContent = p > .985 ? 'Finished' : Math.round(p * 100) + '% read · ' + Math.max(1, Math.ceil(12 * (1 - p))) + ' min left';
+    pct.textContent = p > .985 ? 'Finished' : Math.round(p * 100) + '% read';
     var probe = window.innerHeight * .4, ch = null, cl = null;
     chs.forEach(function (c) { if (c.getBoundingClientRect().top < probe) ch = c; });
     clocks.forEach(function (c) { if (c.getBoundingClientRect().top < probe) cl = c; });

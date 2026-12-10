@@ -38,11 +38,11 @@ body.kx::before {
     overflow: clip;
 }
 
-/* ---------- Full-bleed path box (1200 x 2900) ---------- */
+/* ---------- Full-bleed path box (1200 x 2827) ---------- */
 .kx-curve__box {
     position: relative;
     width: 100%;
-    aspect-ratio: 1200 / 2900;
+    aspect-ratio: 1200 / 2827;
     container-type: inline-size;
 }
 .kx-curve__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -57,7 +57,7 @@ body.kx::before {
 .kx-stop {
     position: absolute;
     left: calc(var(--x) / 1200 * 100%);
-    top: calc(var(--y) / 2900 * 100%);
+    top: calc(var(--y) / 2827 * 100%);
     width: 0; height: 0;
     z-index: 2;
 }
@@ -72,6 +72,8 @@ body.kx::before {
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--cv-orange);
+    /* a soft halo in the page colour keeps the words readable where the line passes behind them */
+    text-shadow: 0 0 0 #fafafa, .05em 0 0 #fafafa, -.05em 0 0 #fafafa, 0 .05em 0 #fafafa, 0 -.05em 0 #fafafa, .035em .035em 0 #fafafa, -.035em .035em 0 #fafafa, .035em -.035em 0 #fafafa, -.035em -.035em 0 #fafafa;
     opacity: 0;
     transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
 }
