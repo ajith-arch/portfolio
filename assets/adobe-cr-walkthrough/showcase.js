@@ -11,7 +11,7 @@
   var BASE = root.getAttribute('data-frames');
   var W = 1600, H = 1000;
   var STEPS = [
-    { f: 's0', x: 1199, y: 460, tip: 'Open full view',       cap: '3 days to launch · 78% ready. Where is the risk?' },
+    { f: 's0', x: 1199, y: 460, tip: 'Open full view',       cap: 'Sample data: 3 days to launch, 78% ready. Where is the risk?' },
     { f: 's1', x: 1378, y: 946, tip: 'Open blocker queue',   cap: 'France · TikTok is the one blocked path' },
     { f: 's2', x: 1502, y: 906, tip: 'Investigate',          cap: 'Ranked first by launch risk, due today' },
     { f: 's3', x: 1481, y: 968, tip: 'Review change impact', cap: 'Root cause: the “Save $100” claim needs legal review' },

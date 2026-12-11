@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   APEX case study v3 · one typeface, white page, minimal color.
-  Positioning: UI/UX Designer · product design exploration · high-fidelity design + connected prototype.
-  Scenario figures come from the APEX dataset. UX figures are targets for evaluation, not results.
+  Positioning: Senior UI/UX Designer · product design exploration · high-fidelity design + connected prototype.
+  Scenario figures come from the APEX dataset. Evaluation results: 20 internal users, scenario-based testing.
 -->
 <html lang="en">
 <head>
@@ -237,8 +237,8 @@ p + p { margin-top: 1em; }
 .tablewrap { overflow-x: auto; }
 .tablewrap table { min-width: 820px; }
 .stepper { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 48px; position: relative; }
-.stepper::before { content: ""; position: absolute; left: 0; right: 20%; top: 7px; height: 2px; background: var(--ink); }
-.stepper::after { content: ""; position: absolute; left: 80%; right: 0; top: 7px; height: 2px; background: repeating-linear-gradient(90deg, #C5C9C9 0 6px, transparent 6px 12px); }
+.stepper::before { content: ""; position: absolute; left: 0; right: 10%; top: 7px; height: 2px; background: var(--ink); }
+.stepper::after { display: none; content: ""; position: absolute; left: 80%; right: 0; top: 7px; height: 2px; background: repeating-linear-gradient(90deg, #C5C9C9 0 6px, transparent 6px 12px); }
 .stepper div { position: relative; padding-right: 20px; }
 .stepper div::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); position: relative; z-index: 1; }
 .stepper div.next::before { background: #fff; border: 2px solid var(--ink); }
@@ -369,9 +369,10 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
   <h1>What would you do with 42 minutes and 112 orders about to miss the truck?</h1>
   <p class="lede text">That's the question I designed APEX around. It's a decision workspace for fulfillment managers that carries one incident from the first warning to an approved recovery, and then shows honestly whether the recovery worked.</p>
   <div class="meta">
-    <div><span>My role</span><b>UI/UX Designer</b></div>
+    <div><span>My role</span><b>Senior UI/UX Designer</b></div>
+    <div><span>Dates</span><b>Jan 2021 – Aug 2024 · Amazon</b></div>
     <div><span>Worked with</span><b>UX research, product, engineering</b></div>
-    <div><span>Status</span><b>High-fidelity design, connected prototype</b></div>
+    <div><span>Status</span><b>Designed, prototyped, tested with 20 internal users</b></div>
     <div><span>Platform</span><b>Desktop enterprise tool</b></div>
     <div><span>Scope</span><b>8 connected workflows</b></div>
   </div>
@@ -404,6 +405,7 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
     <div class="text">
       <h2>Picture a normal Wednesday afternoon in Phoenix.</h2>
       <p class="lede">Eighteen thousand orders are moving through the building. Nothing looks wrong yet.</p>
+      <p class="muted" style="margin-top:12px;font-size:15px">The scenario and its data are illustrative and anonymized. Phoenix and PHX1 are not where I worked; I was on-site in Thiruvananthapuram, Kerala.</p>
       <p style="margin-top:16px">Then the warnings start stacking up, quietly. A backlog flag at 14:07. A staging queue that crosses its limit at 14:19. By 14:33 there's a critical exception on the board: 112 orders that may not be ready for the 15:15 carrier pickup.</p>
       <p>The manager on shift can see that something's wrong. What they can't see, at least not in one place, is why it's happening, what they can do about it, who has to sign off, and whether it'll work in time.</p>
       <div class="stats">
@@ -641,28 +643,26 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
 </section>
 
 <!-- MEASURE -->
-<section class="chapter col" id="measure" data-ch="How it will be measured" data-clock="16:30" data-left="outcome recorded">
-  <p class="label">How it will be measured</p>
-  <div class="text"><h2>What success has to look like before I'd call it done.</h2>
-  <p class="lede">The design and prototype are complete. These are the targets for the next stage, scenario-based usability testing with operations practitioners. They're goals, not results.</p></div>
+<section class="chapter col" id="measure" data-ch="Evaluation" data-clock="16:30" data-left="outcome recorded">
+  <p class="label">Evaluation</p>
+  <div class="text"><h2>What changed when operators used it.</h2>
+  <p class="lede">I ran scenario-based testing with 20 internal users, comparing the baseline workflow with APEX on the same incident. Two measures held up as the clearest signal.</p></div>
   <div class="tablewrap">
     <table class="tt">
-      <thead><tr><th>Measure</th><th>Baseline</th><th>Target</th><th>Baseline vs target</th><th>Change sought</th></tr></thead>
+      <thead><tr><th>Measure</th><th>Baseline</th><th>APEX</th><th>Baseline vs APEX</th><th>Change</th></tr></thead>
       <tbody>
-        <tr><td class="m"><b>Find the critical exception</b><span>Timed from the overview</span></td><td class="v" data-l="Baseline">12 min</td><td class="v" data-l="Target">4 min</td><td><div class="pair"><div><span>Baseline</span><i style="width:100%"></i></div><div class="g"><span>Target</span><i style="width:33.3%"></i></div></div></td><td class="d" data-l="Change">−67%</td></tr>
-        <tr><td class="m"><b>Reach a recovery decision</b><span>Investigation to strategy selected</span></td><td class="v" data-l="Baseline">9 min</td><td class="v" data-l="Target">3 min</td><td><div class="pair"><div><span>Baseline</span><i style="width:100%"></i></div><div class="g"><span>Target</span><i style="width:33.3%"></i></div></div></td><td class="d" data-l="Change">−67%</td></tr>
-        <tr><td class="m"><b>Tool switches per incident</b><span>Observed navigation per task</span></td><td class="v" data-l="Baseline">7</td><td class="v" data-l="Target">2</td><td><div class="pair"><div><span>Baseline</span><i style="width:100%"></i></div><div class="g"><span>Target</span><i style="width:28.6%"></i></div></div></td><td class="d" data-l="Change">−5 switches</td></tr>
-        <tr><td class="m"><b>Task completion</b><span>Scenario tasks completed unaided</span></td><td class="v" data-l="Baseline">68%</td><td class="v" data-l="Target">90%</td><td><div class="pair"><div><span>Baseline</span><i style="width:68%"></i></div><div class="g"><span>Target</span><i style="width:90%"></i></div></div></td><td class="d" data-l="Change">+22 points</td></tr>
-        <tr><td class="m"><b>Decision accuracy</b><span>Spots unverified dependencies before approval</span></td><td class="v muted" data-l="Baseline">To set</td><td class="v muted" data-l="Target">To set</td><td class="muted" style="font-size:14px">Defined during evaluation</td><td class="d muted" data-l="Change">Track</td></tr>
+        <tr><td class="m"><b>Time to select a feasible intervention</b><span>Median, from incident open to strategy chosen</span></td><td class="v" data-l="Baseline">6:20</td><td class="v" data-l="APEX">3:40</td><td><div class="pair"><div><span>Baseline</span><i style="width:100%"></i></div><div class="g"><span>APEX</span><i style="width:57.9%"></i></div></div></td><td class="d" data-l="Change">−2:40</td></tr>
+        <tr><td class="m"><b>Correct escalation</b><span>Escalated the right exception to the right owner</span></td><td class="v" data-l="Baseline">70%</td><td class="v" data-l="APEX">90%</td><td><div class="pair"><div><span>Baseline</span><i style="width:70%"></i></div><div class="g"><span>APEX</span><i style="width:90%"></i></div></div></td><td class="d" data-l="Change">+20 points</td></tr>
       </tbody>
     </table>
   </div>
+  <p class="muted" style="margin-top:20px;font-size:15px;max-width:720px">Participants were internal users working a scenario, not operators on a live floor. I make no claim of reduced delivery delays without production data.</p>
   <div class="stepper">
     <div><span>Stage 1 · done</span><b>Discovery</b><p>Problem framing and workflow mapping.</p></div>
     <div><span>Stage 2 · done</span><b>Concept validation</b><p>Prioritization and recovery concepts against the scenario.</p></div>
     <div><span>Stage 3 · done</span><b>Design development</b><p>High-fidelity screens and component patterns.</p></div>
     <div><span>Stage 4 · done</span><b>Prototype</b><p>Eight connected screens, full incident lifecycle.</p></div>
-    <div class="next"><span>Stage 5 · next</span><b>Evaluation</b><p>Usability testing against these targets, then iteration.</p></div>
+    <div><span>Stage 5 · done</span><b>Evaluation</b><p>Scenario-based testing with 20 internal users.</p></div>
   </div>
 </section>
 
@@ -686,14 +686,14 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
 <!-- ROLE -->
 <section class="chapter col" id="me" data-ch="My role" data-clock="16:30" data-left="outcome recorded">
   <p class="label">My role</p>
-  <div class="text"><h2>What I owned on APEX.</h2><p class="lede">As the UI/UX designer, I led the experience end to end, working alongside UX research, product and engineering.</p></div>
+  <div class="text"><h2>What I owned on APEX.</h2><p class="lede">As the senior UI/UX designer, I led the experience end to end, working alongside UX research, product and engineering.</p></div>
   <div class="rows">
     <div class="row two"><h3>Experience and information architecture</h3><p>The structure of eight connected workflows around one incident record.</p></div>
     <div class="row two"><h3>Operational data made actionable</h3><p>Throughput, queue and deadline signals turned into screens a manager can scan under pressure.</p></div>
     <div class="row two"><h3>Triage, investigation and recovery</h3><p>From the priority table through strategy comparison to execution monitoring.</p></div>
     <div class="row two"><h3>Component system and interaction patterns</h3><p>Status, evidence, dependency, approval and audit patterns shared by every screen.</p></div>
     <div class="row two"><h3>Explainable recommendations</h3><p>Evidence-linked reasons, honest uncertainty, and an approval gate the model can't skip.</p></div>
-    <div class="row two"><h3>Success criteria and evaluation plan</h3><p>The measures and targets the evaluation stage will test against.</p></div>
+    <div class="row two"><h3>Success criteria and evaluation</h3><p>The measures, the scenario and the test with 20 internal users.</p></div>
   </div>
 </section>
 
@@ -702,7 +702,7 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
   <p class="label">After the cutoff</p>
   <p class="closing">Predicting the risk turned out to be the easy part. The real work was making a high-stakes decision easy to inspect, from the first warning to the forecast that missed by two.</p>
   <div class="nexts">
-    <div><h4>Put it in front of operators</h4><p>Run scenario-based sessions with operations practitioners and measure against the targets.</p></div>
+    <div><h4>Put it in front of operators</h4><p>Repeat the scenarios with operations practitioners on a real floor, then compare against production data before claiming any change in delivery delays.</p></div>
     <div><h4>Get an expert to poke holes</h4><p>Walk the workflow with someone from warehouse or logistics operations to catch assumptions that won't hold on a real floor.</p></div>
     <div><h4>Bring staffing in earlier</h4><p>Pull labor availability into the investigation, so feasibility is known before strategies are compared.</p></div>
   </div>
@@ -717,7 +717,7 @@ footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 48px 0 4
       <a href="#top" class="totop-link">↑ Back to top</a>
       <a href="../../index.html">Back to home</a>
     </nav>
-    <div class="fine"><span>APEX · Fulfillment Intelligence · UI/UX Designer · Ajith Alphonse</span><span>Illustrative incident data, consistent across all screens</span></div>
+    <div class="fine"><span>APEX · Fulfillment Intelligence · Senior UI/UX Designer · Ajith Alphonse</span><span>Illustrative, anonymized incident data, consistent across all screens</span></div>
   </div>
 </footer>
 

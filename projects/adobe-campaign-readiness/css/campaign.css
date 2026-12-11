@@ -1738,3 +1738,81 @@ dd.row__body {
   .case-footer__nav { width: 100%; }
   .case-footer__nav a { flex: 1 1 100%; text-align: center; }
 }
+
+/* Tighter vertical rhythm */
+:root { --section-y: 104px; }
+@media (max-width: 760px) { :root { --section-y: 72px; } }
+
+/* Rules, now inside the reframe */
+.rules { margin-top: 48px; }
+.rules__title { margin: 0 0 20px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.rules .principles { margin-top: 0; }
+
+/* Before / after */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
+.ba__item { margin: 0; }
+.ba__img { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--media-bg); }
+.ba__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; }
+.ba__item figcaption { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.ba__tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.ba__tag--after { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.viz__caption b { color: var(--ink-2); font-weight: 600; }
+
+/* Four decisions */
+.decisions { border-top: 1px solid var(--ink); }
+.decisions__head, .decisions__row { display: grid; grid-template-columns: 0.8fr 1.3fr 1.5fr; gap: 28px; }
+.decisions__head { padding: 12px 0; font-size: 13px; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+.decisions__row { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.decisions__row p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.decisions__row p:nth-child(2) { color: var(--ink); font-weight: 500; }
+.decisions__row b { display: inline-block; margin-right: 8px; font-size: 13px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .ba { grid-template-columns: 1fr; }
+  .decisions__head { display: none; }
+  .decisions__row { grid-template-columns: 1fr; gap: 8px; }
+  .decisions__row p:nth-child(2)::before { content: "I chose: "; color: var(--ink-3); font-weight: 400; }
+  .decisions__row p:nth-child(3)::before { content: "Because: "; color: var(--ink-3); }
+}
+
+/* Key screens get more room */
+@media (min-width: 1200px) {
+  .screen--wide .viz { width: min(1440px, 100vw - 2 * var(--gutter)); margin-left: 50%; transform: translateX(-50%); }
+}
+
+/* Test results and iterations as tables */
+.metrics--tasks th[scope="row"] { width: 28%; }
+.metrics--tasks td:last-child, .metrics--iter td { color: var(--ink-2); }
+.metrics--iter th[scope="row"] { width: 16%; }
+.metrics--iter td { width: 42%; }
+.metrics b { font-weight: 600; color: var(--ink); }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+.quotes .quote { margin: 0; }
+.quotes cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; color: var(--ink-3); }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Table fixes: wrap long text, fixed column widths, labelled stacking on phones */
+.metrics.metrics--tasks, .metrics.metrics--iter { table-layout: fixed; }
+.metrics.metrics--tasks td, .metrics.metrics--iter td { white-space: normal; }
+.metrics.metrics--tasks th[scope="col"]:nth-child(1), .metrics.metrics--tasks tbody th { width: 30%; }
+.metrics.metrics--tasks th[scope="col"]:nth-child(2) { width: 9%; }
+.metrics.metrics--tasks th[scope="col"]:nth-child(3) { width: 11%; }
+.metrics.metrics--tasks th[scope="col"]:nth-child(4) { width: 12%; }
+.metrics.metrics--iter th[scope="col"]:nth-child(1), .metrics.metrics--iter tbody th { width: 18%; }
+.metrics.metrics--iter th[scope="col"]:nth-child(2) { width: 38%; }
+.metrics.metrics--tasks td:first-child, .metrics.metrics--iter td:first-child { width: auto; color: var(--ink-2); font-size: inherit; }
+@media (max-width: 760px) {
+  .metrics.metrics--tasks, .metrics.metrics--iter { table-layout: auto; }
+  .metrics.metrics--tasks td[data-label="Unaided"], .metrics.metrics--tasks td[data-label="Avg time"], .metrics.metrics--tasks td[data-label="Confidence"] { display: inline-block; margin-right: 18px; font-size: 14px; }
+  .metrics.metrics--tasks td[data-label="What happened"] { display: block; margin-top: 8px; }
+  .metrics.metrics--tasks td::before, .metrics.metrics--iter td::before { content: attr(data-label) " "; color: var(--ink-4); font-weight: 400; }
+  .metrics.metrics--tasks td[data-label="What happened"]::before { display: none; }
+  .metrics.metrics--iter td { display: block; margin-top: 8px; }
+  .metrics.metrics--iter td::before { display: block; font-size: 12px; }
+}
+
+/* 40-scenario comparison table */
+.metrics--cmp td { color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) {
+  .metrics--cmp td { display: inline-block !important; margin-right: 20px; font-size: 15px; }
+  .metrics--cmp td::before { content: attr(data-label) " "; color: var(--ink-4); font-weight: 400; }
+}
