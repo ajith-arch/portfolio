@@ -1,0 +1,25 @@
+/* Other projects: two tiles per row, still. Shared by the case-study pages. */
+.mp { background: #fafaf9; color: #141517; border-top: 1px solid rgba(20,21,23,.1); padding: 88px 0 72px; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mp__in { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.mp__kicker { margin: 0 0 10px; font-size: 14px; color: #6a6e75; }
+.mp__title { margin: 0 0 32px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+.mp__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mp__tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid rgba(20,21,23,.2); border-radius: 10px; overflow: hidden; background: #fafaf9; }
+.mp__tile:hover { border-color: #141517; }
+.mp__tile img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 472; object-fit: cover; background: #f0f0ee; }
+.mp__body { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; border-top: 1px solid rgba(20,21,23,.1); }
+.mp__name { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.mp__meta { font-size: 13px; color: #6a6e75; }
+.mp__all { justify-content: space-between; gap: 24px; padding: 28px; background: #141517; color: #fafaf9; border-color: #141517; text-decoration: none; display: flex; flex-direction: column; border-radius: 10px; }
+.mp__all:hover { opacity: .92; }
+.mp__all b { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+.mp__all span { font-size: 17px; line-height: 1.5; opacity: .8; max-width: 28em; }
+.mp__all i { font-style: normal; font-size: 16px; font-weight: 600; }
+.mp__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.mp__nav a { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1px solid #141517; border-radius: 6px; color: #141517; text-decoration: none; font-weight: 600; font-size: 15px; }
+.mp__nav a:hover { background: #141517; color: #fafaf9; }
+@media (max-width: 760px) {
+  .mp { padding: 60px 0 56px; } .mp__in { padding: 0 18px; }
+  .mp__grid { grid-template-columns: 1fr; } .mp__all { min-height: 220px; }
+  .mp__nav a { flex: 1 1 100%; justify-content: center; }
+}

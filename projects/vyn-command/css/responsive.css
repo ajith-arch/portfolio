@@ -1,0 +1,20 @@
+/* Narrow-screen fallbacks. Command is designed for desktop (1440). */
+@media (max-width: 1180px) {
+  .grid-main { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .search, .user__name, .user__role, .crumbs { display: none; }
+  .topbar, .page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .q-item__body { grid-template-columns: 1fr; margin-left: 0; }
+  .q-col + .q-col { border-left: 0; border-top: 1px solid var(--border); }
+  .q-item__actions { margin-left: 0; flex-wrap: wrap; }
+  .q-item__note { margin-left: 0; width: 100%; }
+  .q-item__top { flex-wrap: wrap; }
+  .table--missions { display: block; overflow-x: auto; }
+  .banner { flex-wrap: wrap; }
+}

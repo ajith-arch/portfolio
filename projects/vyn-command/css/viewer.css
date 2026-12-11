@@ -1,0 +1,25 @@
+html, body { height: 100%; margin: 0; background: #f5f7fa; font-family: var(--font); color: #0f172a; }
+.vw { display: flex; flex-direction: column; height: 100%; }
+.vw__bar { display: flex; align-items: center; gap: 16px; padding: 0 16px; height: 56px; background: #0f172a; color: #fff; flex: none; }
+.vw__brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.vw__logo { font-size: 22px; font-weight: 700; letter-spacing: -.04em; color: #7fa6ff; }
+.vw__sub { font-size: 12px; font-weight: 600; color: #94a3b8; }
+.vw__tabs { display: flex; align-items: center; gap: 2px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; }
+.vw__tabs::-webkit-scrollbar { display: none; }
+.vw__sep { width: 1px; height: 20px; background: #334155; margin: 0 6px; flex: none; }
+.vw__tab { flex: none; height: 36px; padding: 0 9px; border-radius: 8px; border: 0; background: transparent; color: #cbd5e1; font: 500 13px var(--font); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.vw__tab:hover { background: #1e293b; color: #fff; }
+.vw__tab[aria-current="true"] { background: #1558f0; color: #fff; font-weight: 600; }
+.vw__tab i { font-style: normal; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+.vw__tab[aria-current="true"] i { background: rgba(255,255,255,.28); }
+.vw__tab:focus-visible, .vw__btn:focus-visible, .vw__open:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.vw__right { display: flex; align-items: center; gap: 8px; flex: none; }
+.vw__btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #334155; background: transparent; color: #fff; font-size: 16px; cursor: pointer; }
+.vw__btn:hover { background: #1e293b; }
+.vw__open { color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; padding: 0 12px; height: 36px; display: inline-flex; align-items: center; border-radius: 8px; border: 1px solid #334155; }
+.vw__open:hover { background: #1e293b; }
+.vw__meta { display: flex; align-items: baseline; gap: 12px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; font-size: 13px; color: #5b6577; flex: none; flex-wrap: wrap; }
+.vw__meta strong { color: #0f172a; font-weight: 600; }
+.vw__frame { flex: 1; width: 100%; border: 0; background: #f5f7fa; min-height: 0; }
+.vw__sub { display: none; }
+@media (max-width: 760px) { .vw__sub, .vw__open { display: none; } .vw__bar { gap: 8px; } }

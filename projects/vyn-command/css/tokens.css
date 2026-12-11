@@ -1,0 +1,55 @@
+/* =========================================================
+   VYN Command — design tokens
+   Shares the VYN brand tokens with VYN User (brand blue, neutrals,
+   semantic colours); desktop-density radii and type are Command-only.
+   ========================================================= */
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  /* Brand (same values as VYN User) */
+  --brand: #1558f0;
+  --brand-hover: #0f4ad6;
+  --brand-pressed: #0c3fb8;
+  --brand-soft: #eaf0fe;
+  --brand-text: #0f44bd;
+
+  /* Surfaces */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-3: #eef2f7;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text */
+  --text: #0f172a;
+  --text-2: #5b6577;
+  --text-3: #6b7385;
+  --on-brand: #ffffff;
+
+  /* Semantic — every status also gets an icon and a text label */
+  --ok: #16a34a;       --ok-soft: #e6f6ec;   --ok-text: #14693a;
+  --warn: #f59e0b;     --warn-soft: #fef3d9; --warn-text: #8a5300;
+  --crit: #ef4444;     --crit-soft: #feecec; --crit-text: #b42318;  --crit-line: #f4b4ae;
+
+  /* Spacing — 8pt system */
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-20: 20px; --s-24: 24px; --s-32: 32px; --s-40: 40px;
+
+  /* Radii — denser than mobile */
+  --r-6: 6px; --r-8: 8px; --r-10: 10px; --r-12: 12px; --r-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .05);
+  --shadow-float: 0 4px 16px rgba(15, 23, 42, .14);
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --sidebar-w: 240px;
+  --topbar-h: 60px;
+  color-scheme: light;
+}

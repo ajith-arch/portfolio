@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+<div class="vw">
+  <header class="vw__bar">
+    <div class="vw__brand"><span class="vw__logo">VYN</span><span class="vw__sub">Command · Screens</span></div>
+    <nav class="vw__tabs" aria-label="Screens" data-tabs></nav>
+    <div class="vw__right">
+      <button class="vw__btn" type="button" data-prev aria-label="Previous screen">&larr;</button>
+      <button class="vw__btn" type="button" data-next aria-label="Next screen">&rarr;</button>
+      <a class="vw__open" data-open href="overview.html" target="_blank" rel="noopener">Open full page</a>
+    </div>
+  </header>
+  <div class="vw__meta"><strong data-title></strong><span data-desc></span></div>
+  <iframe class="vw__frame" data-frame title="VYN Command screen" src="overview.html"></iframe>
+</div>
+<script src="js/viewer.js"></script>
+<script src="../../assets/read-progress.js" defer></script>
+</body>
+</html>

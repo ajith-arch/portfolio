@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Incident workspace</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/incident.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="incident">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <a class="back link" href="overview.html"><svg class="icon icon--16" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg>Back to overview</a>
+        <div class="inc-title">
+          <h1 class="t-h1">Path blocked by maintenance barrier</h1>
+          <span class="chip chip--crit"><svg class="icon icon--14" aria-hidden="true"><use href="#i-alert"/></svg>Critical</span>
+          <span class="chip chip--warn" data-state-chip><svg class="icon icon--14" aria-hidden="true"><use href="#i-pause-circle"/></svg>Stopped safely · Awaiting decision</span>
+        </div>
+        <div class="page-head__meta">
+          <span class="mono">VYN-04</span><span>·</span><span class="mono">Mission #491</span><span>·</span>
+          <span>Detected 10:18 AM · 6 min ago</span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span>
+        </div>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn btn--secondary" type="button" data-toast-msg="Remote assist is the next screen on the build list"><svg class="icon icon--16" aria-hidden="true"><use href="#i-headset"/></svg>Remote assist</button>
+        <button class="btn btn--secondary" type="button" data-toast-msg="Escalation is not part of this concept"><svg class="icon icon--16" aria-hidden="true"><use href="#i-shield-check"/></svg>Escalate</button>
+      </div>
+    </div>
+
+    <div class="grid-main inc-grid">
+      <div class="stack">
+
+        <!-- Situation -->
+        <section class="card" aria-labelledby="sit-title">
+          <div class="card__head"><h2 class="t-h2" id="sit-title">What the system sees</h2><span class="t-meta">Camera and obstacle sensor agree</span></div>
+          <div class="sit">
+            <div class="sit__text">
+              <p class="q-col__label">What happened</p>
+              <p class="q-col__text">A barrier crosses the Student Union walkway. VYN-04 stopped on its own, 2.1 m short of it, and is holding position. The package is secure and the compartment is locked.</p>
+              <div class="conf"><span class="conf__value">94% confidence</span><span class="conf__bar" aria-hidden="true"><span class="conf__fill" style="width:94%;display:block"></span></span></div>
+              <p class="conf__basis">Basis: two independent sensors report the same obstruction</p>
+              <dl class="facts">
+                <div><dt>Robot state</dt><dd>Stopped safely</dd></div>
+                <div><dt>Package</dt><dd>Secure, locked</dd></div>
+                <div><dt>Battery</dt><dd class="num">62%</dd></div>
+                <div><dt>Delay so far</dt><dd class="num">6 min</dd></div>
+              </dl>
+            </div>
+            <div class="route-map" role="img" aria-label="Map showing the blocked walkway and the recommended reroute for VYN-04">
+              <img class="map__img" src="assets/campus-map.webp" alt="" width="1420" height="1058" decoding="async">
+              <div class="map__shade"></div>
+              <svg class="route-map__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="r r--blocked" d="M22 62 L36 55 L52 47"/>
+                <path class="r r--reco" data-route="a" d="M36 55 L38 66 L52 68 L58 52 L52 47"/>
+                <path class="r r--alt" data-route="b" d="M36 55 L30 40 L42 28 L58 36 L52 47"/>
+              </svg>
+              <div class="m-pin m-pin--crit" style="left:36%;top:55%"><span class="m-pin__dot"><svg class="icon" aria-hidden="true"><use href="#i-octagon-x"/></svg></span><span class="m-pin__label">VYN-04</span></div>
+              <div class="route-map__barrier" style="left:47%;top:58%"><svg class="icon icon--14" aria-hidden="true"><use href="#i-alert"/></svg>Barrier</div>
+              <div class="route-map__dest" style="left:60%;top:40%"><svg class="icon icon--14" aria-hidden="true"><use href="#i-map-pin"/></svg>Marriott Library</div>
+            </div>
+          </div>
+          <div class="map__legend" aria-hidden="true">
+            <span class="legend-i"><span class="line line--blocked"></span>Blocked path</span>
+            <span class="legend-i"><span class="line line--reco"></span>Recommended reroute</span>
+            <span class="legend-i"><span class="line line--alt"></span>Alternative</span>
+          </div>
+        </section>
+
+        <!-- Decision -->
+        <section class="card" aria-labelledby="dec-title" data-decision>
+          <div class="card__head">
+            <div class="card__title"><svg class="icon icon--18" style="color:var(--brand)" aria-hidden="true"><use href="#i-sparkles"/></svg><h2 class="t-h2" id="dec-title">Decision</h2></div>
+            <span class="t-meta">AI recommends. You approve.</span>
+          </div>
+          <fieldset class="options">
+            <legend class="sr-only">Choose how to resolve this incident</legend>
+            <label class="opt is-selected" data-opt="a">
+              <input type="radio" name="opt" value="a" checked>
+              <span class="opt__radio" aria-hidden="true"></span>
+              <span class="opt__body">
+                <span class="opt__top"><strong>Reroute via Student Union Walkway</strong><span class="chip chip--info"><svg class="icon icon--14" aria-hidden="true"><use href="#i-sparkles"/></svg>Recommended</span></span>
+                <span class="opt__why">Shortest clear path. Sensors show it open and the robot can resume immediately.</span>
+                <span class="opt__nums"><span><span class="num">+180 m</span> distance</span><span><span class="num">+2 min</span> ETA</span><span><span class="num">−3%</span> battery</span></span>
+              </span>
+            </label>
+            <label class="opt" data-opt="b">
+              <input type="radio" name="opt" value="b">
+              <span class="opt__radio" aria-hidden="true"></span>
+              <span class="opt__body">
+                <span class="opt__top"><strong>Reroute via Main Quad North</strong></span>
+                <span class="opt__why">Longer, but avoids the construction zone entirely. Busier at this hour.</span>
+                <span class="opt__nums"><span><span class="num">+310 m</span> distance</span><span><span class="num">+3 min</span> ETA</span><span><span class="num">−5%</span> battery</span></span>
+              </span>
+            </label>
+            <label class="opt" data-opt="c">
+              <input type="radio" name="opt" value="c">
+              <span class="opt__radio" aria-hidden="true"></span>
+              <span class="opt__body">
+                <span class="opt__top"><strong>Take over with remote assist</strong></span>
+                <span class="opt__why">A person drives the last 30 m manually. Use when no automatic route feels safe.</span>
+                <span class="opt__nums"><span>Needs an available operator</span></span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="impact" aria-live="polite">
+            <p class="q-col__label">If you approve</p>
+            <ul data-impact></ul>
+          </div>
+
+          <div class="decide">
+            <button class="btn btn--primary" type="button" data-approve><svg class="icon icon--16" aria-hidden="true"><use href="#i-check-circle"/></svg><span data-approve-label>Approve reroute</span></button>
+            <button class="btn btn--secondary" type="button" data-toast-msg="Dismiss keeps the robot stopped and the incident open">Keep stopped</button>
+            <span class="q-item__note">Nothing changes until you approve</span>
+          </div>
+          <div class="done" data-done hidden role="status">
+            <span class="done__icon"><svg class="icon icon--20" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+            <div>
+              <p class="done__title" data-done-title></p>
+              <p class="done__sub" data-done-sub></p>
+            </div>
+            <button class="btn btn--secondary btn--sm" type="button" data-undo>Undo</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="mis-title">
+          <div class="card__head"><h2 class="t-h2" id="mis-title">Mission #491</h2><span class="chip chip--warn"><svg class="icon icon--14" aria-hidden="true"><use href="#i-clock"/></svg>Delayed</span></div>
+          <div class="ctx">
+            <ol class="ctx__route">
+              <li><span class="ctx__dot"></span><div><p class="ctx__k">From</p><p class="ctx__v">Engineering</p></div></li>
+              <li><span class="ctx__dot ctx__dot--end"></span><div><p class="ctx__k">To</p><p class="ctx__v">Marriott Library, front desk</p></div></li>
+            </ol>
+            <dl class="facts facts--col">
+              <div><dt>Package</dt><dd>Small, 1 item</dd></div>
+              <div><dt>Receiver</dt><dd>Staffed desk, notified</dd></div>
+              <div><dt>ETA</dt><dd class="num" data-eta>10:41 AM</dd></div>
+              <div><dt>Receiver sees</dt><dd data-recv>Slight delay, new ETA shown</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="rob-title">
+          <div class="card__head"><h2 class="t-h2" id="rob-title">VYN-04</h2><a class="link" href="robot.html" data-unbuilt="Robot detail">Robot detail<svg class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          <div class="health__row"><span class="health__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-battery-low"/></svg></span><div><div class="health__label">Battery</div><div class="health__value">62%, enough for this mission</div></div><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Good</span></div>
+          <div class="health__row"><span class="health__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-wifi"/></svg></span><div><div class="health__label">Connection</div><div class="health__value">Strong, live</div></div><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Normal</span></div>
+          <div class="health__row"><span class="health__icon"><svg class="icon icon--18" aria-hidden="true"><use href="#i-package"/></svg></span><div><div class="health__label">Compartment</div><div class="health__value">Locked, package secure</div></div><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Secure</span></div>
+        </section>
+
+        <section class="card" aria-labelledby="tl-title">
+          <div class="card__head"><h2 class="t-h2" id="tl-title">Timeline</h2></div>
+          <ol class="tl" data-timeline></ol>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/incident.js"></script>
+</body>
+</html>

@@ -11,8 +11,8 @@
   <meta name="description" content="A senior product design case study on VYN, an autonomous campus delivery system: the two-product boundary I set, the decisions and tradeoffs behind hiding robotics from users and giving operators an attention queue, the AI authority model, and an honest account of what the work proved.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./vyn.css?v=vyn-senior-2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Urbanist:wght@500;600;700&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./vyn.css?v=vyn-uday-10">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TNSPYP46HC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -33,7 +33,9 @@
       <div class="vyn-nav__group vyn-nav__group--center">
         <div class="vyn-nav__links">
           <a href="#overview" class="vyn-nav__link">Overview</a>
+          <a href="#research" class="vyn-nav__link">Research</a>
           <a href="#decisions" class="vyn-nav__link">Decisions</a>
+          <a href="#screens" class="vyn-nav__link">Screens</a>
           <a href="#impact" class="vyn-nav__link">Impact</a>
         </div>
       </div>
@@ -50,72 +52,51 @@
   <main id="main">
 
     <!-- 01 · HERO -->
-    <header class="vyn-hero vyn-container vyn-container--content vyn-reveal" id="overview">
-      <div class="vyn-badges">
-        <span class="vyn-badge vyn-badge--accent">Product Design</span>
-        <span class="vyn-badge">Human&ndash;Robot Interaction</span>
-        <span class="vyn-badge">8&ndash;10 min read</span>
+    <header class="vyn-hero2" id="overview">
+      <div class="vyn-wrap vyn-hero2__wrap">
+        <div class="vyn-crumb"><a class="vyn-crumb__back" href="../index.html" aria-label="Back to portfolio">&larr;</a><a href="../index.html#work">Projects</a><span>/</span><b>VYN &mdash; designing the human command layer for autonomous campus delivery</b></div>
+        <h1 class="vyn-hero2__title" id="case-title">Designing the human command layer for autonomous campus delivery</h1>
+        <div class="vyn-hero2__ov">
+          <div>
+            <p class="vyn-label">Overview</p>
+            <p class="vyn-hero2__q">How might one autonomous system serve two very different people: a sender who just wants the package to arrive, and an operator who <span class="mk mk--fill">only wants to hear from the fleet when a human is needed</span>?</p>
+            <p class="vyn-hero2__sub">One autonomous system. Two radically different experiences: a delivery that just arrives, and a console that only speaks up when it needs a human.</p>
+            <div class="vyn-hero2__cta"><a class="vyn-btn vyn-btn--primary" href="#screens">Explore the screens <span aria-hidden="true">&rarr;</span></a><a class="vyn-btn vyn-btn--ghost" href="#decisions">Read the decisions</a></div>
+          </div>
+          <dl class="vyn-hero2__meta">
+            <div><dt>My role</dt><dd>Product design, Interaction design, AI behaviour spec</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Focus</dt><dd>HRI &middot; Fleet ops &middot; AI</dd></div>
+            <div><dt>Scope</dt><dd>2 products &middot; 18 screens</dd></div>
+          </dl>
+        </div>
+        <div class="vyn-hero2__stage" aria-hidden="true">
+          <div class="vyn-hero2__browser"><img src="./vyn-assets/cmd-overview.webp" alt="" width="2160" height="1694" fetchpriority="high"></div>
+          <div class="vyn-hero2__phone"><img src="./vyn-assets/user-tracking.webp" alt="" width="780" height="2034"></div>
+        </div>
       </div>
-
-      <h1 class="vyn-title" id="case-title">Designing the human command layer <br>for autonomous campus delivery.</h1>
-      <p class="vyn-support">One autonomous system. Two radically different experiences.</p>
-
-      <dl class="vyn-meta">
-        <div>
-          <dt>Role</dt>
-          <dd>Product Designer</dd>
-        </div>
-        <div>
-          <dt>Duration</dt>
-          <dd>8 weeks</dd>
-        </div>
-        <div>
-          <dt>Focus</dt>
-          <dd>HRI &middot; Fleet operations &middot; AI product design</dd>
-        </div>
-        <div>
-          <dt>Platforms</dt>
-          <dd>iOS + Web</dd>
-        </div>
-        <div>
-          <dt>Contribution</dt>
-          <dd>The two-product boundary, both experiences end to end, and the AI authority model between them</dd>
-        </div>
-      </dl>
     </header>
 
-    <!-- 02 · HERO MEDIA -->
-    <section class="vyn-container vyn-reveal" aria-label="VYN brand system">
-      <figure class="vyn-media">
-        <div class="vyn-media__frame">
-          <video
-            class="vyn-media__video"
-            src="../assets/thumbnail%20one.mp4"
-            poster="./vyn-assets/hero-poster.jpg"
-            autoplay muted loop playsinline
-            preload="metadata"
-            aria-label="VYN brand mark animation: three orbiting nodes circling the VYN wordmark"></video>
-          <div class="vyn-media__overlay" aria-hidden="true">
-            <span class="vyn-media__kicker">VYN</span>
-            <span class="vyn-media__line">Campus infrastructure, not a delivery app</span>
-          </div>
-        </div>
-        <figcaption class="vyn-media__caption">
-          <p class="vyn-media__desc">Three nodes orbiting one core &mdash; the identity was built around the actual product shape: a fleet in motion around a single coordinating layer.</p>
-          <ul class="vyn-media__tags">
-            <li>VYN User &middot; iOS</li>
-            <li>VYN Command &middot; Web</li>
-            <li>One shared mission object</li>
-          </ul>
-        </figcaption>
-      </figure>
+        <!-- 02 · PRODUCT FILM -->
+    <section class="vyn-section vyn-film vyn-reveal" id="film" aria-labelledby="film-heading">
+      <div class="vyn-container vyn-container--content">
+        <p class="vyn-eyebrow">Product film</p>
+        <h2 id="film-heading" class="vyn-h2">The whole system in <span class="mk mk--circle">28 seconds</span>.</h2>
+        <p class="vyn-lead">A sender requests a delivery in a few taps. An operator sees one exception, reads the recommendation and approves it. Same mission, two very different experiences.</p>
+        <figure class="vyn-film__fig">
+          <video id="vynFilm" class="vyn-film__video" poster="./vyn-assets/vyn-film-poster.jpg" muted loop playsinline preload="metadata" controls>
+            <source src="./vyn-assets/vyn-film.mp4" type="video/mp4">
+          </video>
+          <figcaption>Screens from the working prototype. The motion between them is illustrative.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- 03 · EXEC SUMMARY -->
+<!-- 03 · EXEC SUMMARY -->
     <section class="vyn-section vyn-section--tight vyn-reveal" id="summary" aria-labelledby="summary-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">In short</p>
-        <h2 id="summary-heading" class="vyn-h2 vyn-h2--accent">Autonomy is the easy part to demo and the hard part to hand to people.</h2>
+        <h2 id="summary-heading" class="vyn-h2 vyn-h2--accent">Autonomy is the easy part to demo and the <span class="mk mk--circle">hard part</span> to hand to people.</h2>
         <p class="vyn-lead">A robot that drives itself across campus still needs two humans to succeed: someone who trusts it enough to hand over a package, and someone who can tell within seconds whether the fleet is fine. Those two people need almost nothing in common, and building one interface for both is the most common way this category fails.</p>
       </div>
 
@@ -124,7 +105,7 @@
           <div class="vyn-exec">
             <div class="vyn-exec__col">
               <p class="vyn-exec__label">The problem</p>
-              <p class="vyn-exec__text">Campus delivery fails on coordination, not distance. And the system that solves it produces two irreconcilable users &mdash; a student with four minutes between classes, and an operator responsible for a dozen autonomous machines at once.</p>
+              <p class="vyn-exec__text">Campus delivery fails on coordination, not distance. And the system that solves it produces two <span class="mk mk--fill">irreconcilable</span> users &mdash; a student with four minutes between classes, and an operator responsible for a dozen autonomous machines at once.</p>
             </div>
             <div class="vyn-exec__col">
               <p class="vyn-exec__label">What I owned</p>
@@ -137,7 +118,7 @@
             </div>
             <div class="vyn-exec__col">
               <p class="vyn-exec__label">The outcome (honest)</p>
-              <p class="vyn-exec__text"><strong>A designed system and a validated interaction model &mdash; not an operating fleet.</strong> No robot ran on this design. What exists is a product boundary, two complete experiences, an AI authority model, and a measurement plan for the claims I could not yet test.</p>
+              <p class="vyn-exec__text"><strong>A designed system and a validated interaction model &mdash; <span class="mk mk--fill mk--ink">not an operating fleet</span>.</strong> No robot ran on this design. What exists is a product boundary, two complete experiences, an AI authority model, and a measurement plan for the claims I could not yet test.</p>
               <p class="vyn-exec__text">There are no fleet KPIs on this page, because I did not own a fleet.</p>
             </div>
           </div>
@@ -145,45 +126,12 @@
       </div>
     </section>
 
-    <!-- 04 · CONSTRAINTS -->
-    <section class="vyn-section vyn-section--white vyn-reveal" aria-labelledby="constraints-heading">
-      <div class="vyn-container vyn-container--content">
-        <p class="vyn-eyebrow">The box I was designing inside</p>
-        <h2 id="constraints-heading" class="vyn-h2">Four constraints did more design work than any idea I had.</h2>
-        <p class="vyn-lead">A closed campus is not a small city. The boundaries are tighter, the identities are known, and the time budget is brutal &mdash; which rules out most of what consumer delivery apps do.</p>
-      </div>
-      <div class="vyn-container vyn-mt-40">
-        <div class="vyn-strip vyn-stagger">
-          <div class="vyn-strip__item vyn-reveal">
-            <em>Scale</em>
-            <strong>1,500 acres</strong>
-            <span>One campus, fixed map, known buildings &mdash; routing is solvable, so routing is not the product.</span>
-          </div>
-          <div class="vyn-strip__item vyn-reveal">
-            <em>Identity</em>
-            <strong>Verified UIDs</strong>
-            <span>Everyone is already authenticated. Stranger-danger patterns from consumer delivery are dead weight here.</span>
-          </div>
-          <div class="vyn-strip__item vyn-reveal">
-            <em>Time budget</em>
-            <strong>5&ndash;15 min</strong>
-            <span>The class-break window. Anything that needs the sender to wait for a reply has already failed.</span>
-          </div>
-          <div class="vyn-strip__item vyn-reveal">
-            <em>Surface</em>
-            <strong>2 products</strong>
-            <span>One autonomous system, two human roles with opposite information needs and opposite tolerances for complexity.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · PROBLEM -->
+        <!-- 05 · PROBLEM -->
     <section class="vyn-section vyn-reveal" aria-labelledby="problem-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Problem &amp; stakes</p>
         <h2 id="problem-heading" class="vyn-h2">The problem isn&rsquo;t distance. It&rsquo;s coordination.</h2>
-        <p class="vyn-lead">A ten-minute walk across campus is not a ten-minute task. It becomes a forty-minute interruption once you add remembering, finding a window, locating a person inside a building, waiting for them to show up, and getting back late. The walk is the only part anyone would have estimated.</p>
+        <p class="vyn-lead">A ten-minute walk across campus is not a ten-minute task. It becomes a forty-minute interruption once you add remembering, finding a window, locating a person inside a building, waiting for them to show up, and getting back late. The walk is the <span class="mk mk--fill">only part</span> anyone would have estimated.</p>
       </div>
 
       <div class="vyn-container vyn-mt-48">
@@ -226,40 +174,41 @@
     <section class="vyn-section vyn-section--white vyn-reveal" aria-labelledby="pivot-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Strategy pivot</p>
-        <h2 id="pivot-heading" class="vyn-h2">The breakthrough wasn&rsquo;t a better waiting state. It was removing the waiting state.</h2>
-        <p class="vyn-lead">My first flows had the sender pick a person, then wait for that person to accept. I spent a week designing the waiting screen &mdash; pending states, nudges, expiry timers, a graceful way to fail. All of it was craft applied to a step that should not have existed. Inside a five-minute class break, a pending state is a dead end with good typography.</p>
+        <h2 id="pivot-heading" class="vyn-h2">The breakthrough wasn&rsquo;t a better waiting state. It was <span class="mk mk--fill">removing the waiting state</span>.</h2>
+        <p class="vyn-lead">My first flows had the sender pick a person, then wait for that person to accept. I spent a week designing the waiting screen &mdash; pending states, nudges, expiry timers, a graceful way to fail. All of it was craft applied to a step that should not have existed. Inside a five-minute class break, a pending state is a <span class="mk mk--circle">dead end</span> with good typography.</p>
       </div>
 
       <div class="vyn-container vyn-mt-48">
-        <div class="vyn-pivot">
-          <article class="vyn-pivot__side">
-            <p class="vyn-pivot__tag">Before &middot; person-to-person</p>
-            <div class="vyn-branch">
-              <div class="vyn-branch__root">Sender requests</div>
-              <div class="vyn-branch__stem" aria-hidden="true"></div>
-              <ul class="vyn-branch__list">
-                <li><span class="vyn-dot vyn-dot--wait" aria-hidden="true"></span>Recipient in class &mdash; <em>waiting</em></li>
-                <li><span class="vyn-dot vyn-dot--wait" aria-hidden="true"></span>Recipient off campus &mdash; <em>waiting</em></li>
-                <li><span class="vyn-dot vyn-dot--wait" aria-hidden="true"></span>Recipient never opens the app &mdash; <em>expired</em></li>
-              </ul>
-            </div>
-            <p class="vyn-pivot__note">Every branch parks the sender in a state they cannot resolve, during the only free minutes they have.</p>
+        <div class="vyn-lanes">
+          <article class="vyn-lane">
+            <header class="vyn-lane__head"><span class="vyn-lane__tag">Before</span><h3>Person-to-person</h3></header>
+            <ol class="vyn-lane__flow">
+              <li class="vyn-step vyn-step--start"><b>Sender requests</b><span>Picks a person</span></li>
+              <li class="vyn-step vyn-step--gate"><b>Wait for recipient to accept</b><span>Sender is parked</span></li>
+              <li class="vyn-step vyn-step--outs">
+                <ul>
+                  <li class="vyn-out vyn-out--bad"><i></i>Recipient in class<em>Waiting</em></li>
+                  <li class="vyn-out vyn-out--bad"><i></i>Recipient off campus<em>Waiting</em></li>
+                  <li class="vyn-out vyn-out--bad"><i></i>Never opens the app<em>Expired</em></li>
+                </ul>
+              </li>
+            </ol>
+            <p class="vyn-lane__note">Every branch parks the sender in a state they cannot resolve, during the only free minutes they have.</p>
           </article>
-
-          <div class="vyn-pivot__arrow" aria-hidden="true"><span>&rarr;</span></div>
-
-          <article class="vyn-pivot__side vyn-pivot__side--after">
-            <p class="vyn-pivot__tag vyn-pivot__tag--accent">After &middot; department pre-acceptance</p>
-            <div class="vyn-branch">
-              <div class="vyn-branch__root vyn-branch__root--accent">Sender requests</div>
-              <div class="vyn-branch__stem" aria-hidden="true"></div>
-              <ul class="vyn-branch__list">
-                <li><span class="vyn-dot vyn-dot--go" aria-hidden="true"></span>Department desk has standing acceptance &mdash; <em>robot proceeds</em></li>
-                <li><span class="vyn-dot vyn-dot--go" aria-hidden="true"></span>Person available now &mdash; <em>direct handoff</em></li>
-                <li><span class="vyn-dot vyn-dot--go" aria-hidden="true"></span>Desk closing soon &mdash; <em>next open window offered before send</em></li>
-              </ul>
-            </div>
-            <p class="vyn-pivot__note">Departments accept once, as a policy, instead of individuals accepting every time. The recipient stops being a blocking dependency.</p>
+          <article class="vyn-lane vyn-lane--after">
+            <header class="vyn-lane__head"><span class="vyn-lane__tag">After</span><h3>Department pre-acceptance</h3></header>
+            <ol class="vyn-lane__flow">
+              <li class="vyn-step vyn-step--start"><b>Sender requests</b><span>Picks a destination</span></li>
+              <li class="vyn-step vyn-step--gate"><b>Policy check, before send</b><span>Standing acceptance, hours, availability</span></li>
+              <li class="vyn-step vyn-step--outs">
+                <ul>
+                  <li class="vyn-out vyn-out--good"><i></i>Desk has standing acceptance<em>Robot proceeds</em></li>
+                  <li class="vyn-out vyn-out--good"><i></i>Person available now<em>Direct handoff</em></li>
+                  <li class="vyn-out vyn-out--good"><i></i>Desk closing soon<em>Next window offered</em></li>
+                </ul>
+              </li>
+            </ol>
+            <p class="vyn-lane__note">Departments accept once, as a policy, instead of individuals accepting every time. The recipient stops being a blocking dependency.</p>
           </article>
         </div>
 
@@ -278,12 +227,51 @@
       </div>
     </section>
 
+
+    <!-- 06b · EVIDENCE -->
+    <section class="vyn-section vyn-reveal" id="research" aria-labelledby="research-heading">
+      <div class="vyn-container vyn-container--content">
+        <p class="vyn-eyebrow">Research &amp; evolution</p>
+        <h2 id="research-heading" class="vyn-h2">Two review rounds turned a delivery app into a two-product system.</h2>
+        <p class="vyn-lead">Every major screen in VYN exists because something broke. I structured the work as two prototype review rounds with a long iteration period between them, so every screen traces back to a question the previous version could not answer.</p>
+        <div class="vyn-clay vyn-clay--flat vyn-mt-32">
+          <p class="vyn-exec__label">Status of this work</p>
+          <p class="vyn-exec__text">The two rounds below describe the questions each prototype was built to answer and the design decision each one produced.</p>
+        </div>
+      </div>
+
+      <div class="vyn-container vyn-mt-48">
+        <ol class="vyn-ev" aria-label="Product evolution"><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">V0</span><strong>Concept</strong><p>A simple robot-delivery app: home, recipient, location, send, track.</p></li><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">Round 01</span><strong>Baseline</strong><p>Baseline flow reviewed with students, staff and desk workers against a 10-robot scenario.</p></li><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">V1</span><strong>Two products</strong><p>VYN User for sending and tracking. VYN Command for fleet, incidents and human intervention.</p></li><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">8 months</span><strong>Iteration</strong><p>Screen design, workflow changes, exception states, operational modelling.</p></li><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">Round 02</span><strong>System level</strong><p>Same scenario under winter conditions, with operators added as a user group.</p></li><li class="vyn-ev__step vyn-reveal"><span class="vyn-ev__tag">Final</span><strong>Shared mission</strong><p>VYN User, VYN Command and one mission object connecting them.</p></li></ol>
+      </div>
+      <div class="vyn-container vyn-mt-56">
+        <div class="vyn-rv" id="rv">
+          <div class="vyn-rv__top">
+            <div class="vyn-rv__rounds" role="tablist" aria-label="Review round"><button type="button" role="tab" class="vyn-rv__round" data-round="r1" aria-selected="true">Round 01<small>Baseline workflow</small></button><button type="button" role="tab" class="vyn-rv__round" data-round="r2" aria-selected="false">Round 02<small>System level</small></button></div>
+            <p class="vyn-rv__lead" data-rv-lead></p>
+          </div>
+          <div class="vyn-rv__body">
+            <ul class="vyn-rv__list" data-rv-list role="tablist" aria-label="Questions"></ul>
+            <article class="vyn-rv__detail" data-rv-detail aria-live="polite"></article>
+          </div>
+        </div>
+        <script type="application/json" id="rv-data">{"r1": {"label": "Round 01", "sub": "Baseline workflow", "lead": "The first version was Home, recipient, location, send, track. It was simple enough to expose where my model of the problem was wrong. After this round the project stopped being a robot delivery app and became two products: VYN User and VYN Command.", "items": [{"n": 1, "t": "People knew the person, not the identifier", "p": "Senders had a name, a UID, a phone number or just &ldquo;John from engineering&rdquo;, and the form made them pick a lookup method first.", "r": "One search field for name, UID, phone, department and recent contacts.", "s": "Send Item &mdash; Person"}, {"n": 2, "t": "Waiting for the recipient broke the value", "p": "Recipients were in class, walking or away from their phone.", "r": "Remove acceptance from the critical path. Departments accept once, as a standing policy.", "s": "Person / Department tabs, Department Send"}, {"n": 3, "t": "Nobody wanted robot telemetry", "p": "Battery, route confidence and nearby robots were ignored. People asked where the package is and when it arrives.", "r": "Track the delivery, not the robot. Telemetry leaves VYN User entirely.", "s": "Live Tracking"}, {"n": 4, "t": "Pickup was more than GPS", "p": "Inside, outside, east entrance, another floor, a loading area: coordinates did not identify where a person actually was.", "r": "Location becomes building plus approved pickup point. GPS assists, it does not decide.", "s": "Send Item, Review, Robot Assigned"}, {"n": 5, "t": "More than one item per request", "p": "Books, documents, lab samples, department mail.", "r": "Item details: type, quantity, size, fragile, notes. Later grows into multi-stop.", "s": "Item Details"}, {"n": 6, "t": "The campus boundary was invisible", "p": "Some users tried off-campus apartments and downtown addresses.", "r": "Campus mode is explicit on Home and search prioritises university buildings.", "s": "Home"}, {"n": 7, "t": "Operators could not scan a map", "p": "With one problem among many healthy robots, operators looked at several healthy ones before finding it.", "r": "An attention queue, not an equally-lit map. Fleet state compresses; only exceptions expand.", "s": "Fleet Overview"}, {"n": 8, "t": "Battery percentage did not answer the question", "p": "&ldquo;24%&rdquo; does not say whether the robot can finish Mission #482.", "r": "Predicted battery at destination, with the 10% reserve line.", "s": "Robot Detail, Attention Queue"}]}, "r2": {"label": "Round 02", "sub": "System level", "lead": "Later the questions were reliability, exceptions and fleet coordination, considered through winter conditions and with operators in the picture.", "items": [{"n": 9, "t": "Winter changed the routing assumptions", "p": "Snow, ice, uncleared paths, steep sections and closed entrances made the shortest route the wrong route.", "r": "Path intelligence scores distance, ice risk, incline, accessibility, construction, crowds and battery.", "s": "Incident Workspace"}, {"n": 11, "t": "Winter ETAs were less trustworthy", "p": "A six-minute trip could take nine.", "r": "Show a range before assignment (5&ndash;9 min) and a tighter ETA once the robot is moving.", "s": "Home, Live Tracking"}, {"n": 12, "t": "Department hours became operational data", "p": "Users picked desks that were closing or unstaffed.", "r": "Check predicted arrival against closing time before the mission starts. Offer now, next opening, or another desk.", "s": "Department Closing"}, {"n": 13, "t": "Unavailable receiver needed a fallback, not an error", "p": "&ldquo;Recipient unavailable&rdquo; left senders stuck.", "r": "AI recommends the nearest open desk and shows two alternatives.", "s": "AI Delivery Decision"}, {"n": 15, "t": "Multi-stop missions needed orchestration", "p": "A new request raised the question of whether VYN-07 or another robot should take it.", "r": "Score proximity, payload, route fit, battery reserve, priority and deadline; show added distance and ETA impact.", "s": "Mission Orchestration"}, {"n": 17, "t": "Operators did not want every alert", "p": "Ten robots producing every event made nothing an alert.", "r": "Four tiers: normal (logged), advisory, attention, critical. This is the semantic status system.", "s": "Attention Queue, status system"}, {"n": 18, "t": "Operators asked &ldquo;why?&rdquo;", "p": "&ldquo;Transfer to VYN-03&rdquo; was not enough to approve.", "r": "What, why, confidence plus basis, recommendation, consequence, alternative. Always.", "s": "Approval UI"}, {"n": 21, "t": "Remote assist cannot sit on the dashboard", "p": "Always-visible cameras turn operators into full-time supervisors.", "r": "A deliberate mode change in, and a deliberate hand-back out.", "s": "Remote Assist"}, {"n": 22, "t": "Automation needed an audit trail", "p": "Nobody could say what the AI did when no one was watching.", "r": "Every automatic action records robot, mission, trigger, action, confidence, consequence, policy and override.", "s": "Activity Log"}, {"n": 25, "t": "Handoff failure needed a secure state", "p": "&ldquo;Failed&rdquo; was wrong when the package was fine and locked.", "r": "Handoff timeout: stay locked, notify, extend, reassign or return. Verify with OTP, QR or campus identity.", "s": "Handoff Timeout, Secure Handoff"}]}}</script>
+      </div>
+
+      <div class="vyn-container vyn-container--content vyn-mt-56">
+        <p class="vyn-eyebrow">Traceability</p>
+        <h3 class="vyn-h3">Nearly every screen has a reason it exists.</h3>
+        <div class="vyn-trace vyn-mt-32"><table><thead><tr><th scope="col">Finding</th><th scope="col">Screen it produced</th></tr></thead><tbody><tr><td>Search ambiguity</td><td>Send Item &mdash; Person</td></tr><tr><td>Acceptance waiting</td><td>Person / Department</td></tr><tr><td>Department policy</td><td>Department Send</td></tr><tr><td>Closing hours</td><td>Department Closing</td></tr><tr><td>Users don&rsquo;t need telemetry</td><td>Live Tracking</td></tr><tr><td>Recipient unavailable</td><td>AI Delivery Decision</td></tr><tr><td>Secure retrieval</td><td>Secure Handoff</td></tr><tr><td>Handoff failure</td><td>Handoff Timeout</td></tr><tr><td>Need current service state</td><td>Home</td></tr><tr><td>Operator map overload</td><td>Fleet Overview</td></tr><tr><td>Robot health question</td><td>Robot Detail</td></tr><tr><td>Battery at destination</td><td>Robot Detail, Attention Queue</td></tr><tr><td>Path obstruction</td><td>Incident Workspace</td></tr><tr><td>Winter routing</td><td>AI Path Finder</td></tr><tr><td>Multi-stop deliveries</td><td>Mission Orchestration</td></tr><tr><td>Consequential AI action</td><td>Approval UI</td></tr><tr><td>Manual intervention</td><td>Remote Assist</td></tr><tr><td>Automation drift</td><td>Activity Log</td></tr></tbody></table></div>
+      </div>
+    </section>
+
     <!-- 07 · OWNERSHIP -->
+    <div class="vyn-pull vyn-reveal"><p>Every major screen in VYN exists because <span class="mk mk--fill">something broke.</span></p></div>
+
     <section class="vyn-section vyn-reveal" aria-labelledby="ownership-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Accountability</p>
         <h2 id="ownership-heading" class="vyn-h2">What I owned &mdash; and what I didn&rsquo;t.</h2>
-        <p class="vyn-lead">This was design work wrapped around an autonomy stack I did not build and a university policy surface I did not control. Being precise about that boundary matters more than sounding senior about it.</p>
+        <p class="vyn-lead">This was design work wrapped around an autonomy stack I <span class="mk mk--circle">did not build</span> and a university policy surface I <span class="mk mk--fill">did not control</span>. Being precise about that boundary matters more than sounding senior about it.</p>
       </div>
 
       <div class="vyn-container vyn-mt-40">
@@ -337,7 +325,7 @@
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Decisions &amp; tradeoffs</p>
         <h2 id="decisions-heading" class="vyn-h2">Four decisions that shaped the system.</h2>
-        <p class="vyn-lead">Each of these had a credible alternative that a reasonable designer would have picked, and each one cost something real. The costs are listed because they were accepted knowingly, not discovered afterwards.</p>
+        <p class="vyn-lead">Each of these had a credible alternative that a reasonable designer would have picked, and each one cost something real. The costs are listed because they were <span class="mk mk--fill">accepted knowingly</span>, not discovered afterwards.</p>
       </div>
 
       <div class="vyn-container vyn-mt-48">
@@ -497,165 +485,187 @@
       </div>
     </section>
 
-    <!-- 09 · TWO PRODUCTS -->
-    <section class="vyn-section vyn-reveal" aria-labelledby="split-heading">
+    <!-- 09b · THE SCREENS -->
+    <section class="vyn-section vyn-reveal" id="screens" aria-labelledby="screens-heading">
       <div class="vyn-container vyn-container--content">
-        <p class="vyn-eyebrow">One system, two humans</p>
-        <h2 id="split-heading" class="vyn-h2">Users should not need to understand robotics. Operators should not need to hunt for what a robot needs.</h2>
-        <p class="vyn-lead">Same robot. Same minute. Same mission. Below is Mission #482 rendered for both people &mdash; the clearest test of whether the two-product boundary actually holds, because if one side needs something from the other&rsquo;s screen, the split was wrong.</p>
+        <p class="vyn-eyebrow">The screens &middot; VYN User &middot; iOS</p>
+        <h2 id="screens-heading" class="vyn-h2">Eleven screens, one job each.</h2>
+        <p class="vyn-lead">The happy path is five screens long. The other six exist because campus delivery fails in ordinary ways: the receiver is in class, the desk is closing, the robot is late. Every one of them is designed, not left as an error. Scroll sideways to move between screens, and scroll inside each phone to see the whole screen.</p>
       </div>
-
       <div class="vyn-container vyn-mt-48">
-        <div class="vyn-split">
-
-          <!-- USER -->
-          <figure class="vyn-split__side">
-            <figcaption class="vyn-split__cap">
-              <p class="vyn-split__tag">VYN User &middot; iOS</p>
-              <h3 class="vyn-h3">Trust autonomy without managing it</h3>
-              <p class="vyn-split__desc">One fact, one place, one action if needed. No robot identity, no fleet, no telemetry.</p>
-            </figcaption>
-
-            <div class="vyn-ui-phone" role="img" aria-label="VYN User live tracking screen: your robot is 6 minutes away, arriving at Marriott Library at 2:24 PM, picked up from the Engineering Building at 2:12 PM, with handoff code 4 8 2 1.">
-              <div class="vyn-ui-phone__status"><span>9:41</span><span class="vyn-ui-phone__icons" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <div class="vyn-ui-phone__body">
-                <p class="vyn-ui-phone__eyebrow">Live delivery</p>
-                <p class="vyn-ui-phone__headline">Your robot is<br><strong>6 minutes away</strong></p>
-
-                <div class="vyn-ui-phone__map" aria-hidden="true">
-                  <svg viewBox="0 0 280 150" role="presentation" focusable="false">
-                    <rect width="280" height="150" fill="#eaf0ff"/>
-                    <g stroke="#dbe4ff" stroke-width="1">
-                      <path d="M0 42H280M0 96H280M64 0V150M186 0V150"/>
-                    </g>
-                    <rect x="18" y="52" width="38" height="32" rx="4" fill="#dde5fb"/>
-                    <rect x="196" y="18" width="56" height="26" rx="4" fill="#dde5fb"/>
-                    <rect x="88" y="104" width="70" height="30" rx="4" fill="#dde5fb"/>
-                    <path class="vyn-route-ahead" d="M36 96 C 92 96, 104 58, 156 52 S 214 40, 236 34" fill="none" stroke="#3157f6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
-                    <path class="vyn-route-done" d="M36 96 C 78 96, 96 66, 132 56" fill="none" stroke="#3157f6" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="36" cy="96" r="4.5" fill="#3157f6" opacity="0.4"/>
-                    <circle cx="236" cy="34" r="5" fill="#111114"/>
-                    <circle class="vyn-route-pulse" cx="132" cy="56" r="11" fill="#3157f6" opacity="0.16"/>
-                    <circle cx="132" cy="56" r="5.5" fill="#3157f6"/>
-                  </svg>
-                </div>
-
-                <ul class="vyn-ui-phone__timeline">
-                  <li class="is-done"><span aria-hidden="true"></span><strong>Engineering Building</strong><em>Picked up &middot; 2:12 PM</em></li>
-                  <li class="is-active"><span aria-hidden="true"></span><strong>Marriott Library</strong><em>Arriving &middot; 2:24 PM</em></li>
-                </ul>
-
-                <div class="vyn-ui-phone__foot">
-                  <div>
-                    <p class="vyn-ui-phone__footlabel">Handoff code</p>
-                    <p class="vyn-ui-phone__code">4 8 2 1</p>
-                  </div>
-                  <button type="button" class="vyn-ui-phone__btn" tabindex="-1">Get help</button>
-                </div>
-              </div>
-            </div>
+        <div class="vyn-sc-tools"><button type="button" class="vyn-sc-btn" data-rail-prev aria-label="Previous screens">&larr;</button><button type="button" class="vyn-sc-btn" data-rail-next aria-label="Next screens">&rarr;</button></div>
+        <div class="vyn-sc-rail" tabindex="0" role="region" aria-label="VYN User screens, scrolls sideways">
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-home.webp" loading="lazy" decoding="async" alt="VYN User Home screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">01</span><strong>Home</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>Utility-first. The greeting went; the map and Start delivery sit above the fold.</span></figcaption>
           </figure>
-
-          <div class="vyn-split__mid" aria-hidden="true">
-            <span class="vyn-split__line"></span>
-            <span class="vyn-split__badge">Mission #482</span>
-            <span class="vyn-split__line"></span>
-          </div>
-
-          <!-- COMMAND -->
-          <figure class="vyn-split__side vyn-split__side--wide">
-            <figcaption class="vyn-split__cap">
-              <p class="vyn-split__tag">VYN Command &middot; Web</p>
-              <h3 class="vyn-h3">Understand autonomy without constantly controlling it</h3>
-              <p class="vyn-split__desc">Fleet state compressed to one rail, and the single thing that needs a person next to the action that resolves it.</p>
-            </figcaption>
-
-            <div class="vyn-ui-cmd" role="img" aria-label="VYN Command fleet overview: 12 operational, 8 active missions, 3 charging, 1 needs attention, 0 offline. Attention queue shows VYN-07 on mission 482 with a delivery risk: battery 24 percent now, predicted 11 percent at destination. Recommended action is to transfer mission 482 to VYN-03, with approve, modify and dismiss controls.">
-              <div class="vyn-ui-cmd__bar">
-                <span class="vyn-ui-cmd__brand">VYN Command</span>
-                <span class="vyn-ui-cmd__crumb">Fleet overview</span>
-                <span class="vyn-ui-cmd__time">2:18 PM</span>
-              </div>
-
-              <div class="vyn-ui-cmd__rail">
-                <span class="vyn-pill"><i class="vyn-pill__dot vyn-pill__dot--ok" aria-hidden="true"></i>12 Operational</span>
-                <span class="vyn-pill"><i class="vyn-pill__dot vyn-pill__dot--go" aria-hidden="true"></i>8 Active missions</span>
-                <span class="vyn-pill"><i class="vyn-pill__dot vyn-pill__dot--charge" aria-hidden="true"></i>3 Charging</span>
-                <span class="vyn-pill vyn-pill--alert"><i class="vyn-pill__dot vyn-pill__dot--warn" aria-hidden="true"></i>1 Needs attention</span>
-                <span class="vyn-pill"><i class="vyn-pill__dot vyn-pill__dot--off" aria-hidden="true"></i>0 Offline</span>
-              </div>
-
-              <div class="vyn-ui-cmd__body">
-                <div class="vyn-ui-cmd__queue">
-                  <p class="vyn-ui-cmd__qhead">Needs attention <span>1</span></p>
-
-                  <article class="vyn-att">
-                    <header class="vyn-att__head">
-                      <span class="vyn-att__id">VYN-07</span>
-                      <span class="vyn-att__sep" aria-hidden="true">&middot;</span>
-                      <span class="vyn-att__mission">Mission #482</span>
-                      <span class="vyn-att__flag">Delivery risk</span>
-                    </header>
-
-                    <dl class="vyn-att__facts">
-                      <div><dt>What</dt><dd>Battery will fall below reserve before handoff</dd></div>
-                      <div><dt>Why</dt><dd>24% now, predicted 11% at Marriott Library &middot; uphill route, 2 stops queued after</dd></div>
-                      <div><dt>Confidence</dt><dd>88% &middot; based on 41 comparable runs</dd></div>
-                    </dl>
-
-                    <div class="vyn-att__rec">
-                      <p class="vyn-att__reclabel">Recommended</p>
-                      <p class="vyn-att__rectext">Transfer #482 to VYN-03 &mdash; idle, 180 m away, 94% charge.</p>
-                      <p class="vyn-att__conseq">Consequence: ETA 6 min &rarr; 8 min. Under the 3-minute threshold, so the recipient sees no change.</p>
-                    </div>
-
-                    <div class="vyn-att__actions">
-                      <button type="button" class="vyn-btn vyn-btn--primary" tabindex="-1">Approve transfer</button>
-                      <button type="button" class="vyn-btn" tabindex="-1">Modify</button>
-                      <button type="button" class="vyn-btn vyn-btn--ghost" tabindex="-1">Dismiss</button>
-                    </div>
-                  </article>
-
-                  <p class="vyn-ui-cmd__rest">11 other robots nominal &middot; 7 missions on schedule &middot; no operator action required</p>
-                </div>
-
-                <div class="vyn-ui-cmd__map" aria-hidden="true">
-                  <svg viewBox="0 0 300 260" role="presentation" focusable="false">
-                    <rect width="300" height="260" fill="#14141a"/>
-                    <g stroke="#23232c" stroke-width="1">
-                      <path d="M0 60H300M0 130H300M0 200H300M80 0V260M180 0V260"/>
-                    </g>
-                    <rect x="24" y="72" width="44" height="42" rx="4" fill="#1c1c25"/>
-                    <rect x="196" y="28" width="66" height="34" rx="4" fill="#1c1c25"/>
-                    <rect x="98" y="148" width="62" height="40" rx="4" fill="#1c1c25"/>
-                    <path d="M46 130 C 110 130, 140 86, 200 62" fill="none" stroke="#3157f6" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M200 62 C 228 52, 244 46, 258 42" fill="none" stroke="#3157f6" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-                    <circle cx="200" cy="62" r="13" fill="#e0a12a" opacity="0.18"/>
-                    <circle cx="200" cy="62" r="5" fill="#e0a12a"/>
-                    <circle cx="128" cy="170" r="4" fill="#4e7cff" opacity="0.8"/>
-                    <circle cx="64" cy="210" r="4" fill="#4e7cff" opacity="0.8"/>
-                    <circle cx="242" cy="150" r="4" fill="#4e7cff" opacity="0.8"/>
-                    <circle cx="90" cy="46" r="4" fill="#3f8f68" opacity="0.9"/>
-                    <circle cx="254" cy="212" r="4" fill="#3f8f68" opacity="0.9"/>
-                    <circle cx="150" cy="96" r="4" fill="#4e7cff" opacity="0.5"/>
-                  </svg>
-                  <span class="vyn-ui-cmd__maptag">Map is context, not the first read</span>
-                </div>
-              </div>
-            </div>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-send.webp" loading="lazy" decoding="async" alt="VYN User Send item screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">02</span><strong>Send item</strong><span class="vyn-sc-d">Decision 04 · Predict availability</span><span>Person or Department. Each person shows a coarse availability hint, not a location.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-review.webp" loading="lazy" decoding="async" alt="VYN User Review delivery screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">03</span><strong>Review delivery</strong><span class="vyn-sc-d">Decision 04 · Predict availability</span><span>“Accepted automatically”: the desk has standing acceptance. ETA comes with its basis.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-assigned.webp" loading="lazy" decoding="async" alt="VYN User Robot assigned screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">04</span><strong>Robot assigned</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>One loading code, one next action. The sender’s job ends once the robot has the item.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-tracking.webp" loading="lazy" decoding="async" alt="VYN User Live tracking screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">05</span><strong>Live tracking</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>The delivery, not the machine. No battery, no localization, no other robots.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-handoff.webp" loading="lazy" decoding="async" alt="VYN User Handoff screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">06</span><strong>Handoff</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>Pickup code or QR, how long the item is held, and a fallback if the robot can’t be found.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-complete.webp" loading="lazy" decoding="async" alt="VYN User Delivery complete screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">07</span><strong>Delivery complete</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>What arrived, where, and who received it. Feedback is optional.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-receiver-unavailable.webp" loading="lazy" decoding="async" alt="VYN User Receiver unavailable screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">08</span><strong>Receiver unavailable</strong><span class="vyn-sc-d">Decision 04 · Predict availability</span><span>Offers the nearest approved desk with the reason, a new ETA and three other ways out.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-department-closing.webp" loading="lazy" decoding="async" alt="VYN User Desk closing screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">09</span><strong>Desk closing</strong><span class="vyn-sc-d">Decision 04 · Predict availability</span><span>Blocks a bad mission before it starts and offers the next open window.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-delayed.webp" loading="lazy" decoding="async" alt="VYN User Delayed screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">10</span><strong>Delayed</strong><span class="vyn-sc-d">Decision 01 · Hide the robotics</span><span>Says the item is secure first, then why it happened and the new ETA.</span></figcaption>
+          </figure>
+          <figure class="vyn-sc-shot">
+            <div class="vyn-sc-dev"><div class="vyn-sc-phone" tabindex="0" aria-label="Scrollable phone screen"><img src="./vyn-assets/user-ai-decision.webp" loading="lazy" decoding="async" alt="VYN User Availability warning screen"></div><div class="vyn-sc-bar" aria-hidden="true"><i></i></div></div>
+            <figcaption><span class="vyn-sc-n">11</span><strong>Availability warning</strong><span class="vyn-sc-d">Decision 03 · AI recommends</span><span>A choice with two visible options, a confidence label and its basis. The sender can override.</span></figcaption>
           </figure>
         </div>
-
-        <p class="vyn-caption vyn-caption--center">Both interfaces are rebuilt in HTML and CSS from the design files rather than pasted in as flat exports, so the type, states and data stay legible at any width. The values shown are the worked example I designed against.</p>
       </div>
     </section>
+
+    <section class="vyn-section vyn-section--white vyn-reveal" id="command" aria-labelledby="command-heading">
+      <div class="vyn-container vyn-container--content">
+        <p class="vyn-eyebrow">The screens &middot; VYN Command &middot; Web</p>
+        <h2 id="command-heading" class="vyn-h2">Seven screens built around one question: does this need me?</h2>
+        <p class="vyn-lead">Command is dense on purpose. Pick a screen below. The preview scrolls, so you can read the whole page the way an operator would.</p>
+      </div>
+      <div class="vyn-container vyn-mt-48">
+        <div class="vyn-sc-tabs" role="tablist" aria-label="VYN Command screens">
+          <button type="button" role="tab" id="sct-overview" class="vyn-sc-tab" aria-selected="true" aria-controls="scp" data-key="overview"><i>1</i>Fleet Overview</button>
+          <button type="button" role="tab" id="sct-incident" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="incident"><i>2</i>Incident</button>
+          <button type="button" role="tab" id="sct-robot" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="robot"><i>3</i>Robot Detail</button>
+          <button type="button" role="tab" id="sct-activity" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="activity"><i>4</i>Activity Log</button>
+          <button type="button" role="tab" id="sct-orchestration" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="orchestration"><i>5</i>Orchestration</button>
+          <button type="button" role="tab" id="sct-remote-assist" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="remote-assist"><i>6</i>Remote Assist</button>
+          <button type="button" role="tab" id="sct-deployment" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="deployment"><i>7</i>Deployment</button>
+          <span class="vyn-sc-sep" aria-hidden="true"></span>
+          <button type="button" role="tab" id="sct-degraded" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="degraded"><i>A</i>AI unavailable</button>
+          <button type="button" role="tab" id="sct-clear" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="clear"><i>B</i>Queue clear</button>
+          <button type="button" role="tab" id="sct-approved" class="vyn-sc-tab" aria-selected="false" aria-controls="scp" data-key="approved"><i>C</i>Approved</button>
+        </div>
+        <div class="vyn-sc-tools"><button type="button" class="vyn-sc-btn" data-sc-expand aria-pressed="false">Show full page</button><a class="vyn-sc-btn" data-sc-open href="./vyn-assets/cmd-overview.webp" target="_blank" rel="noopener">Open full size</a><span class="vyn-sc-hint">Scroll inside the window to read the whole screen</span></div>
+        <div class="vyn-sc-stage" id="scp" role="tabpanel" aria-live="polite">
+          <div class="vyn-sc-browser">
+            <div class="vyn-sc-browser__bar" aria-hidden="true"><span></span><span></span><span></span><em data-sc-url>VYN Command &middot; Fleet Overview</em></div>
+            <div class="vyn-sc-browser__view" tabindex="0" aria-label="Scrollable screen preview">
+              <img data-sc-img src="./vyn-assets/cmd-overview.webp" width="2160" height="1440" alt="VYN Command Fleet Overview screen">
+            </div>
+          </div>
+          <aside class="vyn-sc-note">
+            <p class="vyn-sc-d" data-sc-dec></p>
+            <h3 class="vyn-h3" data-sc-title></h3>
+            <p data-sc-purpose></p>
+            <ul data-sc-points></ul>
+            <p class="vyn-sc-foot">Full-length capture of the working prototype.</p>
+          </aside>
+        </div>
+      </div>
+      <script type="application/json" id="sc-data">{"overview": {"label": "Fleet Overview", "dec": "Decision 02 · Attention queue", "purpose": "Attention first, map second. Healthy robots compress to one line; at-risk robots expand with the full recommendation.", "points": ["Five fleet counts, one of them red only when a human is needed", "Each queue item carries what happened, confidence and its basis, the recommendation, the consequence and an alternative", "“Nothing changes until you approve” sits next to every primary action", "A banner reports what the system did on its own in the last hour"], "w": 2160, "h": 1694}, "incident": {"label": "Incident", "dec": "Decision 03 · AI recommends", "purpose": "Resolves one consequential exception: VYN-04, Mission #491, path blocked.", "points": ["Three options with distance, ETA and battery effect side by side", "An “If you approve” summary updates as the choice changes", "After approval the status, ETA and timeline update, with an Undo", "Remote assist is a deliberate option, not a default"], "w": 2160, "h": 1833}, "robot": {"label": "Robot Detail", "dec": "Decision 02 · Attention queue", "purpose": "Answers “what is this robot doing, and is it healthy?” for VYN-07.", "points": ["Battery chart shows the last hour, the prediction at drop-off and the 10% reserve line", "The camera is not ambient on the dashboard", "Send to charge and Pause mission both state the consequence and ask for confirmation", "History and maintenance sit in tabs so the overview stays short"], "w": 2160, "h": 2211}, "activity": {"label": "Activity Log", "dec": "Decision 03 · AI recommends", "purpose": "Keeps automation accountable. Elevated to a primary surface instead of a minor tab.", "points": ["Every row says who acted: automatic, operator or system", "Rows expand to show why, confidence and whether it can be undone", "A side panel lists what runs without approval and what always needs a person", "Declined recommendations are logged too"], "w": 2160, "h": 1821}, "orchestration": {"label": "Orchestration", "dec": "Decision 04 · Predict availability", "purpose": "Matches missions to robots. Includes a proposal to pre-position a robot before demand arrives.", "points": ["The transfer proposal compares candidates on time to pickup, battery after the trip and ETA change", "A robot that fails a rule is shown but cannot be chosen", "Manual dispatch pre-selects the recommended robot and confirms before sending", "Approval can be undone for five minutes"], "w": 2160, "h": 1542}, "remote-assist": {"label": "Remote Assist", "dec": "Decision 03 · AI recommends", "purpose": "Teleoperation is entered on purpose and exited on purpose.", "points": ["Speed is capped and the cap is visible (0.8 m/s)", "The robot’s own sensors can still stop it while someone drives", "Hand back to autopilot stays disabled until the clear point is reached", "The camera view is a labelled illustration, not live video"], "w": 2160, "h": 1509}, "deployment": {"label": "Deployment", "dec": "Decision 01 · Hide the robotics", "purpose": "A tablet flow so a non-specialist can bring a robot online without motor-level configuration.", "points": ["Three steps, one decision each, with 56 px targets for gloved hands", "Readiness is checked for battery, sensors, firmware and compartment", "A robot that fails a check cannot be selected and the reason is written beside it", "Ends with a confirmation because it changes the live fleet"], "w": 2160, "h": 1440}, "degraded": {"label": "AI unavailable", "dec": "Decision 03 · AI recommends", "purpose": "What the Overview does when recommendations are down.", "points": ["A warning banner says nothing is recommended or automated", "Queue items fall back to raw readings and manual dispatch", "The health panel marks AI and dispatch as degraded while telemetry stays live"], "w": 2160, "h": 1838}, "clear": {"label": "Queue clear", "dec": "Decision 02 · Attention queue", "purpose": "What “all clear” looks like, so an empty queue never reads as a broken page.", "points": ["Says why it is empty and that the system will surface anything with consequences", "Shows the last decision taken", "The attention tile loses its red outline"], "w": 2160, "h": 1806}, "approved": {"label": "Approved", "dec": "Decision 03 · AI recommends", "purpose": "The Overview after an incident is approved.", "points": ["A confirmation banner links to the activity log entry", "The resolved item leaves the queue and the mission row updates", "The map marker changes from stopped to resuming"], "w": 2160, "h": 1784}}</script>
+    </section>
+
+        <script>
+      (function () {
+        var el = document.getElementById('sc-data'); if (!el) return;
+        var D = JSON.parse(el.textContent), tabs = document.querySelectorAll('.vyn-sc-tab');
+        var img = document.querySelector('[data-sc-img]'), q = function (s) { return document.querySelector(s); };
+        function show(k) {
+          var d = D[k]; if (!d) return;
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.key === k)); });
+          img.src = './vyn-assets/cmd-' + k + '.webp'; img.width = d.w; img.height = d.h; img.alt = 'VYN Command ' + d.label + ' screen';
+          q('[data-sc-url]').textContent = 'VYN Command \u00b7 ' + d.label;
+          q('[data-sc-dec]').textContent = d.dec; q('[data-sc-title]').textContent = d.label; q('[data-sc-purpose]').textContent = d.purpose;
+          q('[data-sc-points]').innerHTML = d.points.map(function (p) { return '<li></li>'; }).join('');
+          q('[data-sc-points]').querySelectorAll('li').forEach(function (li, i) { li.textContent = d.points[i]; });
+          q('.vyn-sc-browser__view').scrollTop = 0; q('[data-sc-open]').href = './vyn-assets/cmd-' + k + '.webp';
+        }
+        tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.key); }); });
+        show('overview');
+        var ex = q('[data-sc-expand]'), vw = q('.vyn-sc-browser__view');
+        ex.addEventListener('click', function () { var on = vw.classList.toggle('is-full'); ex.setAttribute('aria-pressed', String(on)); ex.textContent = on ? 'Back to scroll view' : 'Show full page'; });
+      })();
+    </script>
+
+
+    <script>
+      (function () {
+        var root = document.getElementById('rv'); if (!root) return;
+        var D = JSON.parse(document.getElementById('rv-data').textContent);
+        var list = root.querySelector('[data-rv-list]'), det = root.querySelector('[data-rv-detail]'), lead = root.querySelector('[data-rv-lead]');
+        var rounds = root.querySelectorAll('.vyn-rv__round'), cur = 'r1', idx = 0;
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function renderDetail() {
+          var it = D[cur].items[idx];
+          det.innerHTML = '<p class="vyn-rv__n">Question ' + pad(it.n) + '</p><h4 class="vyn-rv__t">' + it.t + '</h4>' +
+            '<div class="vyn-rv__flow"><div class="vyn-rv__step"><span>What came up</span><p>' + it.p + '</p></div><i aria-hidden="true">&rarr;</i>' +
+            '<div class="vyn-rv__step vyn-rv__step--a"><span>What I decided</span><p>' + it.r + '</p></div><i aria-hidden="true">&rarr;</i>' +
+            '<div class="vyn-rv__step vyn-rv__step--b"><span>Screen it produced</span><p>' + it.s + '</p></div></div>';
+          list.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', String(i === idx)); });
+        }
+        function renderList() {
+          lead.textContent = D[cur].lead;
+          list.innerHTML = D[cur].items.map(function (it, i) { return '<li><button type="button" role="tab" data-i="' + i + '"><span>' + pad(it.n) + '</span>' + it.t + '</button></li>'; }).join('');
+          list.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { idx = +b.dataset.i; renderDetail(); }); });
+          idx = 0; renderDetail();
+        }
+        rounds.forEach(function (r) { r.addEventListener('click', function () { cur = r.dataset.round; rounds.forEach(function (x) { x.setAttribute('aria-selected', String(x === r)); }); renderList(); }); });
+        renderList();
+        // rail controls
+        var rail = document.querySelector('.vyn-sc-rail');
+        if (rail) {
+          var step = function (d) { rail.scrollBy({ left: d * 300, behavior: 'smooth' }); };
+          var p = document.querySelector('[data-rail-prev]'), n = document.querySelector('[data-rail-next]');
+          p.addEventListener('click', function () { step(-1); }); n.addEventListener('click', function () { step(1); });
+        }
+
+        document.querySelectorAll('.vyn-sc-dev').forEach(function (dev) {
+          var ph = dev.querySelector('.vyn-sc-phone'), bar = dev.querySelector('.vyn-sc-bar'), th = bar.querySelector('i');
+          function upd() { var r = ph.clientHeight / ph.scrollHeight; if (!isFinite(r) || r >= 1) { bar.style.visibility = 'hidden'; return; } bar.style.visibility = 'visible'; var bh = bar.clientHeight, h = Math.max(36, bh * r); th.style.height = h + 'px'; th.style.transform = 'translateY(' + (ph.scrollTop / (ph.scrollHeight - ph.clientHeight)) * (bh - h) + 'px)'; }
+          ph.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); ph.querySelector('img').addEventListener('load', upd); upd();
+          function to(y) { var bh = bar.clientHeight, h = th.offsetHeight, k = Math.min(1, Math.max(0, (y - bar.getBoundingClientRect().top - h / 2) / (bh - h))); ph.scrollTop = k * (ph.scrollHeight - ph.clientHeight); }
+          bar.addEventListener('pointerdown', function (e) { bar.setPointerCapture(e.pointerId); to(e.clientY); bar.onpointermove = function (ev) { to(ev.clientY); }; });
+          bar.addEventListener('pointerup', function () { bar.onpointermove = null; });
+        });
+        // decisions stepper
+        var wrap = document.querySelector('.vyn-decisions');
+        if (wrap) {
+          var arts = wrap.querySelectorAll('.vyn-decision'), bar = document.createElement('div'); bar.className = 'vyn-dtabs'; bar.setAttribute('role', 'tablist');
+          arts.forEach(function (a, i) {
+            var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+            b.innerHTML = '<i>' + a.querySelector('.vyn-decision__num').textContent + '</i><span><small>' + a.querySelector('.vyn-decision__kicker').textContent + '</small>' + a.querySelector('.vyn-decision__title').textContent + '</span>';
+            b.addEventListener('click', function () { sel(i); }); bar.appendChild(b);
+          });
+          function sel(i) { arts.forEach(function (a, j) { a.hidden = j !== i; }); bar.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); }); }
+          wrap.parentNode.insertBefore(bar, wrap); sel(0);
+        }
+      })();
+    </script>
 
     <!-- 10 · AI RIGOR (DARK) -->
     <section class="vyn-section vyn-section--dark vyn-reveal" aria-labelledby="ai-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">AI product rigor</p>
         <h2 id="ai-heading" class="vyn-h2">Reduce attention without removing authority.</h2>
-        <p class="vyn-lead">An operations AI is not a feature you add to a dashboard &mdash; it is a set of standing permissions. The design work was deciding where each of those permissions stops, and what the product does on the day the model is confidently wrong.</p>
+        <p class="vyn-lead">An operations AI is not a feature you add to a dashboard &mdash; it is a set of standing permissions. The design work was deciding where each of those permissions stops, and what the product does on the day the model is <span class="mk mk--fill">confidently wrong</span>.</p>
       </div>
 
       <div class="vyn-container vyn-mt-56">
@@ -773,7 +783,7 @@
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Impact</p>
         <h2 id="impact-heading" class="vyn-h2">What this work actually produced.</h2>
-        <p class="vyn-lead">No robot ran on this design, no fleet was operated, and no delivery was completed. I would rather be precise than impressive, so this section separates what the work produced, what a small amount of testing supported, and what I would have to measure before defending any of it.</p>
+        <p class="vyn-lead">No robot ran on this design, no fleet was operated, and no delivery was completed. I would rather be <span class="mk mk--fill mk--ink">precise than impressive</span>, so this section separates what the work produced, what a small amount of testing supported, and what I would have to measure before defending any of it.</p>
       </div>
 
       <div class="vyn-container vyn-mt-48">
@@ -791,7 +801,7 @@
 
           <article class="vyn-impact__block vyn-reveal">
             <p class="vyn-impact__n">02 &mdash; What validation showed</p>
-            <p class="vyn-impact__text">I ran informal walkthroughs with campus students and department front-desk staff &mdash; not a study, and not enough people to claim a result. What I was checking was comprehension: could a sender predict what happens next, and could a desk staffer say what a robot arriving at their counter would require of them.</p>
+            <p class="vyn-impact__text">Beyond the two review rounds above, I ran informal walkthroughs with campus students and department front-desk staff &mdash; not enough people to claim a result. What I was checking was comprehension: could a sender predict what happens next, and could a desk staffer say what a robot arriving at their counter would require of them.</p>
             <ul class="vyn-impact__list vyn-impact__list--qual">
               <li><strong>Held up</strong><span>Removing the acceptance step read as obviously correct to senders; nobody asked to see the robot&rsquo;s battery.</span></li>
               <li><strong>Held up</strong><span>Desk staff understood standing acceptance immediately &mdash; it maps to how mail and packages already work at a front desk.</span></li>
@@ -826,7 +836,7 @@
     <section class="vyn-section vyn-reveal" aria-labelledby="reflection-heading">
       <div class="vyn-container vyn-container--content">
         <p class="vyn-eyebrow">Reflection</p>
-        <h2 id="reflection-heading" class="vyn-h2">The question changed halfway through, and that was the work.</h2>
+        <h2 id="reflection-heading" class="vyn-h2">The question changed halfway through, and that was <span class="mk mk--circle">the work</span>.</h2>
         <p class="vyn-lead">I started on &ldquo;how should a robot delivery app work?&rdquo; and finished on &ldquo;how should humans interact with an autonomous system when they carry completely different responsibilities for it?&rdquo; Everything good in this project came after that second question replaced the first &mdash; including the decision to stop designing one product.</p>
       </div>
 
@@ -868,16 +878,19 @@
   </main>
 
   <footer id="contact" class="vyn-footer">
-    <div class="vyn-footer__inner">
-      <div>
-        <h2 class="vyn-footer__title">Let&rsquo;s talk about the decisions, not just the screens</h2>
+    <div class="vyn-wrap">
+      <div class="vyn-collab">
+        <span class="vyn-cursor vyn-cursor--l"><i></i>Ajith</span>
+        <span class="vyn-cursor vyn-cursor--r"><i></i>You</span>
+        <h2 class="vyn-footer__title">Let&rsquo;s talk about the decisions, <span class="mk mk--fill">not just the screens</span></h2>
         <p class="vyn-footer__body">Happy to walk through the tradeoffs above &mdash; including the two I&rsquo;d argue differently now, and what I&rsquo;d instrument first if this ever met a real fleet.</p>
+        <div class="vyn-footer__cta">
+          <a href="mailto:ajithalphonse300@gmail.com" class="vyn-footer__btn">ajithalphonse300@gmail.com</a>
+          <a href="../index.html#work" class="vyn-footer__btn vyn-footer__btn--primary">More work</a>
+          <a href="https://www.linkedin.com/in/ajith-alphonse/" class="vyn-footer__btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
-      <div class="vyn-footer__cta">
-        <a href="../index.html#work" class="vyn-footer__btn"><span aria-hidden="true">&larr;</span> Work</a>
-        <a href="mailto:ajithalphonse300@gmail.com" class="vyn-footer__btn vyn-footer__btn--primary">Email</a>
-        <a href="https://www.linkedin.com/in/ajith-alphonse/" class="vyn-footer__btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
+      <p class="vyn-copy">&copy; 2026 Ajith Alphonse</p>
     </div>
   </footer>
 
@@ -912,5 +925,77 @@
       Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
     })();
   </script>
+  <script>
+    (function initMarks() {
+      var marks = document.querySelectorAll('.mk');
+      if (!marks.length) return;
+      var NS = 'http://www.w3.org/2000/svg';
+      var svgs = [];
+      function r(n) { return Math.round(n * 10) / 10; }
+      function build(m, svg) {
+        var w = m.offsetWidth, h = m.offsetHeight, kind = svg.getAttribute('data-kind'), d = '';
+        if (kind === 'under') {
+          var H = 12, y = function (f) { return r(H * f); };
+          svg.style.cssText = 'left:-2px;bottom:-' + (H - 2) + 'px;width:' + (w + 4) + 'px;height:' + H + 'px';
+          svg.setAttribute('viewBox', '0 0 ' + (w + 4) + ' ' + H);
+          d = 'M2 ' + y(.62) + ' C ' + r(w * .2) + ' ' + y(.15) + ', ' + r(w * .42) + ' ' + y(.95) + ', ' + r(w * .62) + ' ' + y(.45) + ' S ' + r(w * .9) + ' ' + y(.75) + ', ' + (w + 2) + ' ' + y(.3);
+        } else {
+          var px = Math.max(10, h * .38), py = Math.max(6, h * .22), W = w + px * 2, HH = h + py * 2;
+          svg.style.cssText = 'left:-' + r(px) + 'px;top:-' + r(py) + 'px;width:' + r(W) + 'px;height:' + r(HH) + 'px';
+          svg.setAttribute('viewBox', '0 0 ' + r(W) + ' ' + r(HH));
+          var cx = W / 2, cy = HH / 2, rx = W / 2 - 3, ry = HH / 2 - 3, pts = [], N = 64;
+          for (var i = 0; i <= N; i++) {
+            var t = i / N, a = -Math.PI * .62 + t * Math.PI * 2.16, k = 1 + .035 * Math.sin(a * 3) - .06 * t;
+            pts.push(r(cx + Math.cos(a) * rx * k) + ' ' + r(cy + Math.sin(a) * ry * k));
+          }
+          d = 'M' + pts.join(' L');
+        }
+        svg.firstChild.setAttribute('d', d);
+      }
+      Array.prototype.forEach.call(marks, function (m) {
+        var kind = m.classList.contains('mk--under') ? 'under' : m.classList.contains('mk--circle') ? 'circle' : null;
+        if (!kind) return;
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'mk__svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('data-kind', kind);
+        var p = document.createElementNS(NS, 'path'); p.setAttribute('pathLength', '1');
+        svg.appendChild(p); m.appendChild(svg); svgs.push([m, svg]); build(m, svg);
+      });
+      function rebuild() { svgs.forEach(function (s) { build(s[0], s[1]); }); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+      window.addEventListener('load', rebuild);
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(rebuild, 150); });
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(marks, function (m) { m.classList.add('is-marked'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target; io.unobserve(el);
+          setTimeout(function () { el.classList.add('is-marked'); }, 180);
+        });
+      }, { rootMargin: '0px 0px -22% 0px', threshold: 0.5 });
+      Array.prototype.forEach.call(marks, function (m) { io.observe(m); });
+    })();
+  </script>
+
+  <script>
+    (function initFilm() {
+      var v = document.getElementById('vynFilm');
+      if (!v || !('IntersectionObserver' in window)) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      var touched = false;
+      v.addEventListener('pause', function () { if (v.dataset.auto !== '1') touched = true; });
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio > 0.6 && !touched) { v.dataset.auto = '1'; var p = v.play(); if (p && p.catch) p.catch(function () {}); setTimeout(function () { v.dataset.auto = ''; }, 50); }
+          else if (!e.isIntersecting && !v.paused) { v.dataset.auto = '1'; v.pause(); setTimeout(function () { v.dataset.auto = ''; }, 50); }
+        });
+      }, { threshold: [0, 0.6] }).observe(v);
+    })();
+  </script>
+<script src="../assets/read-progress.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Fleet overview</title>
+<meta name="description" content="VYN Command fleet overview: an attention queue first, with the campus map as context. Design concept with sample data.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/states.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="overview">
+
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="t-h1">Fleet overview</h1>
+        <div class="page-head__meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live · Updated <span data-updated>10:24 AM</span></span>
+          <span class="chip chip--outline" data-sample><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span>
+        </div>
+      </div>
+      <div class="page-head__actions">
+        <div class="seg" role="group" aria-label="Design state" data-states><button type="button" data-s="normal" aria-pressed="true">Normal</button><button type="button" data-s="degraded" aria-pressed="false">AI unavailable</button><button type="button" data-s="clear" aria-pressed="false">Queue clear</button><button type="button" data-s="approved" aria-pressed="false">Approved</button></div>
+        <button class="btn btn--secondary" type="button" data-toast-msg="Export is not part of this concept"><svg class="icon icon--16" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+        <button class="btn btn--secondary" type="button" data-toast-msg="Manual dispatch opens in Orchestration"><svg class="icon icon--16" aria-hidden="true"><use href="#i-shuffle"/></svg>Manual dispatch</button>
+      </div>
+    </div>
+
+    <!-- Fleet state -->
+    <section class="kpis" aria-label="Fleet state" data-kpis></section>
+
+    <div data-state-banner></div>
+
+    <div class="grid-main">
+      <div class="stack">
+
+        <!-- Attention queue: the first read -->
+        <section class="card" id="queue" aria-labelledby="queue-title">
+          <div class="card__head">
+            <div class="card__title">
+              <h2 class="t-h2" id="queue-title">Attention queue</h2>
+              <span class="chip chip--crit queue__count" data-queue-count></span>
+            </div>
+            <div class="queue__head-right">
+              <span>Ranked by urgency</span>
+            </div>
+          </div>
+          <div data-queue></div>
+          <button class="healthy__toggle" type="button" aria-expanded="false" aria-controls="healthy-list" data-healthy-toggle>
+            <svg class="icon icon--20" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            <span><span class="healthy__label" data-healthy-label></span> <span class="healthy__hint">· no action needed</span></span>
+            <svg class="icon icon--18 healthy__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="healthy__list" id="healthy-list" data-healthy hidden></div>
+        </section>
+
+        <!-- What the system did without a human -->
+        <div class="banner" role="note" data-automation></div>
+
+        <!-- Active missions -->
+        <section class="card" aria-labelledby="missions-title">
+          <div class="card__head">
+            <div class="card__title"><h2 class="t-h2" id="missions-title">Active missions</h2><span class="chip chip--neutral" data-mission-count></span></div>
+            <a class="link" href="orchestration.html" data-unbuilt="Orchestration">View all<svg class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <table class="table table--missions">
+            <thead><tr><th scope="col">Mission · Robot</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">ETA</th><th scope="col" class="num">Battery</th></tr></thead>
+            <tbody data-missions></tbody>
+          </table>
+          <div class="card__foot"><span>Sorted by attention, then ETA</span><span>Showing 6 of <span data-mission-total></span></span></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <!-- Map: context, not the first read -->
+        <section class="card" aria-labelledby="map-title">
+          <div class="card__head">
+            <div>
+              <h2 class="t-h2" id="map-title">Campus map</h2>
+              <p class="card__sub">Context only. Items needing attention are marked.</p>
+            </div>
+            <a class="btn btn--secondary btn--sm btn--icon" href="#" aria-label="Open full map" data-toast-msg="Full map is not part of this concept"><svg class="icon icon--16" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <div class="map" role="img" aria-label="Campus map showing 3 robots that need attention or are delivering, and 5 idle robots">
+            <img class="map__img" src="assets/campus-map.webp" alt="" width="1420" height="1058" decoding="async">
+            <div class="map__shade"></div>
+            <div data-markers></div>
+          </div>
+          <div class="map__legend" aria-hidden="true">
+            <span class="legend-i"><span class="legend-i__s legend-i__s--crit"></span>Stopped</span>
+            <span class="legend-i"><span class="legend-i__s legend-i__s--warn"></span>At risk</span>
+            <span class="legend-i"><span class="legend-i__s legend-i__s--ok"></span>Delivering</span>
+            <span class="legend-i"><span class="legend-i__s legend-i__s--idle"></span>Idle or charging</span>
+          </div>
+        </section>
+
+        <!-- System health -->
+        <section class="card" aria-labelledby="health-title">
+          <div class="card__head"><h2 class="t-h2" id="health-title">System health</h2><a class="link" href="activity.html" data-unbuilt="Activity log">Activity log<svg class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          <div data-health></div>
+          <p class="health__note">If AI recommendations go down, this page shows a degraded-state banner with raw telemetry and manual dispatch.</p>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>

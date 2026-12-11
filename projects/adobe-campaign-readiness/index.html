@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/campaign.css?v=acr-14">
+  <link rel="stylesheet" href="css/campaign.css?v=acr-17">
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
 </head>
-<body>
+<body id="top">
   <a class="sr-only" href="#main">Skip to content</a>
 
   <nav class="case-nav" aria-label="Case study navigation">
@@ -36,11 +36,12 @@
       <a class="case-nav__back" href="../../index.html">← Portfolio</a>
       <div class="case-nav__actions">
         <div class="case-nav__links">
-          <a class="case-nav__link" href="#evidence">Evidence</a>
+          <a class="case-nav__link" href="#evidence">Research</a>
+          <a class="case-nav__link" href="#problem">Reframe</a>
           <a class="case-nav__link" href="#solution">Solution</a>
           <a class="case-nav__link" href="#prototype">Prototype</a>
-          <a class="case-nav__link" href="#tradeoffs">Tradeoffs</a>
-          <a class="case-nav__link" href="#validation">Validation</a>
+          <a class="case-nav__link" href="#validation">Proof</a>
+          <a class="case-nav__link" href="#reflection">Reflection</a>
         </div>
         <div class="theme-toggle" role="group" aria-label="Color theme">
           <button type="button" class="theme-toggle__btn" data-theme-set="light" aria-pressed="true">Light</button>
@@ -92,9 +93,24 @@
     <section class="section" id="snapshot" aria-labelledby="snapshot-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">At a glance</p>
-          <h2 class="section__title" id="snapshot-title">What I set out to design</h2>
+          <p class="section__kicker">The short version</p>
+          <h2 class="section__title" id="snapshot-title">One question nobody could answer in one place</h2>
         </div>
+        <p class="stats reveal" aria-label="The project in numbers">
+          <span><b>360</b>experiences in the Project Nova scenario</span>
+          <span><b>99.7% vs 78%</b>assets done vs launch ready</span>
+          <span><b>5</b>core screens</span>
+          <span><b>19 / 20</b>tasks done unaided</span>
+          <span><b>0</b>unsafe applies</span>
+        </p>
+        <ol class="story reveal" aria-label="The story in six steps">
+          <li><span>1</span><a href="#why">Creation scaled with AI. Coordination did not, so “done” stopped meaning “ready”.</a></li>
+          <li><span>2</span><a href="#evidence">Operators rebuilt launch risk by hand, and found surprises after approval.</a></li>
+          <li><span>3</span><a href="#problem">I reframed the product around one question: are we ready to launch?</a></li>
+          <li><span>4</span><a href="#evolution">I rejected three reasonable directions and made five decisions on purpose.</a></li>
+          <li><span>5</span><a href="#solution">Five screens take an operator from uncertainty to a safe, routed decision.</a></li>
+          <li><span>6</span><a href="#validation">Concept testing: 19 of 20 tasks unaided, and no unsafe change applied.</a></li>
+        </ol>
         <dl class="rows reveal">
           <div class="row">
             <dt class="row__label">Project type</dt>
@@ -119,6 +135,10 @@
           <div class="row">
             <dt class="row__label">Outcome</dt>
             <dd class="row__body">A decision model, five core screens, and a working prototype. In concept testing with 5 participants, 19 of 20 tasks were completed without help and no one applied an unsafe change.</dd>
+          </div>
+          <div class="row">
+            <dt class="row__label">How it unfolded</dt>
+            <dd class="row__body">Over about six months: observe the workflow, reframe the question, explore and reject three directions, design five screens, test with five operators, then iterate while building with engineering.</dd>
           </div>
           <div class="row">
             <dt class="row__label">Scope</dt>
@@ -148,12 +168,11 @@
         </dl>
       </div>
     </section>
-
     <!-- Why now -->
     <section class="section" id="why" aria-labelledby="why-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Why this problem</p>
+          <p class="section__kicker">1 · The situation</p>
           <div>
             <p class="pull">Creation scaled. Coordination didn’t.</p>
             <h2 class="section__title" id="why-title">Readiness is not a completion percentage</h2>
@@ -175,13 +194,13 @@
         </div>
       </div>
     </section>
-
     <!-- Evidence -->
     <section class="section" id="evidence" aria-labelledby="evidence-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Evidence</p>
+          <p class="section__kicker">2 · The research</p>
           <div>
+            <p class="pull">Operators were rebuilding launch risk by hand.</p>
             <h2 class="section__title" id="evidence-title">What I observed before designing</h2>
             <p class="section__lede">No proprietary customer logs. The research drew on three inputs, chosen to ground the design in real operational constraints. The quote below is paraphrased from those sessions.</p>
           </div>
@@ -269,12 +288,11 @@
         </div>
       </div>
     </section>
-
     <!-- Design problem -->
     <section class="section" id="problem" aria-labelledby="problem-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Design problem</p>
+          <p class="section__kicker">3 · The reframe</p>
           <div>
             <h2 class="decision-q" id="problem-title">Are we ready to launch?</h2>
             <p class="section__lede">Primary user: Campaign Operations, three days before a major launch. Creative, brand, legal, regional, and activation teams still own their work. This layer coordinates the decision without taking control from specialists.</p>
@@ -295,13 +313,51 @@
         </div>
       </div>
     </section>
-
+    <!-- Principles -->
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker">3 · The reframe</p>
+          <div>
+            <p class="pull">Before any screen, I set the rules it had to follow.</p>
+            <h2 class="section__title" id="principles-title">Six rules every screen had to follow</h2>
+          </div>
+        </div>
+        <ol class="principles rail-indent reveal">
+          <li class="principle">
+            <h3><span>01</span>Exceptions over inventory</h3>
+            <p>Surface what needs attention. Don’t make ops inspect healthy objects.</p>
+          </li>
+          <li class="principle">
+            <h3><span>02</span>Impact before action</h3>
+            <p>Show what a change affects before it propagates.</p>
+          </li>
+          <li class="principle">
+            <h3><span>03</span>Explain cause, not only state</h3>
+            <p>“Blocked” without why, impact, and owner is incomplete.</p>
+          </li>
+          <li class="principle">
+            <h3><span>04</span>Preserve local intent</h3>
+            <p>Global updates must not silently overwrite regional decisions.</p>
+          </li>
+          <li class="principle">
+            <h3><span>05</span>AI advises; policy governs; humans decide</h3>
+            <p>No probabilistic auto-approval for legal or compliance.</p>
+          </li>
+          <li class="principle">
+            <h3><span>06</span>Context travels with work</h3>
+            <p>Handoffs into Adobe tools carry the campaign, object, blocker, and action.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
     <!-- Evolution -->
     <section class="section" id="evolution" aria-labelledby="evolution-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Evolution</p>
+          <p class="section__kicker">4 · The exploration</p>
           <div>
+            <p class="pull">Three directions looked right in a review and failed under launch pressure.</p>
             <h2 class="section__title" id="evolution-title">How the model evolved</h2>
             <p class="section__lede">I explored three directions before the final one. Each looked right in a review and failed the operator under launch pressure.</p>
           </div>
@@ -327,13 +383,69 @@
         </div>
       </div>
     </section>
+    <!-- Tradeoffs -->
+    <section class="section" id="tradeoffs" aria-labelledby="tradeoffs-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker">4 · The exploration</p>
+          <div>
+            <h2 class="section__title" id="tradeoffs-title">Five decisions, and what I gave up</h2>
+            <p class="section__lede">In each case the obvious option was reasonable. It failed the operator three days before launch.</p>
+          </div>
+        </div>
 
+        <div class="rows reveal">
+          <article class="row">
+            <p class="row__label">01 · Primary model</p>
+            <div class="row__body">
+              <h3 class="row__title">Inventory dashboard vs dependency-aware readiness</h3>
+              <p class="chose"><span>I chose</span> exception-first readiness over complete inventory. See direction 01 in <a href="#evolution" data-evo-open="1">How the model evolved</a>.</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="row__label">02 · Interaction model</p>
+            <div class="row__body">
+              <h3 class="row__title">AI copilot as primary UI vs structured decision surfaces</h3>
+              <p class="chose"><span>I chose</span> structured decision surfaces, with AI as an advisor for summaries and anomaly explanations. See direction 02 in <a href="#evolution" data-evo-open="2">How the model evolved</a>.</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="row__label">03 · Complexity exposure</p>
+            <div class="row__body">
+              <h3 class="row__title">Full dependency graph vs progressive disclosure</h3>
+              <p class="chose"><span>I chose</span> progressive disclosure: Campaign → Market → Channel → Experience → Asset/Version. See direction 03 in <a href="#evolution" data-evo-open="3">How the model evolved</a>.</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="row__label">04 · Change propagation</p>
+            <div class="row__body">
+              <h3 class="row__title">One-click “update all” vs impact-gated apply</h3>
+              <p>Scenario: the master headline changes from “Save $100” to “Save 25%.” A single update-all would be fast and dangerous. Regional offers, prior approvals, and already-activated experiences carry different risks.</p>
+              <p class="chose"><span>I chose</span> Change Impact as its own screen: classify safe, needs review, local override, activated, and unknown, then apply only what policy and people allow. Slower, but nothing breaks silently.</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="row__label">05 · Automation boundary</p>
+            <div class="row__body">
+              <h3 class="row__title">Automated readiness score vs visible ambiguity</h3>
+              <p>A single AI readiness score would feel decisive. It would also create false confidence when data is stale or incomplete.</p>
+              <p class="chose"><span>I chose</span> readiness by dimension, with data freshness and unknown states shown. Automate deterministic, low-risk actions; escalate ambiguity. The scoring model stays a cross-functional definition, so I didn’t invent an algorithm for this case.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <!-- Solution -->
     <section class="section section--solution" id="solution" aria-labelledby="solution-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Solution</p>
+          <p class="section__kicker">5 · The solution</p>
           <div>
+            <p class="pull">Each screen answers the next question the operator asks.</p>
             <h2 class="section__title" id="solution-title">One operational loop, five screens</h2>
             <p class="section__lede">Each screen answers one question in order: from uncertainty to a defensible launch decision, then into the right specialist tool, and back to an updated readiness state.</p>
             <ol class="journey reveal" aria-label="Solution loop">
@@ -434,12 +546,11 @@
         </article>
       </div>
     </section>
-
     <!-- Prototype -->
     <section class="section" id="prototype" aria-labelledby="prototype-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Prototype</p>
+          <p class="section__kicker">6 · The prototype</p>
           <div>
             <h2 class="section__title" id="prototype-title">Try the flow yourself</h2>
             <p class="section__lede">A working prototype of the five screens, with sample data. A short guide shows what to click at each step, from the Command Center to a routed review. It takes about two minutes, and every other tab, filter, and button works too.</p>
@@ -471,106 +582,13 @@
         </ol>
       </div>
     </section>
-
-    <!-- Tradeoffs -->
-    <section class="section" id="tradeoffs" aria-labelledby="tradeoffs-title">
-      <div class="container">
-        <div class="section__head">
-          <p class="section__kicker">Tradeoffs</p>
-          <div>
-            <h2 class="section__title" id="tradeoffs-title">Five decisions, and what I gave up</h2>
-            <p class="section__lede">In each case the obvious option was reasonable. It failed the operator three days before launch.</p>
-          </div>
-        </div>
-
-        <div class="rows reveal">
-          <article class="row">
-            <p class="row__label">01 · Primary model</p>
-            <div class="row__body">
-              <h3 class="row__title">Inventory dashboard vs dependency-aware readiness</h3>
-              <p class="chose"><span>I chose</span> exception-first readiness over complete inventory. See direction 01 in <a href="#evolution" data-evo-open="1">How the model evolved</a>.</p>
-            </div>
-          </article>
-
-          <article class="row">
-            <p class="row__label">02 · Interaction model</p>
-            <div class="row__body">
-              <h3 class="row__title">AI copilot as primary UI vs structured decision surfaces</h3>
-              <p class="chose"><span>I chose</span> structured decision surfaces, with AI as an advisor for summaries and anomaly explanations. See direction 02 in <a href="#evolution" data-evo-open="2">How the model evolved</a>.</p>
-            </div>
-          </article>
-
-          <article class="row">
-            <p class="row__label">03 · Complexity exposure</p>
-            <div class="row__body">
-              <h3 class="row__title">Full dependency graph vs progressive disclosure</h3>
-              <p class="chose"><span>I chose</span> progressive disclosure: Campaign → Market → Channel → Experience → Asset/Version. See direction 03 in <a href="#evolution" data-evo-open="3">How the model evolved</a>.</p>
-            </div>
-          </article>
-
-          <article class="row">
-            <p class="row__label">04 · Change propagation</p>
-            <div class="row__body">
-              <h3 class="row__title">One-click “update all” vs impact-gated apply</h3>
-              <p>Scenario: the master headline changes from “Save $100” to “Save 25%.” A single update-all would be fast and dangerous. Regional offers, prior approvals, and already-activated experiences carry different risks.</p>
-              <p class="chose"><span>I chose</span> Change Impact as its own screen: classify safe, needs review, local override, activated, and unknown, then apply only what policy and people allow. Slower, but nothing breaks silently.</p>
-            </div>
-          </article>
-
-          <article class="row">
-            <p class="row__label">05 · Automation boundary</p>
-            <div class="row__body">
-              <h3 class="row__title">Automated readiness score vs visible ambiguity</h3>
-              <p>A single AI readiness score would feel decisive. It would also create false confidence when data is stale or incomplete.</p>
-              <p class="chose"><span>I chose</span> readiness by dimension, with data freshness and unknown states shown. Automate deterministic, low-risk actions; escalate ambiguity. The scoring model stays a cross-functional definition, so I didn’t invent an algorithm for this case.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Principles -->
-    <section class="section" id="principles" aria-labelledby="principles-title">
-      <div class="container">
-        <div class="section__head">
-          <p class="section__kicker">Principles</p>
-          <h2 class="section__title" id="principles-title">Six rules every screen had to follow</h2>
-        </div>
-        <ol class="principles rail-indent reveal">
-          <li class="principle">
-            <h3><span>01</span>Exceptions over inventory</h3>
-            <p>Surface what needs attention. Don’t make ops inspect healthy objects.</p>
-          </li>
-          <li class="principle">
-            <h3><span>02</span>Impact before action</h3>
-            <p>Show what a change affects before it propagates.</p>
-          </li>
-          <li class="principle">
-            <h3><span>03</span>Explain cause, not only state</h3>
-            <p>“Blocked” without why, impact, and owner is incomplete.</p>
-          </li>
-          <li class="principle">
-            <h3><span>04</span>Preserve local intent</h3>
-            <p>Global updates must not silently overwrite regional decisions.</p>
-          </li>
-          <li class="principle">
-            <h3><span>05</span>AI advises; policy governs; humans decide</h3>
-            <p>No probabilistic auto-approval for legal or compliance.</p>
-          </li>
-          <li class="principle">
-            <h3><span>06</span>Context travels with work</h3>
-            <p>Handoffs into Adobe tools carry the campaign, object, blocker, and action.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- Outcomes -->
     <section class="section" id="outcomes" aria-labelledby="outcomes-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Outcomes</p>
+          <p class="section__kicker">7 · The proof</p>
           <div>
+            <p class="pull">First, what I set out to move.</p>
             <h2 class="section__title" id="outcomes-title">How success would be measured</h2>
             <p class="section__lede">Each measure maps to an operator job. Today’s figures are working estimates from workflow observation. Targets are the success measures for launch. Pre-launch concept test results follow below.</p>
           </div>
@@ -629,13 +647,13 @@
 
       </div>
     </section>
-
     <!-- Validation -->
     <section class="section" id="validation" aria-labelledby="validation-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Validation</p>
+          <p class="section__kicker">7 · The proof</p>
           <div>
+            <p class="pull">Then, what testing showed.</p>
             <h2 class="section__title" id="validation-title">What concept testing showed</h2>
             <p class="section__lede">5 participants, experienced campaign operations managers and enterprise marketing producers, ran four pre-launch tasks on the desktop prototype. Times come from the prototype with sample data. They show the model works, not real-world savings.</p>
           </div>
@@ -686,12 +704,11 @@
         </div>
       </div>
     </section>
-
     <!-- Iterations -->
     <section class="section" id="iterations" aria-labelledby="iterations-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Iterations</p>
+          <p class="section__kicker">7 · The proof</p>
           <h2 class="section__title" id="iterations-title">What changed after testing</h2>
         </div>
         <div class="rows reveal">
@@ -722,12 +739,11 @@
         </div>
       </div>
     </section>
-
     <!-- Reflection -->
     <section class="section" id="reflection" aria-labelledby="reflection-title">
       <div class="container">
         <div class="section__head">
-          <p class="section__kicker">Reflection</p>
+          <p class="section__kicker">8 · Looking back</p>
           <h2 class="section__title" id="reflection-title">What held up, and what I’d test next</h2>
         </div>
         <div class="rows reveal">
@@ -755,13 +771,44 @@
 
   </main>
 
+  <section class="more" aria-labelledby="more-title">
+    <div class="container">
+      <p class="more__kicker">Keep exploring</p>
+      <h2 class="more__title" id="more-title">Other projects</h2>
+      <div class="more__grid">
+        <a class="tile" href="../amazon-apex/">
+          <img src="assets/next/amazon.webp" alt="Amazon APEX: 42 minutes to cutoff, one accountable recovery" width="1100" height="472" loading="lazy">
+          <span class="tile__body"><span class="tile__name">Amazon APEX</span><span class="tile__meta">Fulfillment intelligence · Enterprise</span></span>
+        </a>
+        <a class="tile" href="../flipkart-payments/">
+          <img src="assets/next/flipkart.webp" alt="Flipkart Payments: payment confidence for when a customer isn't sure it went through" width="1100" height="472" loading="lazy">
+          <span class="tile__body"><span class="tile__name">Flipkart Payments</span><span class="tile__meta">Post-pay UX · Consumer</span></span>
+        </a>
+        <a class="tile" href="../netsuite.html">
+          <img src="assets/next/netsuite.webp" alt="NetSuite PDP Studio: 22 minutes back on every product the store team publishes" width="1100" height="472" loading="lazy">
+          <span class="tile__body"><span class="tile__name">NetSuite PDP Studio</span><span class="tile__meta">University of Utah Campus Store · AI workflow</span></span>
+        </a>
+        <a class="tile tile--all" href="../../index.html#work">
+          <span class="tile__all-top">All projects</span>
+          <span class="tile__all-copy">Four case studies. Each one starts with the problem and ends with what changed.</span>
+          <span class="tile__all-go">Back to work &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <footer class="case-footer" id="contact">
     <div class="container case-footer__inner">
       <p class="case-footer__title">Happy to walk through the decision model</p>
-      <a class="case-footer__cta" href="../../index.html#contact">Contact</a>
+      <nav class="case-footer__nav" aria-label="Page navigation">
+        <a class="case-footer__btn" href="../../index.html#work">&larr; Back to work</a>
+        <a class="case-footer__btn" href="#top">&uarr; Go to top</a>
+        <a class="case-footer__cta" href="../../index.html#contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
   <script src="js/campaign.js?v=acr-14" defer></script>
+<script src="../../assets/read-progress.js" defer data-host=".case-nav__actions"></script>
 </body>
 </html>

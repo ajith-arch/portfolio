@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Robot detail</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/robot.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="robots">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <a class="back link" href="overview.html"><svg class="icon icon--16" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg>Back to overview</a>
+        <div class="inc-title">
+          <h1 class="t-h1 mono-title">VYN-07</h1>
+          <span class="chip chip--info"><svg class="icon icon--14" aria-hidden="true"><use href="#i-navigation"/></svg>Delivering</span>
+          <span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Healthy</span>
+        </div>
+        <div class="page-head__meta">
+          <span class="mono">Mission #482</span><span>·</span><span>Engineering → Marriott Library</span><span>·</span><span>Live · Updated 10:24 AM</span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span>
+        </div>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn btn--secondary" type="button" data-act="charge"><svg class="icon icon--16" aria-hidden="true"><use href="#i-zap"/></svg>Send to charge</button>
+        <button class="btn btn--secondary" type="button" data-act="pause"><svg class="icon icon--16" aria-hidden="true"><use href="#i-pause-circle"/></svg>Pause mission</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Robot sections">
+      <button class="tab" role="tab" id="t-ov" aria-selected="true" aria-controls="p-ov" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-activity"/></svg>Overview</button>
+      <button class="tab" role="tab" id="t-hi" aria-selected="false" aria-controls="p-hi" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-history"/></svg>Mission history</button>
+      <button class="tab" role="tab" id="t-mt" aria-selected="false" aria-controls="p-mt" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-wrench"/></svg>Maintenance</button>
+    </div>
+
+    <!-- Overview -->
+    <div class="pane" id="p-ov" role="tabpanel" aria-labelledby="t-ov">
+      <section class="tiles" aria-label="Live telemetry" data-tiles></section>
+      <div class="two">
+        <div class="stack">
+          <section class="card" aria-labelledby="cm-t">
+            <div class="card__head"><div><h2 class="t-h2" id="cm-t">Current mission</h2><p class="card__sub">Mission #482 · Small package, 1 item</p></div><span class="chip chip--info"><svg class="icon icon--14" aria-hidden="true"><use href="#i-clock"/></svg>ETA 6 min</span></div>
+            <ol class="steps" data-steps></ol>
+            <div class="rmap-wrap"><div class="rmap" data-map></div></div>
+            <div class="map__legend" aria-hidden="true">
+              <span class="legend-i"><span class="line line--reco"></span>Route</span>
+              <span class="legend-i"><span class="line line--blocked" style="border-color:#94a3b8"></span>Done</span>
+              <span class="legend-i"><span class="legend-i__s legend-i__s--ok"></span>VYN-07</span>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="bt-t">
+            <div class="card__head"><div><h2 class="t-h2" id="bt-t">Battery</h2><p class="card__sub">Last 60 minutes and the prediction to drop-off</p></div><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Enough for this mission</span></div>
+            <div class="chart" data-chart></div>
+            <p class="health__note">Predicted 34% at drop-off, well above the 10% reserve. Basis: this robot's last 12 trips on similar routes.</p>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card" aria-labelledby="dg-t">
+            <div class="card__head"><h2 class="t-h2" id="dg-t">Diagnostics</h2><span class="t-meta">Checked 10:23 AM</span></div>
+            <div data-diag></div>
+          </section>
+          <section class="card" aria-labelledby="in-t">
+            <div class="card__head"><h2 class="t-h2" id="in-t">Robot details</h2></div>
+            <dl class="dl">
+              <div><dt>Model</dt><dd>VYN Courier, concept unit</dd></div>
+              <div><dt>Firmware</dt><dd class="mono">v2.4.1</dd></div>
+              <div><dt>Home dock</dt><dd>Dock A · Engineering</dd></div>
+              <div><dt>Last service</dt><dd>Nov 2</dd></div>
+              <div><dt>Deliveries this week</dt><dd>41</dd></div>
+              <div><dt>Compartment</dt><dd>One, locked</dd></div>
+            </dl>
+          </section>
+          <section class="card" aria-labelledby="ev-t">
+            <div class="card__head"><h2 class="t-h2" id="ev-t">Recent events</h2></div>
+            <ol class="tl" data-events></ol>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission history -->
+    <div class="pane" id="p-hi" role="tabpanel" aria-labelledby="t-hi" hidden>
+      <section class="card" style="margin-top:20px">
+        <div class="card__head"><h2 class="t-h2">Mission history</h2><span class="t-meta">Today</span></div>
+        <table class="table table--missions"><thead><tr><th>Mission</th><th>Route</th><th>Result</th><th>Duration</th><th class="num">Battery used</th></tr></thead><tbody data-history></tbody></table>
+      </section>
+    </div>
+
+    <!-- Maintenance -->
+    <div class="pane" id="p-mt" role="tabpanel" aria-labelledby="t-mt" hidden>
+      <div class="two">
+        <section class="card">
+          <div class="card__head"><h2 class="t-h2">Maintenance schedule</h2><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-check-circle"/></svg>Nothing overdue</span></div>
+          <div data-maint></div>
+        </section>
+        <section class="card">
+          <div class="card__head"><h2 class="t-h2">Service notes</h2></div>
+          <p class="note-p">No open issues. Wheel motor 2 ran 6 °C warmer than the fleet average on Nov 12 and has been normal since. Flagged for the next scheduled inspection, no action needed now.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/map.js"></script>
+<script src="js/robot.js"></script>
+</body>
+</html>

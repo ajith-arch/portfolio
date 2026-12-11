@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Mission orchestration</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/orchestration.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="orchestration">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-h1">Mission orchestration</h1>
+        <div class="page-head__meta"><span>Decide how missions and robots are matched.</span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span></div>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn btn--primary" type="button" data-goto="p-md"><svg class="icon icon--16" aria-hidden="true"><use href="#i-plus"/></svg>Manual dispatch</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Orchestration sections">
+      <button class="tab" role="tab" id="t-pr" aria-selected="true" aria-controls="p-pr" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-sparkles"/></svg>Proposals<span class="chip chip--crit">2</span></button>
+      <button class="tab" role="tab" id="t-am" aria-selected="false" aria-controls="p-am" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-navigation"/></svg>Active missions<span class="chip chip--neutral">8</span></button>
+      <button class="tab" role="tab" id="t-md" aria-selected="false" aria-controls="p-md" type="button"><svg class="icon icon--16" aria-hidden="true"><use href="#i-send"/></svg>Manual dispatch</button>
+    </div>
+
+    <!-- Proposals -->
+    <div class="pane" id="p-pr" role="tabpanel" aria-labelledby="t-pr">
+      <div class="props" data-props></div>
+      <div class="two">
+        <div class="stack">
+          <section class="card" aria-labelledby="pd-t" data-detail></section>
+        </div>
+        <div class="stack">
+          <section class="card" aria-labelledby="pm-t">
+            <div class="card__head"><div><h2 class="t-h2" id="pm-t">Where the robots are</h2><p class="card__sub" data-map-sub></p></div></div>
+            <div class="rmap-wrap"><div data-map></div></div>
+            <div class="map__legend" aria-hidden="true" data-legend></div>
+          </section>
+          <section class="card" aria-labelledby="cp-t">
+            <div class="card__head"><h2 class="t-h2" id="cp-t">Fleet capacity</h2><span class="t-meta">Next 30 min</span></div>
+            <div class="cap" data-cap></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active missions -->
+    <div class="pane" id="p-am" role="tabpanel" aria-labelledby="t-am" hidden>
+      <section class="card" style="margin-top:20px">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Filter missions" data-mfilter>
+            <button type="button" aria-pressed="true" data-f="all">All 8</button>
+            <button type="button" aria-pressed="false" data-f="attn">Needs attention 2</button>
+            <button type="button" aria-pressed="false" data-f="ok">On track 6</button>
+          </div>
+          <span class="t-meta">Sorted by attention, then ETA</span>
+        </div>
+        <table class="table table--missions"><thead><tr><th>Mission</th><th>Robot</th><th>Route</th><th>Status</th><th>ETA</th><th class="num">Battery</th></tr></thead><tbody data-all></tbody></table>
+      </section>
+    </div>
+
+    <!-- Manual dispatch -->
+    <div class="pane" id="p-md" role="tabpanel" aria-labelledby="t-md" hidden>
+      <div class="two">
+        <section class="card" aria-labelledby="md-t">
+          <div class="card__head"><div><h2 class="t-h2" id="md-t">Dispatch a robot</h2><p class="card__sub">Use when the automatic match is not what you want.</p></div></div>
+          <form class="form" data-form novalidate>
+            <div class="field"><label for="f-from">Pickup</label><select class="select" id="f-from"><option>Dining Hall</option><option>Science Center</option><option>Engineering</option><option>Rec Center</option></select></div>
+            <div class="field"><label for="f-to">Drop-off</label><select class="select" id="f-to"><option>Student Union</option><option>Marriott Library</option><option>Dining Hall</option><option>Science Center</option></select></div>
+            <div class="field"><span class="lbl" id="f-pl">Priority</span>
+              <div class="seg" role="group" aria-labelledby="f-pl" data-prio><button type="button" aria-pressed="true">Normal</button><button type="button" aria-pressed="false">Time-sensitive</button></div></div>
+            <div class="field full"><span class="lbl">Choose a robot</span>
+              <div class="cands" data-cands></div>
+              <p class="hint">Ranked by time to pickup, battery after the trip and current load. Recommended robot is pre-selected.</p></div>
+            <div class="form__foot"><button class="btn btn--primary" type="submit">Dispatch robot</button><span class="q-item__note">You will confirm before anything is sent</span></div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="card__head"><h2 class="t-h2">Before you dispatch</h2></div>
+          <ul class="rules rules--plain">
+            <li>The mission appears in Active missions straight away.</li>
+            <li>The sender and receiver see the robot assigned in the VYN app.</li>
+            <li>The dispatch is logged with your name in the activity log.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/map.js"></script>
+<script src="js/orchestration.js"></script>
+</body>
+</html>

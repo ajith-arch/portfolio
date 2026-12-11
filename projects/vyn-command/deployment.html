@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Robot deployment</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/deployment.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="deployment">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-h1">Robot deployment</h1>
+        <div class="page-head__meta"><span>The tablet used by depot staff to send robots out. Try it below.</span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span></div>
+      </div>
+    </div>
+
+    <div class="dep-grid">
+      <div class="stage">
+        <div class="tablet">
+          <div class="tablet__screen" data-app></div>
+        </div>
+      </div>
+      <aside class="stack">
+        <section class="card">
+          <div class="card__head"><h2 class="t-h2">Why a tablet</h2></div>
+          <ul class="rules rules--plain">
+            <li>Depot staff wear gloves and carry things, so every target is at least 56 px.</li>
+            <li>Three steps, one decision each: which robots, where, and are they ready.</li>
+            <li>A robot that fails a check cannot be selected. The reason is written next to it.</li>
+            <li>Deploying changes the live fleet, so it always ends with a confirmation.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <div class="card__head"><h2 class="t-h2">Readiness rules</h2></div>
+          <dl class="dl"><div><dt>Battery</dt><dd>80% or more</dd></div><div><dt>Sensors</dt><dd>Calibrated today</dd></div><div><dt>Firmware</dt><dd>Latest version</dd></div><div><dt>Compartment</dt><dd>Empty and locked</dd></div></dl>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/deployment.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.search--sm { flex: 0 1 260px; margin: 0; }
+.log td, .log th { white-space: nowrap; }
+.log td:nth-child(3) { white-space: normal; min-width: 240px; }
+.log time { font-variant-numeric: tabular-nums; color: var(--text-2); }
+.log .what { font-weight: 500; }
+.log .what small { display: block; font-size: 12px; line-height: 16px; color: var(--text-2); font-weight: 400; }
+.log tr.row { cursor: pointer; }
+.log tr.row:hover td { background: var(--surface-2); }
+.exp { background: var(--surface-2); }
+.exp td { padding: 0 !important; border-bottom: 1px solid var(--border); }
+.exp__in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 14px 20px 16px 104px; white-space: normal; }
+.exp__in p:first-child { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 2px; }
+.exp__in p + p { font-size: 13px; line-height: 20px; }
+.row__chev { color: var(--text-3); transition: transform .15s; }
+.row[aria-expanded="true"] .row__chev { transform: rotate(180deg); }
+.row[aria-expanded="true"] td { background: var(--surface-2); }
+.row button { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; }
+.empty { padding: 28px 20px; text-align: center; color: var(--text-2); font-size: 14px; }
+.rules { padding: 12px 20px 4px; }
+.rules__h { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 600; margin: 8px 0 6px; }
+.rules__h--auto { color: var(--brand-text); } .rules__h--human { color: var(--ok-text); margin-top: 16px; }
+.rules ul { display: grid; gap: 6px; margin-bottom: 8px; }
+.rules li { font-size: 13px; line-height: 20px; padding-left: 24px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 8px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
+@media (max-width: 900px) { .tiles--4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .exp__in { grid-template-columns: 1fr; padding-left: 20px; } .log { display: block; overflow-x: auto; } }

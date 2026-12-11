@@ -1,0 +1,16 @@
+/* Pannable, zoomable campus map (image + overlays). Works offline. */
+.vmap { position: relative; overflow: hidden; border-radius: var(--r-10); border: 1px solid var(--border); background: #dfe7d4; aspect-ratio: 4 / 3; touch-action: none; cursor: grab; --inv: 1; }
+.vmap.is-drag { cursor: grabbing; }
+.vmap__stage { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.vmap__stage > img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.vmap__stage > .map__shade { position: absolute; inset: 0; background: rgba(255,255,255,.22); }
+.vmap__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vmap__svg path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.vmap .m-pin { transform: translate(-50%, -50%) scale(var(--inv)); }
+.vmap__tag { position: absolute; transform: translate(-50%, -50%) scale(var(--inv)); display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: var(--r-6); background: #fff; font-size: 11px; line-height: 14px; font-weight: 600; box-shadow: 0 1px 3px rgba(15,23,42,.25); white-space: nowrap; }
+.vmap__ctl { position: absolute; right: 10px; top: 10px; display: grid; background: #fff; border-radius: var(--r-8); box-shadow: 0 1px 4px rgba(15,23,42,.3); overflow: hidden; z-index: 3; }
+.vmap__ctl button { width: 32px; height: 32px; display: grid; place-items: center; color: #3b4659; }
+.vmap__ctl button + button { border-top: 1px solid var(--border); }
+.vmap__ctl button:hover { background: var(--surface-3); }
+.vmap__scale { position: absolute; left: 10px; bottom: 10px; z-index: 3; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--r-6); background: rgba(255,255,255,.92); color: var(--text-2); }
+.vmap--tall { aspect-ratio: 16 / 11; }

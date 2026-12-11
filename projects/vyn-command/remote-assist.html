@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Remote assist</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/assist.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="attention">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <a class="back link" href="incident.html"><svg class="icon icon--16" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg>Back to incident</a>
+        <div class="inc-title">
+          <h1 class="t-h1">Remote assist</h1>
+          <span class="mono-pill">VYN-04</span>
+          <span class="chip chip--info" data-mode><svg class="icon icon--14" aria-hidden="true"><use href="#i-headset"/></svg>You are driving</span>
+        </div>
+        <div class="page-head__meta">
+          <span class="mono">Mission #491</span><span>·</span><span>Session <span data-timer class="tnum">00:00</span></span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span>
+        </div>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn btn--secondary" type="button" data-end>End session</button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack">
+        <section class="card" aria-labelledby="cam-t">
+          <div class="card__head"><div class="card__title"><svg class="icon icon--18" aria-hidden="true" style="color:var(--text-2)"><use href="#i-camera"/></svg><h2 class="t-h2" id="cam-t">Front camera</h2></div>
+            <span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-wifi"/></svg>84 ms latency</span></div>
+          <div class="cam" role="img" aria-label="Illustrated front camera view of a walkway with a striped barrier ahead">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f7"/><stop offset="1" stop-color="#eaf2fa"/></linearGradient>
+              <pattern id="stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#ef4444"/><rect x="12" width="12" height="24" fill="#fff"/></pattern></defs>
+              <rect width="800" height="450" fill="url(#sky)"/>
+              <rect y="190" width="800" height="260" fill="#86a86b"/>
+              <rect x="40" y="110" width="170" height="100" fill="#9aa6b5"/><rect x="60" y="130" width="130" height="14" fill="#b9c3cf"/><rect x="590" y="90" width="190" height="120" fill="#aab4c1"/><rect x="610" y="115" width="150" height="14" fill="#c6ced8"/>
+              <polygon points="355,190 445,190 760,450 40,450" fill="#d9dde3"/>
+              <polygon points="395,190 405,190 440,450 360,450" fill="#e7eaee"/>
+              <g data-barrier style="transform-origin:400px 196px">
+                <rect x="372" y="170" width="56" height="12" rx="2" fill="url(#stripe)"/><rect x="374" y="182" width="4" height="16" fill="#64748b"/><rect x="422" y="182" width="4" height="16" fill="#64748b"/>
+                <rect x="372" y="186" width="56" height="8" rx="2" fill="url(#stripe)"/>
+              </g>
+              <g data-clear><circle cx="400" cy="196" r="9" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/></g>
+            </svg>
+            <div class="cam__hud cam__hud--tl"><span class="chip chip--outline">Illustration, not live video</span></div>
+            <div class="cam__hud cam__hud--tr"><div class="hudv"><span class="hudv__k">Speed</span><span class="hudv__n" data-speed>0.0</span><span class="hudv__u">m/s</span></div></div>
+            <div class="cam__hud cam__hud--bl"><div class="hudp"><div class="hudp__t"><span>Progress to the clear point</span><strong data-prog-n>0 of 30 m</strong></div><div class="bar"><span data-prog style="width:0%"></span></div></div></div>
+          </div>
+
+          <div class="ctl">
+            <div class="dpad" role="group" aria-label="Drive controls. Hold to move.">
+              <button class="dp dp--u" type="button" data-dir="f" aria-label="Forward"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+              <button class="dp dp--l" type="button" data-dir="l" aria-label="Turn left"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button class="dp dp--s" type="button" data-stop aria-label="Stop"><span>Stop</span></button>
+              <button class="dp dp--r" type="button" data-dir="r" aria-label="Turn right"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              <button class="dp dp--d" type="button" data-dir="b" aria-label="Back up"><svg class="icon icon--24" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+            </div>
+            <div class="ctl__side">
+              <p class="ctl__h">Hold a button to move. Release to stop.</p>
+              <p class="ctl__p">Keyboard: arrow keys to drive, Space to stop.</p>
+              <button class="btn btn--primary" type="button" data-hand disabled><svg class="icon icon--16" aria-hidden="true"><use href="#i-bot"/></svg>Hand back to autopilot</button>
+              <p class="hint" data-hand-hint>Drive to the clear point to hand back.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="sf-t">
+          <div class="card__head"><h2 class="t-h2" id="sf-t">Safety limits</h2><span class="chip chip--ok"><svg class="icon icon--14" aria-hidden="true"><use href="#i-shield-check"/></svg>All on</span></div>
+          <ul class="safe">
+            <li><span class="safe__i"><svg class="icon icon--18" aria-hidden="true"><use href="#i-gauge"/></svg></span><div><strong>Speed capped at 0.8 m/s</strong><span>Lower than autopilot's 1.5 m/s</span></div></li>
+            <li><span class="safe__i"><svg class="icon icon--18" aria-hidden="true"><use href="#i-octagon-x"/></svg></span><div><strong>Obstacle sensors stay on</strong><span>The robot can still stop itself while you drive</span></div></li>
+            <li><span class="safe__i"><svg class="icon icon--18" aria-hidden="true"><use href="#i-wifi"/></svg></span><div><strong>Stops if connection drops 2 s</strong><span>Then waits safely for you to reconnect</span></div></li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="mp-t">
+          <div class="card__head"><h2 class="t-h2" id="mp-t">Position</h2></div>
+          <div class="rmap-wrap"><div data-map></div></div>
+          <div class="map__legend" aria-hidden="true"><span class="legend-i"><span class="legend-i__s legend-i__s--crit"></span>VYN-04</span><span class="legend-i"><span class="line" style="border-color:#16a34a"></span>Clear point</span></div>
+        </section>
+        <section class="card" aria-labelledby="lg-t">
+          <div class="card__head"><h2 class="t-h2" id="lg-t">Session log</h2></div>
+          <ol class="tl" data-log></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/map.js"></script>
+<script src="js/assist.js"></script>
+</body>
+</html>

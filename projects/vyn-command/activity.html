@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYN Command — Activity log</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/activity.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="activity">
+<main id="main" class="main" tabindex="-1">
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="t-h1">Activity log</h1>
+        <div class="page-head__meta">
+          <span>Everything the system did, and everything people approved. Nothing is hidden.</span>
+          <span class="chip chip--outline"><svg class="icon icon--14" aria-hidden="true"><use href="#i-info"/></svg>Sample data · design concept</span>
+        </div>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn btn--secondary" type="button" data-toast-msg="Export is not part of this concept"><svg class="icon icon--16" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+      </div>
+    </div>
+
+    <section class="tiles tiles--4" aria-label="Today at a glance" data-sum></section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="lg-t">
+        <div class="card__head">
+          <h2 class="t-h2" id="lg-t">Today</h2>
+          <span class="t-meta" data-count></span>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Filter by who acted" data-filter>
+            <button type="button" aria-pressed="true" data-f="all">All</button>
+            <button type="button" aria-pressed="false" data-f="ai">Automatic</button>
+            <button type="button" aria-pressed="false" data-f="human">By people</button>
+            <button type="button" aria-pressed="false" data-f="system">System</button>
+          </div>
+          <div class="search search--sm"><svg class="icon icon--16" aria-hidden="true"><use href="#i-search"/></svg><input class="search__input" type="search" placeholder="Search log" aria-label="Search the activity log" data-q></div>
+        </div>
+        <table class="table log" aria-label="Activity">
+          <thead><tr><th scope="col" style="width:84px">Time</th><th scope="col" style="width:176px">Who</th><th scope="col">What happened</th><th scope="col" style="width:150px">Result</th><th scope="col" style="width:44px"><span class="sr-only">Details</span></th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+        <p class="empty" data-empty hidden>No activity matches this filter.</p>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="rl-t">
+          <div class="card__head"><h2 class="t-h2" id="rl-t">What runs without approval</h2></div>
+          <div class="rules">
+            <p class="rules__h rules__h--auto"><svg class="icon icon--16" aria-hidden="true"><use href="#i-sparkles"/></svg>Automatic, low risk</p>
+            <ul>
+              <li>Send an idle robot to charge below 30%</li>
+              <li>Minor congestion reroute, +2 min or less</li>
+              <li>Notify a receiver about a small delay</li>
+              <li>Pre-position idle robots before a busy hour</li>
+            </ul>
+            <p class="rules__h rules__h--human"><svg class="icon icon--16" aria-hidden="true"><use href="#i-user"/></svg>Always needs a person</p>
+            <ul>
+              <li>Transfer a mission to another robot</li>
+              <li>Reroute longer than +2 min</li>
+              <li>Remote assist or manual control</li>
+              <li>Deploy or retire a robot</li>
+            </ul>
+          </div>
+          <p class="health__note">Every automatic action can be undone within 5 minutes.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/activity.js"></script>
+</body>
+</html>
