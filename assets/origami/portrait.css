@@ -177,3 +177,10 @@ body.og-home .hero-identity-name {
   .hero-cta-arrow { animation: none; }
   .liquid-canvas { transition: none; }
 }
+
+/* Desktop: slightly larger icons (phone keeps the compact size) */
+@media (min-width: 769px) {
+  .hero-logos-viewport { width: min(340px, 100%); }
+  .hero-logo { padding-right: 30px; }
+  .hero-logo img { width: 40px; height: 40px; border-radius: 9px; }
+}
