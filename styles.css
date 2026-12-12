@@ -325,6 +325,8 @@ html[data-theme="dark"] .theme-toggle__thumb {
     object-position: center;
     z-index: 0;
     pointer-events: none;
+    /* Subtle: let the contour lines sit softly in the background */
+    opacity: 0.35;
 }
 
 /* Top-left intro overlay — does not affect portrait layout (absolute; portrait stays centered in .hero-inner) */
@@ -592,7 +594,8 @@ body > .exp-stage-video {
     object-position: center !important;
     z-index: 0 !important;
     pointer-events: none !important;
-    opacity: 1 !important;
+    /* Subtle: contour lines sit softly in the background */
+    opacity: 0.35 !important;
 }
 
 /* All page content renders above the fixed video */

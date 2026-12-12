@@ -104,19 +104,23 @@ body.og-home .hero-identity-name {
   font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
   letter-spacing: .14em; text-transform: uppercase; color: var(--og-muted);
 }
-.hero-logos-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
-.hero-logo {
-  display: inline-flex; align-items: center; gap: 7px;
-  font: 700 clamp(16px, 1.3vw, 20px)/1 var(--font-display); letter-spacing: -.02em;
-  color: #4a4744; opacity: .78; transition: opacity .2s ease;
+.hero-logos-viewport {
+  width: min(240px, 100%); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%);
 }
-.hero-logo:hover { opacity: 1; }
-.hero-logo img { width: 18px; height: 18px; object-fit: contain; display: block; }
-.hero-logo--amazon span { text-transform: lowercase; font-weight: 800; letter-spacing: -.04em; }
-.hero-logo--flipkart span { font-style: italic; font-weight: 800; }
-.hero-logo--practo span { font-weight: 800; letter-spacing: -.03em; }
-.hero-logo--netsuite span { font-weight: 700; letter-spacing: -.01em; }
-.hero-logo--utah span { font: 600 clamp(13px, 1vw, 15px)/1 var(--font-body); letter-spacing: 0; }
+.hero-logos-list {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: center;
+  width: max-content; animation: hero-logos-scroll 22s linear infinite;
+}
+.hero-logo { flex: none; padding-right: 22px; display: inline-flex; align-items: center; }
+.hero-logo img { width: 28px; height: 28px; object-fit: contain; display: block; border-radius: 6px; opacity: .92; }
+.hero-logos-viewport:hover .hero-logos-list { animation-play-state: paused; }
+@keyframes hero-logos-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-logos-list { animation: none; }
+  .hero-logos-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
 
 /* ---------- Portrait: two layers + liquid ---------- */
 .portrait-wrap {
@@ -151,10 +155,15 @@ body.og-home .hero-identity-name {
   body.og-home .hero-foreground-scroll { justify-content: flex-start; }
   body.og-home .hero-identity {
     position: relative; top: auto; left: auto; max-width: none; width: 100%;
-    padding: 96px 24px 8px; text-align: left;
+    padding: 96px 44px 8px; text-align: center;
   }
+  body.og-home .hero-identity > * { margin-left: auto; margin-right: auto; }
+  body.og-home .hero-zero { justify-content: center; flex-wrap: wrap; text-align: center; }
+  body.og-home .hero-quote { text-align: center; }
+  body.og-home .hero-cta { margin-left: auto; margin-right: auto; }
   body.og-home .hero-identity-name { font-size: 40px; }
-  .hero-logos { position: relative; left: auto; bottom: auto; max-width: none; padding: 18px 24px 0; }
+  .hero-logos { position: relative; left: auto; bottom: auto; max-width: none; width: 100%; padding: 22px 44px 0; align-items: center; text-align: center; }
+  .hero-logos-viewport { margin: 0 auto; }
   body.og-home .hero-inner { min-height: 0; padding: 12px 18px 0; align-items: center; }
   .portrait-wrap { --og-w: min(calc(100vw - 80px), 380px); }
   .coordinate-grid { inset: 42px 22px 22px; }
